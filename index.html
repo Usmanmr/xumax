@@ -776,6 +776,41 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 @media (max-width:940px){.snd{margin-left:auto}}
 @media (max-width:420px){.hd-in{gap:8px}.brand{gap:8px}.hd .btn-sm{padding:0 10px}.snd{width:36px;height:36px;min-height:36px}.snd::before{content:"";position:absolute;inset:-5px}}
 @media (prefers-reduced-motion:reduce){.snd{display:none}}
+/* projects */
+.xm .pjh{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.pjgrid + .pjh{margin-top:40px}
+.pjgrid{display:grid;gap:18px}
+.pj5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pj5 > :nth-child(-n+3){grid-column:span 2}
+.pj5 > :nth-child(n+4){grid-column:span 3}
+.pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pj{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;color:var(--fg);text-decoration:none}
+.pj-head{display:flex;align-items:center;gap:14px}
+.pj h3{font-size:22px}
+.pj-code{display:block;margin-top:3px;font-size:13px;font-weight:800;color:var(--mut)}
+.pj-mark{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:17px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;letter-spacing:.03em;color:#fff;background:linear-gradient(145deg,var(--pjc),var(--pjd));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -12px var(--pjc)}
+.pj-mwm{--pjc:#ff7a4f;--pjd:#d9481f}
+.pj-mcm{--pjc:#4fe0a6;--pjd:#0b8f63}
+.pj-mhm{--pjc:#ff6b81;--pjd:#c22f4b}
+.pj-myt{--pjc:#b06bff;--pjd:#5b2bd6}
+.pj-mxp{--pjc:#5aa8ff;--pjd:#2459d6}
+.pj-oval{--pjc:#8f86ff;--pjd:#4a40e6}
+.pj-cnv{--pjc:#39c5d6;--pjd:#147a96}
+.pj-st{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:rgba(160,150,255,.14);color:var(--mut)}
+.pj-st.live{background:rgba(79,224,166,.16);color:var(--ok)}
+.pj p{margin:0;color:var(--mut);font-weight:600;font-size:15.5px}
+.pj-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--or)}
+.pj-go .ic{width:16px;height:16px}
+@media (max-width:1180px){.nav .nav-pj{display:none}}
+@media (max-width:1060px){
+  .pj5,.pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pj5 > :nth-child(n){grid-column:auto}
+}
+@media (max-width:640px){
+  .pj5,.pj2{grid-template-columns:minmax(0,1fr)}
+  .pj{padding:22px}
+}
+
 /* ---- mobile pass ---- */
 .xm section[id],.xm main [id]{scroll-margin-top:84px}
 .mnav-btn,.mnav,.swipe-hint{display:none}
@@ -1363,6 +1398,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
       <a href="#problems" data-tip="A museum of business chaos. Bring tissues.">Problems</a>
       <a href="#how" data-tip="Five steps. None of them involve a 200-page manual.">How it works</a>
       <a href="#tools" data-tip="Tools we build. Each one with exactly three buttons. Mostly.">Tools</a>
+      <a class="nav-pj" href="#projects" data-tip="Real apps, real clients. Some of them even have their own websites.">Projects</a>
       <a href="#why" data-tip="Spoiler: we’re cheaper than the big guys and nicer than your current software.">Why xuMax</a>
     </nav>
     <button type="button" class="btn btn-gh snd" onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" aria-pressed="{{ soundPressed }}" data-on="{{ soundPressed }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path><path class="snd-off" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></button>
@@ -1373,6 +1409,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
     <a href="#problems" onClick="{{ closeMenu }}">Problems</a>
     <a href="#how" onClick="{{ closeMenu }}">How it works</a>
     <a href="#tools" onClick="{{ closeMenu }}">Tools</a>
+    <a href="#projects" onClick="{{ closeMenu }}">Projects</a>
     <a href="#why" onClick="{{ closeMenu }}">Why xuMax</a>
     <a href="#contact" onClick="{{ closeMenu }}">Contact</a>
     <button type="button" class="mnav-snd" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}">{{ soundText }}</button>
@@ -2104,6 +2141,60 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
     </div>
   </section>
 
+  <section class="sec alt" id="projects">
+    <div class="wrap">
+      <div class="sh rv {{ rv.projects }}" data-rv="projects">
+        <span class="eyebrow">Projects</span>
+        <h2>Things we’ve built. <em>And things we’re building.</em></h2>
+        <p>Our own Max apps, plus work we’ve done for clients.</p>
+      </div>
+      <div class="rv {{ rv.pjs }}" data-rv="pjs">
+      <h3 class="pjh">Our Max apps</h3>
+      <div class="pjgrid pj5">
+        <a class="pj card hov" href="https://mwm.xumax.site" target="_blank" rel="noopener" data-tip="Our flagship. It has its own website now. I’m very proud. Slightly jealous.">
+          <span class="pj-head"><span class="pj-mark pj-mwm" aria-hidden="true">MWM</span><span><h3>MaxWorkManager</h3><span class="pj-code">Maintenance</span></span></span>
+          <span class="pj-st live">Live</span>
+          <p>Maintenance and complaints by area and department. Staff report by QR, technicians fix with three buttons.</p>
+          <span class="pj-go">Visit mwm.xumax.site <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+        </a>
+        <div class="pj card" data-tip="Attendance tracking so good, students might actually show up. Might.">
+          <span class="pj-head"><span class="pj-mark pj-mcm" aria-hidden="true">MCM</span><span><h3>MaxCampusManager</h3><span class="pj-code">Education</span></span></span>
+          <span class="pj-st">In development</span>
+          <p>Campus management for colleges and universities: student records and attendance in one place.</p>
+        </div>
+        <div class="pj card" data-tip="Doctors save lives. MHM saves them from spreadsheets.">
+          <span class="pj-head"><span class="pj-mark pj-mhm" aria-hidden="true">MHM</span><span><h3>MaxHospitalManager</h3><span class="pj-code">Healthcare</span></span></span>
+          <span class="pj-st">In development</span>
+          <p>The Max family’s hospital management app, built around how hospital teams already work.</p>
+        </div>
+        <div class="pj card" data-tip="My favourite vibe is the vinyl turntable. I spin it while I work.">
+          <span class="pj-head"><span class="pj-mark pj-myt" aria-hidden="true">MYT</span><span><h3>MaxYoutify</h3><span class="pj-code">Music</span></span></span>
+          <span class="pj-st">App</span>
+          <p>Gives your Spotify playlist a makeover: nine vibes from vinyl turntable to hologram, with synced YouTube videos. Installs like an app.</p>
+        </div>
+        <div class="pj card" data-tip="Like a ride app, except the driver fixes your AC.">
+          <span class="pj-head"><span class="pj-mark pj-mxp" aria-hidden="true">MXP</span><span><h3>MaxPerts</h3><span class="pj-code">Home services</span></span></span>
+          <span class="pj-st">Coming to Android</span>
+          <p>Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.</p>
+        </div>
+      </div>
+      <h3 class="pjh">Client work</h3>
+      <div class="pjgrid pj2">
+        <div class="pj card" data-tip="Shaped like an oval? Possibly. Built with care? Definitely.">
+          <span class="pj-head"><span class="pj-mark pj-oval" aria-hidden="true">OV</span><span><h3>OVAL</h3><span class="pj-code">by iRvineI</span></span></span>
+          <span class="pj-st">Client project</span>
+          <p>Built for iRvineI by the xuMax team.</p>
+        </div>
+        <div class="pj card" data-tip="Making the web usable for everyone. And making a video about it. Two good deeds.">
+          <span class="pj-head"><span class="pj-mark pj-cnv" aria-hidden="true">CN</span><span><h3>Connectivo</h3><span class="pj-code">by DNA-Micro</span></span></span>
+          <span class="pj-st">Brand video</span>
+          <p>Brand video and marketing content for Connectivo’s AI-powered web accessibility compliance tools.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec alt" id="why">
     <div class="wrap">
       <div class="shx">
@@ -2410,7 +2501,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
       <div><p style="color:#f5f4ff;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600">Easy custom-built AI tools for small and medium businesses.</p><p>© 2026 xuMax interActive</p></div>
     </div>
     <nav aria-label="Footer">
-      <a href="#problems">Problems</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#why">Why xuMax</a><a href="#contact">Contact</a>
+      <a href="#problems">Problems</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#why">Why xuMax</a><a href="#contact">Contact</a>
     </nav>
     <div class="ft-more">
       <div><b>Tools we build</b><nav aria-label="Services"><a href="/services/maintenance-management-software/">Maintenance software</a><a href="/services/restaurant-ordering-app/">Restaurant ordering</a><a href="/services/hotel-housekeeping-app/">Hotel housekeeping</a><a href="/services/clinic-appointment-app/">Clinic booking</a><a href="/services/school-admissions-software/">School admissions</a><a href="/services/factory-downtime-tracker/">Factory downtime</a><a href="/services/sales-order-app/">Sales order app</a><a href="/services/gym-member-app/">Gym member app</a><a href="/services/websites-and-reels/">Websites &amp; reels</a><a href="/services/custom-business-software/">Custom software</a></nav></div>
@@ -3752,7 +3843,7 @@ class Component extends DCLogic {
     };
 
     const all = !!s.seen.all;
-    const ids = ['problems', 'pcards', 'how', 'simple', 'case', 'tools', 'why', 'cmp', 'exp', 'addons', 'adds', 'cta'];
+    const ids = ['problems', 'pcards', 'how', 'simple', 'case', 'tools', 'projects', 'pjs', 'why', 'cmp', 'exp', 'addons', 'adds', 'cta'];
     const rv = {};
     ids.forEach((id) => { rv[id] = all || s.seen[id] ? 'in' : ''; });
 

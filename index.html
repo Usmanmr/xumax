@@ -781,6 +781,8 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pjgrid + .pjh{margin-top:40px}
 .pjgrid{display:grid;gap:18px}
 .pj5{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pj5 > :first-child{grid-column:1 / -1}
+.pj5 > :first-child p{max-width:640px}
 .pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pj{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;color:var(--fg);text-decoration:none}
 .pj-head{display:flex;align-items:center;gap:14px}
@@ -793,6 +795,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pj-myt{--pjc:#b06bff;--pjd:#5b2bd6}
 .pj-mxp{--pjc:#5aa8ff;--pjd:#2459d6}
 .pj-mft{--pjc:#ffc94f;--pjd:#d98a12}
+.pj-mvm{--pjc:#a6e34f;--pjd:#5c9512}
 .pj-oval{--pjc:#8f86ff;--pjd:#4a40e6}
 .pj-cnv{--pjc:#39c5d6;--pjd:#147a96}
 .pj-st{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:rgba(160,150,255,.14);color:var(--mut)}
@@ -2164,6 +2167,11 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="pj-head"><span class="pj-mark pj-mhm" aria-hidden="true">MHM</span><span><h3>MaxHospitalManager</h3><span class="pj-code">Healthcare</span></span></span>
           <span class="pj-st">In development</span>
           <p>The Max family’s hospital management app, built around how hospital teams already work.</p>
+        </div>
+        <div class="pj card" data-tip="I asked MVM for a lift once. It logged my pickup, my drop-off and my very long snack stop.">
+          <span class="pj-head"><span class="pj-mark pj-mvm" aria-hidden="true">MVM</span><span><h3>MaxVehicleManager</h3><span class="pj-code">Fleet &amp; transport</span></span></span>
+          <span class="pj-st">Built</span>
+          <p>Runs a company’s vehicles and staff pick and drop, logging where and when every person is picked up and dropped off. Plugs into MaxHospitalManager or MaxCampusManager.</p>
         </div>
         <div class="pj card" data-tip="My favourite vibe is the vinyl turntable. I spin it while I work.">
           <span class="pj-head"><span class="pj-mark pj-myt" aria-hidden="true">MYT</span><span><h3>MaxYoutify</h3><span class="pj-code">Music</span></span></span>

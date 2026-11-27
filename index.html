@@ -780,9 +780,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .xm .pjh{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
 .pjgrid + .pjh{margin-top:40px}
 .pjgrid{display:grid;gap:18px}
-.pj5{grid-template-columns:repeat(6,minmax(0,1fr))}
-.pj5 > :nth-child(-n+3){grid-column:span 2}
-.pj5 > :nth-child(n+4){grid-column:span 3}
+.pj5{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pj{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;color:var(--fg);text-decoration:none}
 .pj-head{display:flex;align-items:center;gap:14px}
@@ -794,6 +792,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pj-mhm{--pjc:#ff6b81;--pjd:#c22f4b}
 .pj-myt{--pjc:#b06bff;--pjd:#5b2bd6}
 .pj-mxp{--pjc:#5aa8ff;--pjd:#2459d6}
+.pj-mft{--pjc:#ffc94f;--pjd:#d98a12}
 .pj-oval{--pjc:#8f86ff;--pjd:#4a40e6}
 .pj-cnv{--pjc:#39c5d6;--pjd:#147a96}
 .pj-st{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:rgba(160,150,255,.14);color:var(--mut)}
@@ -804,7 +803,6 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 @media (max-width:1180px){.nav .nav-pj{display:none}}
 @media (max-width:1060px){
   .pj5,.pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pj5 > :nth-child(n){grid-column:auto}
 }
 @media (max-width:640px){
   .pj5,.pj2{grid-template-columns:minmax(0,1fr)}
@@ -2176,6 +2174,11 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="pj-head"><span class="pj-mark pj-mxp" aria-hidden="true">MXP</span><span><h3>MaxPerts</h3><span class="pj-code">Home services</span></span></span>
           <span class="pj-st">Coming to Android</span>
           <p>Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.</p>
+        </div>
+        <div class="pj card" data-tip="I tried to build my own family tree. It’s just me and a toaster. We’re close.">
+          <span class="pj-head"><span class="pj-mark pj-mft" aria-hidden="true">MFT</span><span><h3>MaxFamilyTree</h3><span class="pj-code">Family &amp; heritage</span></span></span>
+          <span class="pj-st">In development</span>
+          <p>Sort and view your entire family tree with ease, on your phone or on your computer.</p>
         </div>
       </div>
       <h3 class="pjh">Client work</h3>

@@ -106,29 +106,6 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
         <div class="card rv" style="transition-delay:120ms"><b>Oct–Nov</b><p>Geyser and gas heater checks</p></div>
         <div class="card rv" style="transition-delay:180ms"><b>Eid &amp; weddings</b><p>Paint, decor lights, home touch-ups</p></div>
       </div>`) +
-    section('numbers', head('Financial plan', 'Break-even in Year 3 across six cities',
-      'About Rs 8.3 million runs the first year in one city. All figures are planning estimates in PKR, to be replaced with real numbers after the pilot.') +
-      table(['Rs million', 'Year 1', 'Year 2', 'Year 3'], [
-        ['Cities', '1', '3', '6'],
-        ['Jobs completed', '14,000', '60,000', '240,000'],
-        ['Gross job value (GMV)', '49.0', '210.0', '840.0'],
-        ['Platform fee revenue', '3.3', '15.8', '71.4'],
-        ['Net revenue after gateway', '2.5', '12.6', '57.1'],
-        ['Total cost', '8.3', '26.0', '56.0'],
-        ['<b>Net result</b>', '<b class="neg">−5.8</b>', '<b class="neg">−13.4</b>', '<b class="pos">+1.1</b>']
-      ], 'fin') +
-      `<p class="src rv">Assumes an average job of Rs 3,500; Year 1 free for 6 months, then 5%, then 10%; 75% of Year 2 and 85% of Year 3 jobs fee-bearing; about 2% gateway cost; founder salary excluded.</p>
-      <div class="grid g2" style="margin-top:22px">
-        <div class="card rv"><h3>Where Year 1’s Rs 8.3M goes</h3>
-          <div class="wbar" role="img" aria-label="Year 1 costs: team 4.1, marketing 3.0, cloud 0.6, admin 0.6 million rupees"><i style="--w:49.4%;--c:var(--pjc)"></i><i style="--w:36.1%;--c:#ffc53d"></i><i style="--w:7.2%;--c:#4fe0a6"></i><i style="--w:7.2%;--c:#ff9a78"></i></div>
-          <div class="wleg"><span><i style="--c:var(--pjc)"></i><b>4.1M</b> Team: developer, 2 field officers, 2 support agents</span><span><i style="--c:#ffc53d"></i><b>3.0M</b> Marketing and onboarding</span><span><i style="--c:#4fe0a6"></i><b>0.6M</b> Cloud, maps, SMS</span><span><i style="--c:#ff9a78"></i><b>0.6M</b> Admin, legal, office</span></div></div>
-        <div class="card rv" style="transition-delay:70ms"><h3>Unit economics targets</h3>
-          <div class="exrow"><span>Cost to acquire a verified MaxPert</span><b>&lt; Rs 300</b></div>
-          <div class="exrow"><span>Cost to acquire an active hirer</span><b>&lt; Rs 400</b></div>
-          <div class="exrow"><span>Jobs per active hirer per year</span><b>4+</b></div>
-          <div class="exrow"><span>Net fee per job at 10%</span><b>≈ Rs 280</b></div>
-          <div class="exrow hi"><span>Hirer payback</span><b>2 jobs</b></div></div>
-      </div>`) +
     section('launch', head('Roadmap', 'From build to a paying marketplace in 12 months',
       'Each step has a gate that must be met before money is spent on the next. MaxPerts launches in Faisalabad through the ABWA Knowledge Village network.') +
       `<div class="card rv road">
@@ -168,11 +145,11 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
         ['Low-end phones or patchy data', 'A light app, SMS fallback for job alerts, WhatsApp support']
       ], 'risk')) +
     `<section id="invest"><div class="wrap"><div class="cta invest rv">
-      <div><span class="kick">For investors</span><h2>MaxPerts is raising funding</h2><p>The app is built. The funding path is staged so every rupee follows proof:</p>
+      <div><span class="kick">For investors</span><h2>MaxPerts is raising funding</h2><p>The app is built. The funding path is staged so every rupee follows proof. Ask us for the business plan with the full financial model.</p>
       <div class="fund">
-        <div><b>1</b><span><strong>Pilot: Rs 3–4 million</strong> for the first 6 months in Faisalabad: backend, closed beta, field onboarding and the public launch.</span></div>
+        <div><b>1</b><span><strong>Pilot:</strong> the first 6 months in Faisalabad: backend, closed beta, field onboarding and the public launch.</span></div>
         <div><b>2</b><span><strong>Grants and programmes:</strong> Ignite / National Incubation Centres and university incubators for space, mentoring and small grants.</span></div>
-        <div><b>3</b><span><strong>Pre-seed: about Rs 30–50 million</strong> once the pilot proves liquidity, to fund the Year 2 expansion to three cities.</span></div>
+        <div><b>3</b><span><strong>Pre-seed</strong> once the pilot proves liquidity, to fund the Year 2 expansion to three cities.</span></div>
       </div>
       ${tick(['A real, daily problem in every Pakistani household', 'A worker-first model that rivals can’t copy without giving up their own commission', 'A launch network already in place through ABWA Knowledge Village', 'Built by xuMax interActive’s founder and CTO, with the product already working'])}</div>
       <div class="btns"><a class="btn btn-wa" href="${waInv}" target="_blank" rel="noopener">${WA_IC}Talk to us on WhatsApp</a><a class="btn btn-app" href="${mailInv}">${MAIL_IC}Email the founder</a></div>
@@ -264,7 +241,7 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
     lead: 'MaxPerts connects households in Pakistan with nearby verified plumbers, electricians, AC technicians, carpenters, painters and labourers, the way Uber connects riders with drivers. Pick a trade, agree a price, track the worker live, and rate. Workers keep 100% of what they earn.',
     note: '<span lang="ur-Latn">“Kaam ka banda, minutes mein.”</span> Our flagship project, now raising funding.',
     waMsg: 'Hi xuMax, I saw MaxPerts and I’d like to know more.', mailSubject: 'MaxPerts',
-    nav: [['model', 'Model'], ['numbers', 'Numbers'], ['invest', 'Invest']],
+    nav: [['model', 'Model'], ['launch', 'Roadmap'], ['invest', 'Invest']],
     before, after, css,
     howTitle: 'Booking a MaxPert takes a minute', howSub: 'One app, two modes. On first open you choose “I need work done” or “I am a MaxPert”.',
     steps: [
@@ -291,7 +268,7 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
       ['How are workers verified?', 'Each MaxPert scans their CNIC (read on the phone by OCR), takes a live selfie that is matched to the card, and is approved by our team within 24 hours. We do not claim NADRA database checks; a licensed KYC partner comes later.'],
       ['What keeps hirers safe?', 'Verified workers, a 4-digit start code on arrival, live tracking only during the job, SOS on both sides, disputes within 7 days and a 7-day re-work guarantee on in-app jobs.'],
       ['Where does it launch?', 'Faisalabad first, through the ABWA Knowledge Village network, with 300 verified MaxPerts live before hirer marketing starts. Lahore and Islamabad/Rawalpindi come next.'],
-      ['I want to invest. What next?', 'Message us on WhatsApp or email ' + site.email + '. We will send the business plan and set up a call with the founder.']
+      ['I want to invest. What next?', 'Message us on WhatsApp or email ' + site.email + '. We will send the business plan, including the financial model, and set up a call with the founder.']
     ],
     ctaTitle: 'Let’s put a MaxPert on every street', ctaText: 'Investor, partner, housing society, or a skilled worker who wants in early? Talk to us directly.'
   };

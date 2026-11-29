@@ -3953,6 +3953,7 @@ class Component extends DCLogic {
   setLite() {
     this.lite = true;
     if (this.root) this.root.setAttribute('data-lite', '1');
+    if (this.pj3) { this.pj3.dispose(); this.pj3 = null; this.setState({ pj3d: 0 }); }
   }
 
   benchLite() {
@@ -3962,8 +3963,12 @@ class Component extends DCLogic {
       for (let i = 0; i < 150000; i++) a += Math.sqrt(i) * Math.sin(i);
       best = Math.min(best, performance.now() - s);
     }
-    this.benchMs = best + (a > 0 ? 0 : 0);
-    if (best > 3) this.setLite();
+    this.benchMs = Math.min(this.benchMs || 1e9, best + (a > 0 ? 0 : 0));
+    // a busy moment can make a fast device look slow: only give up on effects after three slow runs
+    this.benchN = (this.benchN || 0) + 1;
+    if (this.benchMs <= 3) return;
+    if (this.benchN < 3) { this.liteT = setTimeout(() => this.benchLite(), 1500); return; }
+    this.setLite();
   }
 
   tick(now) {

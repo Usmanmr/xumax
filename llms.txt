@@ -36,7 +36,7 @@
 
 ## Max apps
 
-- [MaxPerts (mXp)](https://www.xumax.site/mxp/): MaxPerts is an Uber-style Android app for Pakistan: hire nearby verified plumbers, electricians and AC technicians with open pricing, live GPS tracking, SOS and Urdu/English screens. Always free for workers. Now raising funding.
+- [MaxPerts (mXp)](https://www.xumax.site/mxp/): MaxPerts is an Uber-style Android marketplace for Pakistan: hire nearby verified plumbers, electricians, AC technicians, carpenters, painters and labourers, agree a price, track them live with SOS, and rate. 0% commission for workers, forever. Now raising funding.
 - [MaxCampusManager (mCm)](https://www.xumax.site/mcm/): MaxCampusManager is campus management for colleges and universities: student records, classes and sections, daily attendance with 75% alerts, staff and HR, across many campuses in one system.
 - [MaxHospitalManager (mHm)](https://www.xumax.site/mhm/): MaxHospitalManager is hospital management built around how hospital teams already work: patient registration, OPD, admissions and discharge, live bed occupancy, OT scheduling, pharmacy stock and automatic reports.
 - [MaxVehicleManager (mVm)](https://www.xumax.site/mvm/): MaxVehicleManager runs a company’s vehicles and staff pick and drop, logging where and when every person is picked up and dropped off. Plugs into MaxHospitalManager or MaxCampusManager.

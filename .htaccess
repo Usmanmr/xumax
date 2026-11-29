@@ -32,3 +32,4 @@ RedirectMatch 404 ^/\.(git|github|build|claude)(/|$)
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml application/json
 </IfModule>
+ErrorDocument 404 https://www.xumax.site/

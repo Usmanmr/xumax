@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      restore:
+        description: "Files edited on the server to put back to their committed copy before pulling (space separated, e.g. .htaccess)"
+        required: false
+        default: ""
 
 concurrency:
   group: deploy
@@ -22,6 +27,7 @@ jobs:
       CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
       CPANEL_REPO_PATH: ${{ secrets.CPANEL_REPO_PATH }}
       GH_TOKEN: ${{ github.token }}
+      RESTORE: ${{ inputs.restore }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +41,18 @@ jobs:
                     --get "${CPANEL_HOST}/execute/$1" "${@:2}"; }
           live_head() { api VersionControl/retrieve | jq -r --arg p "$CPANEL_REPO_PATH" \
                           '.data[] | select(.repository_root == $p) | .last_update.identifier // empty'; }
+
+          # only on a manual run that names them: put server-edited files back so git can pull
+          if [ -n "${RESTORE:-}" ]; then
+            base=$(live_head)
+            for f in $RESTORE; do
+              echo "Restoring $f to its copy in ${base:0:7}"
+              git show "$base:$f" > /tmp/committed
+              curl -sS --fail-with-body --max-time 90 -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}" \
+                "${CPANEL_HOST}/execute/Fileman/save_file_content" --data-urlencode "dir=${CPANEL_REPO_PATH}" \
+                --data-urlencode "file=$f" --data-urlencode "content@/tmp/committed" | jq -e '.status == 1' >/dev/null
+            done
+          fi
 
           echo "Asking cPanel to pull main…"
           res=$(api VersionControl/update --data-urlencode "repository_root=${CPANEL_REPO_PATH}" --data-urlencode "branch=main")

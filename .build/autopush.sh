@@ -15,7 +15,7 @@ log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $1" >> "$LOG"; }
 git rev-parse --git-dir >/dev/null 2>&1 || exit 0
 
 # regenerate the landing pages when the homepage or their content changed
-if [ -n "$(git status --porcelain -- index.html .build/seo)" ]; then
+if [ -n "$(git status --porcelain -- index.html .build/seo .build/apps)" ]; then
   if ! out=$(node .build/seo/build.js 2>&1); then
     log "build failed: $out"
     say "Auto-publish: the page build failed, so nothing was pushed. $(echo "$out" | tail -1)"

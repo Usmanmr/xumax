@@ -829,6 +829,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 @keyframes fundPing{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--pjc) 75%,transparent)}to{box-shadow:0 0 0 11px transparent}}
 .pj-fund span{font-size:13.5px;font-weight:700;line-height:1.45;color:var(--mut)}
 .pj-go .ic{width:16px;height:16px}
+.pj-gos{display:flex;flex-wrap:wrap;gap:10px 22px}
 /* the mini demos */
 .pj-demo{margin-top:auto;display:flex;flex-direction:column;gap:10px;border-radius:18px;background:rgba(6,5,40,.6);border:1px solid rgba(160,150,255,.16);padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .dd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--mut)}
@@ -2463,7 +2464,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
             <p>Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.</p>
             <ul class="pj-feats"><li>Nearby pros on a live map</li><li>Plumbers, electricians, AC techs</li><li>Live arrival time</li><li>Free for workers, always</li></ul>
             <div class="pj-fund"><b>Now raising funding</b><span>MaxPerts is our flagship project. We’re raising funding to take it to launch, and we’d love to hear from investors and partners.</span></div>
-            <a class="pj-go" href="#contact">Talk to us about investing <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+            <span class="pj-gos"><a class="pj-go" href="/mxp/">Explore MaxPerts <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a><a class="pj-go" href="/mxp/#invest">Talk to us about investing <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></span>
           </div>
           <div class="pj-demo d-mxp" data-pro="{{ pj.mxp }}">
             <svg class="dx-map" viewBox="0 0 280 100" aria-hidden="true">
@@ -2522,6 +2523,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-mcm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mcm"></use></svg></span><span class="pj-name"><h3>MaxCampusManager</h3><span class="pj-meta"><span class="pj-tag">mCm</span><span class="pj-code">Education</span><span class="pj-st">In development</span></span></span></div>
           <p>Campus management for colleges and universities: student records and attendance in one place.</p>
+          <a class="pj-go" href="/mcm/">See how mCm works <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mcm" data-on="{{ pj.mcm }}">
             <div class="dd-head"><span>BSc CS · Section A</span><b>{{ pj.mcmCount }}</b></div>
             <div class="dc-grid"><span class="stu" style="--i:0">AK</span><span class="stu" style="--i:1">SR</span><span class="stu" style="--i:2">BM</span><span class="stu" style="--i:3">HN</span><span class="stu" style="--i:4">ZA</span><span class="stu" style="--i:5">FT</span><span class="stu ab" style="--i:6">UQ</span><span class="stu" style="--i:7">MI</span><span class="stu" style="--i:8">RS</span><span class="stu" style="--i:9">NK</span></div>
@@ -2532,6 +2534,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-mhm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mhm"></use></svg></span><span class="pj-name"><h3>MaxHospitalManager</h3><span class="pj-meta"><span class="pj-tag">mHm</span><span class="pj-code">Healthcare</span><span class="pj-st">In development</span></span></span></div>
           <p>The Max family’s hospital management app, built around how hospital teams already work.</p>
+          <a class="pj-go" href="/mhm/">See how mHm works <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mhm">
             <div class="dd-head"><span>Ward 3 · live</span><b class="bpm">72 bpm</b></div>
             <svg class="ecg" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true"><path class="ecg-bg" d="M0 20h34l5-9 7 19 6-26 6 16h38l5-9 7 19 6-26 6 16h38l5-9 7 19 6-26 6 16h29"></path><path class="ecg-ln" pathLength="100" d="M0 20h34l5-9 7 19 6-26 6 16h38l5-9 7 19 6-26 6 16h38l5-9 7 19 6-26 6 16h29"></path></svg>
@@ -2547,6 +2550,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-mvm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mvm"></use></svg></span><span class="pj-name"><h3>MaxVehicleManager</h3><span class="pj-meta"><span class="pj-tag">mVm</span><span class="pj-code">Fleet &amp; transport</span><span class="pj-st">Built</span></span></span></div>
           <p>Runs a company’s vehicles and staff pick and drop, logging where and when every person is picked up and dropped off. Plugs into MaxHospitalManager or MaxCampusManager.</p>
+          <a class="pj-go" href="/mvm/">See how mVm works <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mvm" data-stop="{{ pj.mvm }}">
             <svg class="dv-map" viewBox="0 0 280 100" aria-hidden="true">
               <path class="dv-grid" d="M0 20H280M0 50H280M0 80H280M40 0V100M100 0V100M160 0V100M220 0V100"></path>
@@ -2568,6 +2572,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-myt" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-myt"></use></svg></span><span class="pj-name"><h3>MaxYoutify</h3><span class="pj-meta"><span class="pj-tag">mYt</span><span class="pj-code">Music</span><span class="pj-st">App</span></span></span></div>
           <p>Gives your Spotify playlist a makeover: nine vibes from vinyl turntable to hologram, with synced YouTube videos. Installs like an app.</p>
+          <a class="pj-go" href="https://myt.xumax.site" target="_blank" rel="noopener">Open myt.xumax.site <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-myt" data-vibe="{{ pj.vibe }}" data-play="{{ pj.play }}">
             <div class="dy-deck"><span class="dy-vinyl"><i></i></span><span class="dy-arm"></span></div>
             <div class="dy-side">
@@ -2587,6 +2592,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-mft" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mft"></use></svg></span><span class="pj-name"><h3>MaxFamilyTree</h3><span class="pj-meta"><span class="pj-tag">mFt</span><span class="pj-code">Family &amp; heritage</span><span class="pj-st">In development</span></span></span></div>
           <p>Sort and view your entire family tree with ease, on your phone or on your computer.</p>
+          <a class="pj-go" href="/mft/">See how mFt works <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mft" data-gen="{{ pj.gen }}" data-view="{{ pj.view }}">
             <div class="dd-head"><span class="df-seg"><button type="button" class="dchip {{ pj.vPhone }}" onClick="{{ pj.toPhone }}">Phone</button><button type="button" class="dchip {{ pj.vPc }}" onClick="{{ pj.toPc }}">Computer</button></span><b>{{ pj.genCount }}</b></div>
             <div class="df-frame"><svg class="df-tree" viewBox="0 0 280 112" aria-hidden="true">
@@ -2604,6 +2610,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-mom" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mom"></use></svg></span><span class="pj-name"><h3>MaxOrderManager</h3><span class="pj-meta"><span class="pj-tag">mOm</span><span class="pj-code">Social selling</span><span class="pj-st">Built</span></span></span></div>
           <p>Online order tracking and delivery management for small businesses that sell on social media and WhatsApp groups, with a built-in payment gateway so customers pay online.</p>
+          <a class="pj-go" href="/mom/">See how mOm works <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mom" data-step="{{ pj.mom }}">
             <div class="dd-head"><b>{{ pj.momOrder }}</b><span class="do-src"><sc-for list="{{ pj.chans }}" as="c" hint-placeholder-count="3"><button type="button" class="dchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></span></div>
             <div class="do-chat"><span class="do-in">{{ pj.momAsk }}</span><span class="do-out">{{ pj.momReply }}</span></div>
@@ -2616,6 +2623,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="app-glow" aria-hidden="true"></span>
             <div class="pj-top"><span class="pj-ico pj-mam" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mam"></use></svg></span><span class="pj-name"><h3>MaxAppointmentManager</h3><span class="pj-meta"><span class="pj-tag">mAm</span><span class="pj-code">Clinics &amp; doctors</span><span class="pj-st">Built</span></span></span></div>
           <p>An easy appointment system for doctors to keep track of their schedule and their patients: see the whole day at a glance, book free slots and call the next patient in.</p>
+          <a class="pj-go" href="/mam/">See how mAm works <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mam">
             <div class="dd-head"><span>Today at the clinic</span><b>{{ pj.mamCount }}</b></div>
             <div class="da-slots">

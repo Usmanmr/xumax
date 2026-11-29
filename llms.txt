@@ -34,6 +34,18 @@
 - [Oman](https://www.xumax.site/oman/): Maintenance, hotel housekeeping, ordering and custom business apps for SMEs in Muscat, Sohar and Salalah. Fixed price, live in weeks.
 - [USA](https://www.xumax.site/usa/): Custom maintenance, ordering, booking and operations apps for US small and medium businesses. Fixed price, live in weeks, at a fraction of US agency cost.
 
+## Max apps
+
+- [MaxPerts (mXp)](https://www.xumax.site/mxp/): MaxPerts is an Uber-style Android app for Pakistan: hire nearby verified plumbers, electricians and AC technicians with open pricing, live GPS tracking, SOS and Urdu/English screens. Always free for workers. Now raising funding.
+- [MaxCampusManager (mCm)](https://www.xumax.site/mcm/): MaxCampusManager is campus management for colleges and universities: student records, classes and sections, daily attendance with 75% alerts, staff and HR, across many campuses in one system.
+- [MaxHospitalManager (mHm)](https://www.xumax.site/mhm/): MaxHospitalManager is hospital management built around how hospital teams already work: patient registration, OPD, admissions and discharge, live bed occupancy, OT scheduling, pharmacy stock and automatic reports.
+- [MaxVehicleManager (mVm)](https://www.xumax.site/mvm/): MaxVehicleManager runs a company’s vehicles and staff pick and drop, logging where and when every person is picked up and dropped off. Plugs into MaxHospitalManager or MaxCampusManager.
+- [MaxFamilyTree (mFt)](https://www.xumax.site/mft/): MaxFamilyTree lets you sort and view your entire family tree with ease, on your phone or on your computer.
+- [MaxOrderManager (mOm)](https://www.xumax.site/mom/): MaxOrderManager is online order tracking and delivery management for small businesses that sell on social media and WhatsApp groups, with a built-in payment gateway so customers pay online.
+- [MaxAppointmentManager (mAm)](https://www.xumax.site/mam/): MaxAppointmentManager is an easy appointment system for doctors to keep track of their schedule and their patients: see the whole day at a glance, book free slots and call the next patient in.
+- [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.
+- [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.
+
 ## Contact
 
 - Book a free Problem Hunt: https://www.xumax.site/#contact

@@ -23,24 +23,42 @@ jobs:
       CPANEL_REPO_PATH: ${{ secrets.CPANEL_REPO_PATH }}
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Pull the new commit on cPanel
         run: |
           set -euo pipefail
           api() { curl -sS --fail-with-body --max-time 90 \
                     -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}" \
-                    --get "${CPANEL_HOST}/execute/VersionControl/$1" "${@:2}"; }
+                    --get "${CPANEL_HOST}/execute/$1" "${@:2}"; }
+          live_head() { api VersionControl/retrieve | jq -r --arg p "$CPANEL_REPO_PATH" \
+                          '.data[] | select(.repository_root == $p) | .last_update.identifier // empty'; }
 
           echo "Asking cPanel to pull main…"
-          res=$(api update --data-urlencode "repository_root=${CPANEL_REPO_PATH}" --data-urlencode "branch=main")
+          res=$(api VersionControl/update --data-urlencode "repository_root=${CPANEL_REPO_PATH}" --data-urlencode "branch=main")
           if [ "$(echo "$res" | jq -r '.status')" != "1" ]; then
+            err=$(echo "$res" | jq -r '.errors | join("\n")')
             echo "::error::cPanel refused the update: $(echo "$res" | jq -c '.errors')"
+            # files edited on the server block the pull: show how each differs from the committed copy
+            if echo "$err" | grep -q 'would be overwritten'; then
+              base=$(live_head)
+              echo "public_html is at ${base:0:7}; files changed on the server:"
+              echo "$err" | sed -n 's/^\t//p' | while read -r f; do
+                echo "::group::$f (server copy vs commit ${base:0:7})"
+                api Fileman/get_file_content --data-urlencode "dir=${CPANEL_REPO_PATH}" --data-urlencode "file=$f" \
+                  | jq -r '.data.content' > /tmp/server-copy || true
+                git show "$base:$f" | diff -u - /tmp/server-copy || true
+                echo "::endgroup::"
+              done
+            fi
             exit 1
           fi
 
           # check that public_html now sits on this commit (a newer push also counts)
           for i in 1 2 3 4 5 6; do
-            head=$(api retrieve | jq -r --arg p "$CPANEL_REPO_PATH" \
-                    '.data[] | select(.repository_root == $p) | .last_update.identifier // empty')
+            head=$(live_head)
             if [ "$head" = "$GITHUB_SHA" ]; then echo "Live at ${head:0:7}"; exit 0; fi
             if [ -n "$head" ] && [ "$(gh api "repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...${head}" --jq .status 2>/dev/null)" = "ahead" ]; then
               echo "Live at newer ${head:0:7}"; exit 0

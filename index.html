@@ -1014,6 +1014,12 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pj-stage[data-3d="1"] .pj-fb{opacity:0;pointer-events:none}
 .pj-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);transition:bottom .45s var(--ease-out);white-space:nowrap;font-size:13px;font-weight:800;color:var(--fg);background:rgba(10,8,50,.7);border:1px solid rgba(160,150,255,.2);padding:6px 14px;border-radius:999px;pointer-events:none}
 .pj-stage[data-sel="1"] .pj-hint{bottom:66px}
+.pj-hint,.xm .pj-open{z-index:200}
+.pj-lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s}
+.pj-stage[data-3d="1"] .pj-lbls{opacity:1}
+.pj-lbl{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;color:#fff;transform:translate(-9999px,0);transform-origin:0 0;opacity:0;will-change:transform,opacity;text-shadow:0 1px 2px rgba(6,5,40,.95),0 2px 12px rgba(6,5,40,.9)}
+.pj-lbl b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.05;letter-spacing:.01em}
+.pj-lbl small{font-size:11.5px;font-weight:800;color:rgba(255,255,255,.82)}
 .xm .pj-open{position:absolute;left:50%;bottom:14px;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(145deg,var(--pjc),var(--pjd));box-shadow:0 14px 30px -12px var(--pjc),inset 0 1px 0 rgba(255,255,255,.4);opacity:0;pointer-events:none;transform:translate(-50%,12px) scale(.94);transition:opacity .4s,transform .5s var(--ease-back)}
 .pj-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pj-stage[data-sel="1"] .pj-open{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition-delay:.9s,.9s}
@@ -1038,6 +1044,8 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
   .d-mwm{flex-direction:column;align-items:stretch}
   .dm-qr{width:96px;height:96px;align-self:center}
   .pj-hint{font-size:12px}
+  .pj-lbl small{display:none}
+  .pj-lbl b{font-size:17px}
 }
 @media (prefers-reduced-motion: reduce){
   .app{transform:none}
@@ -2374,8 +2382,19 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
         <h2>Things we’ve built. <em>And things we’re building.</em></h2>
         <p>Our own Max apps, plus work we’ve done for clients. Spin the family, then try each app right here.</p>
       </div>
-      <div class="pj-stage rv {{ rv.pjs }}" data-rv="pjs" data-3d="{{ pj.on3d }}" data-sel="{{ pj.selOn }}" ref="{{ setPjStage }}" data-tip="My app family, made of pure sparkle. Pick one and the core pulls it in. I’m the core. Obviously.">
-        <canvas class="pj-cv" ref="{{ setPjCv }}" aria-label="The nine Max apps as particle logos orbiting a glowing core. Drag to spin; select an app to pull it into the core." role="img"></canvas>
+      <div class="pj-stage rv {{ rv.pjs }}" data-rv="pjs" data-3d="{{ pj.on3d }}" data-sel="{{ pj.selOn }}" ref="{{ setPjStage }}" data-tip="My app family, made of pure sparkle. That big X in the middle feeds them all. Pick one and it pulls it home.">
+        <canvas class="pj-cv" ref="{{ setPjCv }}" aria-label="The nine Max apps as particle logos orbiting a glowing particle X that feeds them. Drag to spin; select an app to pull it into the core." role="img"></canvas>
+        <div class="pj-lbls" aria-hidden="true">
+          <span class="pj-lbl" data-app="mwm" ref="{{ setPjLbl }}"><b>mWm</b><small>MaxWorkManager</small></span>
+          <span class="pj-lbl" data-app="mcm" ref="{{ setPjLbl }}"><b>mCm</b><small>MaxCampusManager</small></span>
+          <span class="pj-lbl" data-app="mhm" ref="{{ setPjLbl }}"><b>mHm</b><small>MaxHospitalManager</small></span>
+          <span class="pj-lbl" data-app="mvm" ref="{{ setPjLbl }}"><b>mVm</b><small>MaxVehicleManager</small></span>
+          <span class="pj-lbl" data-app="myt" ref="{{ setPjLbl }}"><b>mYt</b><small>MaxYoutify</small></span>
+          <span class="pj-lbl" data-app="mxp" ref="{{ setPjLbl }}"><b>mXp</b><small>MaxPerts</small></span>
+          <span class="pj-lbl" data-app="mft" ref="{{ setPjLbl }}"><b>mFt</b><small>MaxFamilyTree</small></span>
+          <span class="pj-lbl" data-app="mom" ref="{{ setPjLbl }}"><b>mOm</b><small>MaxOrderManager</small></span>
+          <span class="pj-lbl" data-app="mam" ref="{{ setPjLbl }}"><b>mAm</b><small>MaxAppointmentManager</small></span>
+        </div>
         <div class="pj-fb">
           <button type="button" class="pj-fbt" style="--i:0" onClick="{{ pj.go.mwm }}" aria-label="Jump to mWm"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span>mWm</span></button>
           <button type="button" class="pj-fbt" style="--i:1" onClick="{{ pj.go.mcm }}" aria-label="Jump to mCm"><span class="pj-ico pj-mcm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mcm"></use></svg></span><span>mCm</span></button>
@@ -2974,6 +2993,8 @@ class Component extends DCLogic {
     this.setForm = (el) => { this.formEl = el; };
     this.pjCards = new Map();
     this.setPjCard = (el) => { if (el) this.pjCards.set(el.getAttribute('data-app'), el); };
+    this.pjLbls = new Map();
+    this.setPjLbl = (el) => { if (el) this.pjLbls.set(el.getAttribute('data-app'), el); };
     this.setPjStage = (el) => { this.pjStage = el; };
     this.setPjCv = (el) => { this.pjCv = el; };
     this.setPjGrid = (el) => { this.pjGrid = el; };
@@ -3226,6 +3247,8 @@ class Component extends DCLogic {
 
   // Each app is a logo made of particles in its own colours, orbiting the core.
   // Selecting one spirals its particles into the core; letting go bursts them back out.
+  // Each app is a logo made of particles in its own colours, orbiting a particle X in a particle orb.
+  // The core keeps feeding streams of particles out to the logos. Selecting one spirals it into the core.
   buildPj3(T) {
     const APPS = [
       ['mwm', 'mWm', 'MaxWorkManager', 'Maintenance', '#ff7a4f', '#d9481f'],
@@ -3238,34 +3261,30 @@ class Component extends DCLogic {
       ['mom', 'mOm', 'MaxOrderManager', 'Social selling', '#ff5fc8', '#b8238f'],
       ['mam', 'mAm', 'MaxAppointmentManager', 'Clinics & doctors', '#3dd6f5', '#1287b8']
     ];
-    // trace each logo (icon + code) onto a small canvas and keep the lit pixels
-    const CW = 128, CH = 140;
+    // trace each app icon onto a small canvas and keep the lit pixels
+    const CW = 128;
     const sample = (a) => new Promise((res) => {
-      const c = document.createElement('canvas'); c.width = CW; c.height = CH;
+      const c = document.createElement('canvas'); c.width = c.height = CW;
       const x = c.getContext('2d');
       const done = () => {
-        x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-        x.font = '600 46px Fredoka, Nunito, sans-serif';
-        x.fillText(a[1], CW / 2, CH - 8);
-        const d = x.getImageData(0, 0, CW, CH).data, pts = [];
-        for (let yy = 0; yy < CH; yy++) for (let xx = 0; xx < CW; xx++) if (d[(yy * CW + xx) * 4 + 3] > 140) pts.push(xx, yy);
+        const d = x.getImageData(0, 0, CW, CW).data, pts = [];
+        for (let yy = 0; yy < CW; yy++) for (let xx = 0; xx < CW; xx++) if (d[(yy * CW + xx) * 4 + 3] > 140) pts.push(xx, yy);
         res(pts);
       };
       const sym = document.getElementById('pji-' + a[0]);
       if (!sym) { done(); return; }
       const img = new Image();
-      img.onload = () => { try { x.drawImage(img, 17, 2, 94, 94); } catch (e) { /* text only */ } done(); };
+      img.onload = () => { try { x.drawImage(img, 2, 2, 124, 124); } catch (e) { /* empty logo */ } done(); };
       img.onerror = done;
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 48 48" color="#ffffff" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' + sym.innerHTML + '</svg>');
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="124" height="124" viewBox="0 0 48 48" color="#ffffff" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' + sym.innerHTML + '</svg>');
     });
-    const fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('600 40px Fredoka').catch(() => null) : Promise.resolve();
-    fontReady.then(() => Promise.all(APPS.map(sample))).then((sets) => {
+    Promise.all(APPS.map(sample)).then((sets) => {
       if (!this.pjCv || this.pj3 || this.lite) return;
-      this.makePj3(T, APPS, sets, CW, CH);
+      this.makePj3(T, APPS, sets, CW);
     }).catch(() => { /* no 3D: the floating icon row stays */ });
   }
 
-  makePj3(T, APPS, sets, CW, CH) {
+  makePj3(T, APPS, sets, CW) {
     const cv = this.pjCv, stage = this.pjStage;
     const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' });
     const PR = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -3274,24 +3293,14 @@ class Component extends DCLogic {
     renderer.setClearColor(0x000000, 0);
     const scene = new T.Scene();
     const cam = new T.PerspectiveCamera(34, 2, 0.1, 60);
-    scene.add(new T.AmbientLight(0x9a92ff, 1.1));
-    const key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(-5, 7, 9); scene.add(key);
-    const glow = new T.PointLight(0xff7a4f, 26, 9, 2); scene.add(glow);
 
-    // the core: MaxBot-orange energy ball in a faint cage with two rings, plus a shock ring for arrivals
-    const core = new T.Group(); scene.add(core);
-    const ballMat = new T.MeshStandardMaterial({ color: 0xff8a5c, emissive: 0xff5a2a, emissiveIntensity: 1.25, roughness: 0.3, metalness: 0.15 });
-    const ball = new T.Mesh(new T.SphereGeometry(0.56, 48, 32), ballMat); core.add(ball);
-    const cage = new T.Mesh(new T.IcosahedronGeometry(1.02, 1), new T.MeshBasicMaterial({ color: 0xc3bdff, wireframe: true, transparent: true, opacity: 0.16 })); core.add(cage);
-    const ringAM = new T.MeshBasicMaterial({ color: 0xff9b6b, transparent: true, opacity: 0.6 });
-    const ringA = new T.Mesh(new T.TorusGeometry(1.42, 0.022, 12, 120), ringAM); ringA.rotation.x = Math.PI / 2.4; core.add(ringA);
-    const ringB = new T.Mesh(new T.TorusGeometry(1.62, 0.014, 10, 120), new T.MeshBasicMaterial({ color: 0x8f86ff, transparent: true, opacity: 0.45 })); ringB.rotation.set(Math.PI / 1.7, 0.5, 0); core.add(ringB);
+    // a thin ring round the core, and a shock ring when an app lands in it
     const waveM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending });
     const wave = new T.Mesh(new T.TorusGeometry(1, 0.03, 8, 140), waveM); wave.rotation.x = Math.PI / 2; scene.add(wave);
 
     const R = 4.2;
     let RX = R, RZ = R;
-    const orbit = new T.Mesh(new T.TorusGeometry(R, 0.01, 8, 220), new T.MeshBasicMaterial({ color: 0x8f86ff, transparent: true, opacity: 0.18 }));
+    const orbit = new T.Mesh(new T.TorusGeometry(R, 0.01, 8, 220), new T.MeshBasicMaterial({ color: 0x8f86ff, transparent: true, opacity: 0.16 }));
     orbit.rotation.x = Math.PI / 2; scene.add(orbit);
     const DN = 420, dpos = new Float32Array(DN * 3);
     for (let i = 0; i < DN; i++) {
@@ -3302,17 +3311,18 @@ class Component extends DCLogic {
     const dust = new T.Points(dustG, new T.PointsMaterial({ color: 0xc3bdff, size: 0.045, transparent: true, opacity: 0.6, depthWrite: false }));
     scene.add(dust);
 
-    // ---- particles: every logo, one soft halo per logo, and a swirling shell round the core
+    // ---- particles. kinds: 0 logo (+ its halo), 1 orb shell, 2 the X, 3 feed stream
     const small = (stage.clientWidth || 800) < 640;
-    const PER = small ? 620 : 1000, SHELL = small ? 260 : 380, NA = APPS.length;
-    const M = NA * (PER + 1) + SHELL;
+    const PER = small ? 620 : 950, SHELL = small ? 380 : 620, XN = small ? 1100 : 1700, FEED = small ? 60 : 110, NA = APPS.length;
+    const M = NA * (PER + 1) + SHELL + XN + NA * FEED;
     const P = new Float32Array(M * 3), COL = new Float32Array(M * 3), SZ = new Float32Array(M), AL = new Float32Array(M);
-    const own = new Int16Array(M), LX = new Float32Array(M), LY = new Float32Array(M), PH = new Float32Array(M);
+    const kind = new Uint8Array(M), own = new Int16Array(M), LX = new Float32Array(M), LY = new Float32Array(M), LZ = new Float32Array(M), PH = new Float32Array(M);
     const TH = new Float32Array(M), PHI = new Float32Array(M), RAD = new Float32Array(M), SP = new Float32Array(M);
     const DL = new Float32Array(M), A = new Float32Array(M), BS = new Float32Array(M), BC = new Float32Array(M * 3);
+    const FU = new Float32Array(M), FT = new Int32Array(M);
     const hex = (h) => { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
-    const LS = 1.8 / CW;
-    const L = APPS.map((a, i) => ({ key: a[0], code: a[1], name: a[2], field: a[3], c1: hex(a[4]), c2: hex(a[5]), th: (i / NA) * Math.PI * 2, tgt: 0, since: 0.35 + i * 0.13, hov: 0, avg: 1, landed: false, cx: 0, cy: 0, cz: 0, sx: 0, sy: 0, sr: 0, sd: 0 }));
+    const LS = (small ? 1.5 : 1.9) / CW;
+    const L = APPS.map((a, i) => ({ key: a[0], code: a[1], name: a[2], field: a[3], c1: hex(a[4]), c2: hex(a[5]), th: (i / NA) * Math.PI * 2, tgt: 0, since: 0.35 + i * 0.13, hov: 0, avg: 1, landed: false, p0: 0, cx: 0, cy: 0, cz: 0, sx: 0, sy: 0, sr: 0, sd: 0, lbl: this.pjLbls.get(a[0]) || null }));
     let j = 0;
     const setCoreSwirl = (k, rMin, rMax) => {
       TH[k] = Math.random() * Math.PI * 2; PHI[k] = Math.acos(2 * Math.random() - 1);
@@ -3320,29 +3330,71 @@ class Component extends DCLogic {
     };
     L.forEach((l, i) => {
       const pts = sets[i], np = pts.length / 2;
+      l.p0 = j;
       for (let n = 0; n < PER; n++, j++) {
-        own[j] = i;
-        let px = CW / 2, py = CH / 2;
+        kind[j] = 0; own[j] = i;
+        let px = CW / 2, py = CW / 2;
         if (np) { const q = Math.floor(Math.random() * np); px = pts[q * 2] + Math.random() - 0.5; py = pts[q * 2 + 1] + Math.random() - 0.5; }
-        LX[j] = (px - CW / 2) * LS; LY[j] = -(py - CH * 0.5) * LS;
-        const f = Math.min(1, py / CH) * 0.95, lift = Math.random() * 0.22, sparkle = Math.random() < 0.1 ? 0.55 : 0;
+        LX[j] = (px - CW / 2) * LS; LY[j] = -(py - CW / 2) * LS;
+        const f = Math.min(1, py / CW) * 0.95, lift = Math.random() * 0.22, sparkle = Math.random() < 0.1 ? 0.55 : 0;
         for (let c = 0; c < 3; c++) { let v = l.c1[c] + (l.c2[c] - l.c1[c]) * f; v += (1 - v) * (lift + sparkle); BC[j * 3 + c] = v; }
-        BS[j] = (0.042 + Math.random() * 0.032) * (sparkle ? 1.3 : 1); AL[j] = 0.75 + Math.random() * 0.25;
+        BS[j] = (0.045 + Math.random() * 0.035) * (sparkle ? 1.3 : 1); AL[j] = 0.75 + Math.random() * 0.25;
         PH[j] = Math.random() * Math.PI * 2; DL[j] = 0.6 * Math.pow(Math.random(), 1.4);
-        setCoreSwirl(j, 0.18, 0.95); A[j] = 1;
+        setCoreSwirl(j, 0.3, 1.35); A[j] = 1;
       }
       // the halo: one big, faint glow behind the logo
-      own[j] = i; LX[j] = 0; LY[j] = 0.12; BS[j] = 2.3; AL[j] = 0.13; PH[j] = 0; DL[j] = 0.25;
+      kind[j] = 0; own[j] = i; LX[j] = 0; LY[j] = 0; BS[j] = 2.3; AL[j] = 0.12; PH[j] = 0; DL[j] = 0.25;
       for (let c = 0; c < 3; c++) BC[j * 3 + c] = l.c1[c];
       TH[j] = 0; PHI[j] = 0; RAD[j] = 0; SP[j] = 0; A[j] = 1; j++;
     });
-    const shell0 = j;
+    // the orb: a swirling shell of particles round the X
     for (let n = 0; n < SHELL; n++, j++) {
-      own[j] = -1; setCoreSwirl(j, 0.72, 1.3); PH[j] = Math.random() * Math.PI * 2;
+      kind[j] = 1; own[j] = -1; setCoreSwirl(j, 1.5, 1.85); PH[j] = Math.random() * Math.PI * 2;
       const w = Math.random();
       BC[j * 3] = 1; BC[j * 3 + 1] = 0.55 + w * 0.3; BC[j * 3 + 2] = 0.35 + w * 0.35;
-      BS[j] = 0.035 + Math.random() * 0.035; AL[j] = 0.5 + Math.random() * 0.4; A[j] = 1;
+      BS[j] = 0.034 + Math.random() * 0.036; AL[j] = 0.55 + Math.random() * 0.4; A[j] = 1;
     }
+    // the X: two bold strokes with round ends, given a round, tube-like depth
+    {
+      const XW = 128, xc = document.createElement('canvas'); xc.width = xc.height = XW;
+      const xx = xc.getContext('2d');
+      xx.strokeStyle = '#fff'; xx.lineWidth = 30; xx.lineCap = 'round';
+      xx.beginPath(); xx.moveTo(26, 26); xx.lineTo(102, 102); xx.moveTo(102, 26); xx.lineTo(26, 102); xx.stroke();
+      const d = xx.getImageData(0, 0, XW, XW).data, pts = [];
+      for (let yy = 0; yy < XW; yy++) for (let x2 = 0; x2 < XW; x2++) if (d[(yy * XW + x2) * 4 + 3] > 140) pts.push(x2, yy);
+      const np = pts.length / 2, XS = 2.5 / XW, HW = 15;
+      const segD = (px, py, ax, ay, bx, by) => { const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy))); return Math.hypot(px - ax - vx * t, py - ay - vy * t); };
+      for (let n = 0; n < XN; n++, j++) {
+        kind[j] = 2; own[j] = -1;
+        const q = Math.floor(Math.random() * Math.max(1, np));
+        const px = np ? pts[q * 2] + Math.random() - 0.5 : XW / 2, py = np ? pts[q * 2 + 1] + Math.random() - 0.5 : XW / 2;
+        const dd = Math.min(segD(px, py, 26, 26, 102, 102), segD(px, py, 102, 26, 26, 102), HW);
+        const depth = Math.sqrt(Math.max(0, HW * HW - dd * dd)) * XS;
+        LX[j] = (px - XW / 2) * XS; LY[j] = -(py - XW / 2) * XS;
+        LZ[j] = (Math.random() < 0.5 ? -1 : 1) * depth * (Math.random() < 0.72 ? 0.85 + Math.random() * 0.15 : Math.random());
+        const w = Math.random(), edge = dd / HW, sparkle = Math.random() < 0.08 ? 0.6 : 0;
+        BC[j * 3] = 1; BC[j * 3 + 1] = 0.42 + w * 0.22 + (1 - edge) * 0.12; BC[j * 3 + 2] = 0.24 + w * 0.2;
+        for (let c = 0; c < 3; c++) BC[j * 3 + c] += (1 - BC[j * 3 + c]) * sparkle;
+        BS[j] = (0.05 + Math.random() * 0.035) * (sparkle ? 1.3 : 1); AL[j] = 0.7 + Math.random() * 0.3; PH[j] = Math.random() * Math.PI * 2; A[j] = 1;
+      }
+    }
+    // the feed: streams of particles flowing from the core out to every logo
+    const FB = new Float32Array(M * 4);
+    const resetFeed = (k, first) => {
+      FU[k] = first ? Math.random() : 0;
+      SP[k] = 0.28 + Math.random() * 0.3;
+      FT[k] = L[own[k]].p0 + Math.floor(Math.random() * PER);
+      const r = 0.25 + Math.random() * 0.45, a = Math.random() * Math.PI * 2;
+      FB[k * 4] = Math.cos(a) * r; FB[k * 4 + 1] = (Math.random() - 0.5) * 0.6; FB[k * 4 + 2] = Math.sin(a) * r;
+      FB[k * 4 + 3] = (0.7 + Math.random() * 1.3) * (Math.random() < 0.5 ? -1 : 1);
+    };
+    L.forEach((l, i) => {
+      for (let n = 0; n < FEED; n++, j++) {
+        kind[j] = 3; own[j] = i; PH[j] = Math.random() * Math.PI * 2;
+        BS[j] = 0.055 + Math.random() * 0.04; AL[j] = 0.8 + Math.random() * 0.2; A[j] = 0;
+        resetFeed(j, true);
+      }
+    });
     COL.set(BC);
     const g = new T.BufferGeometry();
     const posA = new T.BufferAttribute(P, 3).setUsage(T.DynamicDrawUsage), colA = new T.BufferAttribute(COL, 3).setUsage(T.DynamicDrawUsage);
@@ -3392,7 +3444,7 @@ class Component extends DCLogic {
     window.addEventListener('pointerup', onUp);
     cv.addEventListener('pointerleave', onOut);
 
-    const right = new T.Vector3(1, 0, 0), up = new T.Vector3(0, 1, 0), fwd = new T.Vector3(), pv = new T.Vector3();
+    const right = new T.Vector3(1, 0, 0), up = new T.Vector3(0, 1, 0), pv = new T.Vector3();
     let VW = 1, VH = 1;
     const fit = () => {
       VW = stage.clientWidth || 1; VH = stage.clientHeight || 1;
@@ -3400,13 +3452,13 @@ class Component extends DCLogic {
       renderer.setSize(VW, VH, false);
       cam.aspect = asp;
       const tanH = Math.tan((cam.fov * Math.PI) / 360);
-      RZ = asp < 1.4 ? 3.3 : R;
-      RX = asp < 1.4 ? 3.3 : R * Math.min(1.45, Math.max(1, asp / 1.6));
+      RZ = asp < 1.4 ? 3.4 : R;
+      RX = asp < 1.4 ? 3.4 : R * Math.min(1.45, Math.max(1, asp / 1.6));
       orbit.scale.set(RX / R, RZ / R, 1);
       const z = Math.max(asp < 1.4 ? 11 : 12.5, ((RX + 1.25) / (tanH * asp)) * 1.02);
-      cam.position.set(0, z * 0.22, z); cam.lookAt(0, -0.3, 0);
+      cam.position.set(0, z * 0.22, z); cam.lookAt(0, -0.25, 0);
       cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1); fwd.setFromMatrixColumn(cam.matrixWorld, 2);
+      right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
       uni.uScale.value = (VH * PR) / (2 * tanH);
     };
     fit();
@@ -3414,8 +3466,12 @@ class Component extends DCLogic {
     if (ro) ro.observe(stage);
     const toScreen = (x, y, z) => { pv.set(x, y, z).project(cam); return pv; };
 
-    const tint = [1, 0.48, 0.31], tintC = new T.Color(), white = new T.Color(0xffffff);
+    const ORANGE = [1, 0.48, 0.31], tint = ORANGE.slice();
     const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    const logoAt = (l, n, sc) => {
+      const lx = LX[n] * sc, ly = LY[n] * sc;
+      return [l.cx + right.x * lx + up.x * ly, l.cy + right.y * lx + up.y * ly, l.cz + right.z * lx + up.z * ly];
+    };
     const frame = (now) => {
       raf = 0;
       if (!t0) { t0 = now; last = now; }
@@ -3431,50 +3487,67 @@ class Component extends DCLogic {
       L.forEach((l, i) => {
         const a = l.th + rot, bob = Math.sin(t * 1.3 + i * 0.9) * 0.14;
         l.cx = Math.sin(a) * RX; l.cy = bob + l.hov * 0.3; l.cz = Math.cos(a) * RZ;
+        l.sc = 1 + l.hov * 0.14 + Math.sin(t * 1.6 + i) * 0.02;
         const s = toScreen(l.cx, l.cy, l.cz); l.sx = (s.x + 1) / 2 * VW; l.sy = (1 - s.y) / 2 * VH; l.sd = s.z;
         const e = toScreen(l.cx + right.x * 0.95, l.cy + right.y * 0.95, l.cz + right.z * 0.95); l.sr = Math.abs((e.x + 1) / 2 * VW - l.sx);
       });
       const cs = toScreen(0, 0, 0); core0.x = (cs.x + 1) / 2 * VW; core0.y = (1 - cs.y) / 2 * VH; core0.d = cs.z;
-      const ce = toScreen(right.x * 1.15, right.y * 1.15, right.z * 1.15); core0.r = Math.abs((ce.x + 1) / 2 * VW - core0.x);
+      const ce = toScreen(right.x * 1.6, right.y * 1.6, right.z * 1.6); core0.r = Math.abs((ce.x + 1) / 2 * VW - core0.x);
       const best = pickAt(ptr.x, ptr.y);
       if (best !== hovered) { hovered = best; cv.style.cursor = best ? 'pointer' : ''; }
       const nh = hovered === 'core' ? 'Tap the core to let ' + sel.code + ' go' : (hovered ? hovered.code + ' · ' + hovered.name + ' · ' + hovered.field : '');
       if (nh !== hint) { hint = nh; this.setState({ pjHover: nh }); }
 
       // the core takes on the colour of whatever it holds
-      const want = sel ? sel.c1 : [1, 0.48, 0.31], k = Math.min(1, dt * 2.2);
+      const want = sel ? sel.c1 : ORANGE, k = Math.min(1, dt * 2.2);
       for (let c = 0; c < 3; c++) tint[c] += (want[c] - tint[c]) * k;
-      tintC.setRGB(tint[0], tint[1], tint[2], T.SRGBColorSpace);
-      ballMat.color.copy(tintC).lerp(white, 0.2); ballMat.emissive.copy(tintC);
-      glow.color.copy(tintC); ringAM.color.copy(tintC).lerp(white, 0.25);
       pulse *= Math.exp(-dt * 3.5);
-      const cpS = 1 + pulse * 0.22 + Math.sin(t * 2.2) * 0.03;
-      ball.scale.set(cpS, cpS, cpS);
-      core.rotation.y = t * 0.35; cage.rotation.x = t * 0.2; ringA.rotation.z = t * 0.6; ringB.rotation.z = -t * 0.45;
-      ballMat.emissiveIntensity = 1.1 + Math.sin(t * 2.2) * 0.25 + pulse * 0.9;
-      glow.intensity = 22 + Math.sin(t * 2.2) * 6 + pulse * 30;
       const wt = t - waveT;
-      if (wt < 1.1) { const ws = 1 + wt * 3.6; wave.scale.set(ws, ws, ws); waveM.opacity = 0.85 * (1 - wt / 1.1); } else waveM.opacity = 0;
+      if (wt < 1.1) { const ws = 1.4 + wt * 3.6; wave.scale.set(ws, ws, ws); waveM.opacity = 0.85 * (1 - wt / 1.1); } else waveM.opacity = 0;
       dust.rotation.y = t * 0.015;
+      const yaw = Math.sin(t * 0.45) * 0.75, cyw = Math.cos(yaw), syw = Math.sin(yaw), roll = Math.sin(t * 0.3) * 0.08, cro = Math.cos(roll), sro = Math.sin(roll);
+      const xs = 1 + pulse * 0.16 + Math.sin(t * 2.2) * 0.025;
 
       // per-logo state
       const sums = new Float32Array(NA);
       L.forEach((l) => { l.hov += ((l === hovered || (l.key === fk && !l.tgt) ? 1 : 0) - l.hov) * Math.min(1, dt * 8); });
       for (let n = 0; n < M; n++) {
-        const o = own[n], ph = PH[n];
+        const kd = kind[n], ph = PH[n];
         let x, y, z, size = BS[n], alpha = BA[n];
-        if (o < 0) {
-          const ang = TH[n] + t * SP[n] * 0.8, sp = Math.sin(PHI[n]), rr = RAD[n] * (1 + pulse * 0.35);
-          x = Math.cos(ang) * sp * rr; y = Math.cos(PHI[n]) * rr * 0.8; z = Math.sin(ang) * sp * rr;
-          const m = 0.55;
+        if (kd === 1 || kd === 2) {
+          if (kd === 1) {
+            const ang = TH[n] + t * SP[n] * 0.7, sp = Math.sin(PHI[n]), rr = RAD[n] * (1 + pulse * 0.3);
+            x = Math.cos(ang) * sp * rr; y = Math.cos(PHI[n]) * rr * 0.85; z = Math.sin(ang) * sp * rr;
+            size *= 0.8 + 0.3 * Math.sin(t * 2.4 + ph);
+          } else {
+            const lx = (LX[n] + Math.sin(t * 1.7 + ph) * 0.008) * xs, ly = (LY[n] + Math.cos(t * 1.4 + ph) * 0.008) * xs, lz = LZ[n] * xs;
+            const rx = lx * cro - ly * sro, ry = lx * sro + ly * cro;
+            x = rx * cyw + lz * syw; y = ry; z = -rx * syw + lz * cyw;
+            size *= 0.85 + 0.2 * Math.sin(t * 2.6 + ph * 2) + pulse * 0.3;
+          }
+          const m = kd === 1 ? 0.55 : 0.62;
           COL[n * 3] = BC[n * 3] + (tint[0] - BC[n * 3]) * m; COL[n * 3 + 1] = BC[n * 3 + 1] + (tint[1] - BC[n * 3 + 1]) * m; COL[n * 3 + 2] = BC[n * 3 + 2] + (tint[2] - BC[n * 3 + 2]) * m;
-          size *= 0.8 + 0.3 * Math.sin(t * 2.4 + ph);
+        } else if (kd === 3) {
+          const l = L[own[n]];
+          FU[n] += dt * SP[n];
+          if (FU[n] >= 1) resetFeed(n, false);
+          const u = FU[n], q = logoAt(l, FT[n], l.sc);
+          const bx = FB[n * 4], by = FB[n * 4 + 1], bz = FB[n * 4 + 2], sw = FB[n * 4 + 3];
+          // curve up and round on the way out
+          const mx = (bx + q[0]) / 2 - q[2] * 0.22 * sw, my = (by + q[1]) / 2 + 0.9 + Math.abs(sw) * 0.5, mz = (bz + q[2]) / 2 + q[0] * 0.22 * sw;
+          const iu = 1 - u;
+          x = iu * iu * bx + 2 * iu * u * mx + u * u * q[0];
+          y = iu * iu * by + 2 * iu * u * my + u * u * q[1];
+          z = iu * iu * bz + 2 * iu * u * mz + u * u * q[2];
+          alpha *= Math.pow(Math.sin(u * Math.PI), 0.6) * Math.max(0, 1 - l.avg * 1.6) * (0.55 + 0.45 * ((l.cz / RZ + 1) / 2));
+          size *= 1.15 - u * 0.35;
+          for (let c = 0; c < 3; c++) COL[n * 3 + c] = tint[c] + (l.c1[c] - tint[c]) * u + 0.15;
         } else {
-          const l = L[o], el = t - l.since;
+          const o = own[n], l = L[o], el = t - l.since;
           if (l.tgt) { if (el > DL[n]) A[n] = Math.min(1, A[n] + dt / 1.25); }
           else if (el > DL[n] * 0.5) A[n] = Math.max(0, A[n] - dt / 1.35);
           const a = A[n]; sums[o] += a;
-          const sc = 1 + l.hov * 0.14 + Math.sin(t * 1.6 + o) * 0.02;
+          const sc = l.sc;
           const lx = LX[n] * sc + Math.sin(t * 1.3 + ph) * 0.012, ly = LY[n] * sc + Math.cos(t * 1.1 + ph * 1.7) * 0.012;
           x = l.cx + right.x * lx + up.x * ly; y = l.cy + right.y * lx + up.y * ly; z = l.cz + right.z * lx + up.z * ly;
           if (a > 0) {
@@ -3498,6 +3571,16 @@ class Component extends DCLogic {
       L.forEach((l, i) => {
         l.avg = sums[i] / (PER + 1);
         if (l.tgt && !l.landed && l.avg > 0.97) { l.landed = true; waveT = t; pulse = 1; waveM.color.setRGB(l.c1[0], l.c1[1], l.c1[2], T.SRGBColorSpace); this.sfx('chime'); }
+        // the white name under each logo
+        if (l.lbl) {
+          const dn = (small ? 0.8 : 1.0) * l.sc, s = toScreen(l.cx - up.x * dn, l.cy - up.y * dn, l.cz - up.z * dn);
+          const lx = (s.x + 1) / 2 * VW, ly = (1 - s.y) / 2 * VH;
+          const depth = (l.cz / RZ + 1) / 2, vis = Math.max(0, 1 - l.avg * 2.2);
+          const k2 = Math.max(0.62, Math.min(1.08, l.sr / 82)) * (1 + l.hov * 0.08);
+          l.lbl.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px) translate(-50%,0) scale(' + k2.toFixed(3) + ')';
+          l.lbl.style.opacity = (Math.min(1, Math.max(0, (depth - 0.2) / 0.5) + l.hov) * vis).toFixed(3);
+          l.lbl.style.zIndex = String(Math.round(50 + l.cz * 5));
+        }
       });
       posA.needsUpdate = true; szA.needsUpdate = true; alA.needsUpdate = true; colA.needsUpdate = true;
       renderer.render(scene, cam);
@@ -3524,6 +3607,7 @@ class Component extends DCLogic {
         if (ro) ro.disconnect();
         cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp); cv.removeEventListener('pointerleave', onOut);
+        L.forEach((l) => { if (l.lbl) l.lbl.style.opacity = '0'; });
         scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((mm) => mm.dispose()); });
         renderer.dispose();
       }
@@ -4765,7 +4849,7 @@ class Component extends DCLogic {
       peekCls: s.peek,
       peekFace: s.peek === 'drop' ? 'wide' : (s.peek === 'up' ? 'happy' : 'n'),
       undo: () => { clearTimeout(this.resetT); this.setState({ calm: false, step: 0 }); },
-      pj, setPjCard: this.setPjCard, setPjStage: this.setPjStage, setPjCv: this.setPjCv, setPjGrid: this.setPjGrid,
+      pj, setPjCard: this.setPjCard, setPjLbl: this.setPjLbl, setPjStage: this.setPjStage, setPjCv: this.setPjCv, setPjGrid: this.setPjGrid,
       problems, cats, tools, rv, mis, costume, costumeName, costumeHint, biz, pickBiz, bizOther,
       tip: s.tip,
       soundLabel: s.sound ? 'Sound on' : 'Sound off',

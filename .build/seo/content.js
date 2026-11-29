@@ -9,7 +9,7 @@ const services = [
     title: 'Maintenance Management Software & Complaint App | xuMax',
     desc: 'MaxWorkManager: maintenance and complaint management software for hospitals, campuses, malls, housing and facility companies. Report by QR, fix with three buttons.',
     h1: 'Maintenance management software your technicians <em>actually use</em>',
-    lead: 'MaxWorkManager is our flagship: maintenance by area and department. Staff report by QR, supervisors assign in one tap, technicians fix with three buttons, and you see every job live.',
+    lead: 'MaxWorkManager is our maintenance app: maintenance by area and department. Staff report by QR, supervisors assign in one tap, technicians fix with three buttons, and you see every job live.',
     problems: ['AC, plumbing and electrical complaints lost in WhatsApp groups', '“Any update??” messages because nobody knows who owns the job', 'No record of how long repairs really take, or which fault keeps coming back', 'Paper registers and Excel sheets that never match reality'],
     buttons: ['Start', 'Photo', 'Done'],
     ai: 'AI bit: sorts each complaint to the right department and spots repeat faults.',

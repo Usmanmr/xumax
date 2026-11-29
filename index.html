@@ -820,8 +820,14 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pj5 > .feat{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center;padding:30px}
 .pj-info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .pj-feats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.pj-feats li{font-size:13px;font-weight:800;padding:5px 11px;border-radius:10px;background:rgba(255,122,79,.12);color:var(--or2)}
-.pj-go{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--or);text-decoration:none}
+.pj-feats li{font-size:13px;font-weight:800;padding:5px 11px;border-radius:10px;background:color-mix(in srgb,var(--pjc,#ff7a4f) 14%,transparent);color:color-mix(in srgb,var(--pjc,#ff7a4f) 62%,#fff)}
+.pj-go{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--pjc,var(--or));text-decoration:none}
+.pj-st.flag{background:linear-gradient(145deg,var(--pjc),var(--pjd));color:#fff;box-shadow:0 6px 16px -8px var(--pjc)}
+.pj-fund{align-self:stretch;display:flex;flex-direction:column;gap:5px;padding:13px 15px;border-radius:16px;border:1px solid color-mix(in srgb,var(--pjc) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--pjc) 18%,transparent),color-mix(in srgb,var(--pjc) 4%,transparent))}
+.pj-fund b{display:flex;align-items:center;gap:9px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16.5px;color:var(--fg)}
+.pj-fund b::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--pjc);animation:fundPing 1.8s var(--ease-out) infinite}
+@keyframes fundPing{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--pjc) 75%,transparent)}to{box-shadow:0 0 0 11px transparent}}
+.pj-fund span{font-size:13.5px;font-weight:700;line-height:1.45;color:var(--mut)}
 .pj-go .ic{width:16px;height:16px}
 /* the mini demos */
 .pj-demo{margin-top:auto;display:flex;flex-direction:column;gap:10px;border-radius:18px;background:rgba(6,5,40,.6);border:1px solid rgba(160,150,255,.16);padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -840,12 +846,53 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .dchip:hover{color:var(--fg)}
 .dchip.on{background:linear-gradient(145deg,var(--pjc),var(--pjd));border-color:transparent;color:#fff}
 /* MWM */
-.d-mwm{flex-direction:row;align-items:center;gap:18px;padding:18px}
-.dm-qr{position:relative;flex:none;width:112px;height:112px;border-radius:16px;background:#fff;padding:10px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(255,122,79,.9)}
-.dm-qr svg{display:block;width:100%;height:100%}
-.dm-scan{position:absolute;left:6px;right:6px;top:8px;height:3px;border-radius:3px;background:var(--or);box-shadow:0 0 14px 2px rgba(255,107,69,.8);animation:qrScan 2.4s var(--ease-inOut) infinite alternate}
-@keyframes qrScan{to{top:calc(100% - 11px)}}
 .dm-tk{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+/* MWM scene: the AC in Ward 3 goes from broken to fixed as the ticket moves */
+.dm-room{display:block;width:100%;height:auto;border-radius:12px}
+.dm-wall{fill:rgba(160,150,255,.06)}
+.dm-floor{stroke:rgba(160,150,255,.2);stroke-width:1.2}
+.dm-ac-b{fill:#eceeff;stroke:#c9c6f5;stroke-width:1}
+.dm-ac-v{stroke:#bdbaea;stroke-width:2.2;stroke-linecap:round}
+.dm-ac-f{stroke:#a5a2dc;stroke-width:2.6;stroke-linecap:round}
+.dm-led{fill:#ff5a5a;transition:fill .3s}
+[data-step="0"] .dm-led{animation:ledBlink 1.1s steps(1) infinite}
+@keyframes ledBlink{50%{opacity:.2}}
+[data-step="1"] .dm-led,[data-step="2"] .dm-led{fill:#ffc53d}
+[data-step="3"] .dm-led{fill:#4fe0a6}
+.dm-air path{fill:none;stroke:#ff9a5a;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 7;opacity:.4;animation:airFlow 2.2s linear infinite;transition:stroke .5s,opacity .5s}
+.dm-air .a2{animation-delay:-.7s}
+.dm-air .a3{animation-delay:-1.4s}
+@keyframes airFlow{to{stroke-dashoffset:-24}}
+[data-step="1"] .dm-air path,[data-step="2"] .dm-air path{opacity:.1}
+[data-step="3"] .dm-air path{stroke:#6fd8ff;stroke-dasharray:8 4;opacity:1;animation-duration:.9s}
+.dm-warn circle{fill:#ff5a5a}
+.dm-ok circle{fill:#4fe0a6}
+.dm-warn path,.dm-ok path{fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.dm-warn,.dm-ok,.dm-tool,.dm-pic{transform-box:fill-box;transform-origin:center;opacity:0;scale:.3;transition:opacity .3s,scale .5s var(--ease-back)}
+[data-step="0"] .dm-warn,[data-step="3"] .dm-ok,[data-step="1"] .dm-tool,[data-step="2"] .dm-pic,[data-step="3"] .dm-pic{opacity:1;scale:1}
+[data-step="0"] .dm-warn circle{animation:warnPing 1.6s var(--ease-out) infinite}
+@keyframes warnPing{from{stroke:rgba(255,90,90,.8);stroke-width:0}to{stroke:rgba(255,90,90,0);stroke-width:14}}
+.dm-wr{transform-box:fill-box;transform-origin:center;animation:wrenchK .55s var(--ease-inOut) infinite alternate}
+@keyframes wrenchK{from{rotate:-22deg}to{rotate:18deg}}
+.dm-tool-bg{fill:#2c2878;stroke:#ffc53d;stroke-width:1.4}
+.dm-wr path{fill:none;stroke:#ffc53d;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dm-pic-f{fill:#fff}
+.dm-pic-i{fill:#bfe0ff}
+.dm-pic-m{fill:none;stroke:#2459d6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dm-pic-s{fill:#ffc53d}
+.dm-th-t{fill:rgba(255,255,255,.08);stroke:rgba(160,150,255,.38);stroke-width:1}
+.dm-th-m,.dm-th-b{fill:#ff6b45;transition:fill .6s}
+.dm-th-m{transform-box:fill-box;transform-origin:50% 100%;scale:1 .9;transition:scale .9s var(--ease-out),fill .6s}
+[data-step="3"] .dm-th-m{scale:1 .36}
+[data-step="3"] .dm-th-m,[data-step="3"] .dm-th-b{fill:#6fd8ff}
+.dm-tc{font-size:11px;font-weight:900;text-anchor:middle;transition:opacity .4s}
+.dm-tc.hot{fill:#ff9a5a}
+.dm-tc.cool{fill:#6fd8ff;opacity:0}
+[data-step="3"] .dm-tc.hot{opacity:0}
+[data-step="3"] .dm-tc.cool{opacity:1}
+.dm-flash{fill:#fff;opacity:0;pointer-events:none}
+[data-step="2"] .dm-flash{animation:camFlash .7s ease-out}
+@keyframes camFlash{12%{opacity:.85}to{opacity:0}}
 .dm-from{font-size:12px;font-weight:800;color:var(--mut)}
 .dm-tk b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px}
 .dm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mut)}
@@ -1041,8 +1088,6 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
   .pj-stage{height:330px;border-radius:24px;margin-bottom:28px}
   .pj-fbt .pj-ico{width:58px;height:58px;border-radius:18px}
   .pj-fbt .pj-ico svg{width:32px;height:32px}
-  .d-mwm{flex-direction:column;align-items:stretch}
-  .dm-qr{width:96px;height:96px;align-self:center}
   .pj-hint{font-size:12px}
   .pj-lbl small{display:none}
   .pj-lbl b{font-size:17px}
@@ -2396,12 +2441,12 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="pj-lbl" data-app="mam" ref="{{ setPjLbl }}"><b>mAm</b><small>MaxAppointmentManager</small></span>
         </div>
         <div class="pj-fb">
-          <button type="button" class="pj-fbt" style="--i:0" onClick="{{ pj.go.mwm }}" aria-label="Jump to mWm"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span>mWm</span></button>
-          <button type="button" class="pj-fbt" style="--i:1" onClick="{{ pj.go.mcm }}" aria-label="Jump to mCm"><span class="pj-ico pj-mcm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mcm"></use></svg></span><span>mCm</span></button>
-          <button type="button" class="pj-fbt" style="--i:2" onClick="{{ pj.go.mhm }}" aria-label="Jump to mHm"><span class="pj-ico pj-mhm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mhm"></use></svg></span><span>mHm</span></button>
-          <button type="button" class="pj-fbt" style="--i:3" onClick="{{ pj.go.mvm }}" aria-label="Jump to mVm"><span class="pj-ico pj-mvm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mvm"></use></svg></span><span>mVm</span></button>
-          <button type="button" class="pj-fbt" style="--i:4" onClick="{{ pj.go.myt }}" aria-label="Jump to mYt"><span class="pj-ico pj-myt" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-myt"></use></svg></span><span>mYt</span></button>
-          <button type="button" class="pj-fbt" style="--i:5" onClick="{{ pj.go.mxp }}" aria-label="Jump to mXp"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span>mXp</span></button>
+          <button type="button" class="pj-fbt" style="--i:0" onClick="{{ pj.go.mxp }}" aria-label="Jump to mXp"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span>mXp</span></button>
+          <button type="button" class="pj-fbt" style="--i:1" onClick="{{ pj.go.mwm }}" aria-label="Jump to mWm"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span>mWm</span></button>
+          <button type="button" class="pj-fbt" style="--i:2" onClick="{{ pj.go.mcm }}" aria-label="Jump to mCm"><span class="pj-ico pj-mcm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mcm"></use></svg></span><span>mCm</span></button>
+          <button type="button" class="pj-fbt" style="--i:3" onClick="{{ pj.go.mhm }}" aria-label="Jump to mHm"><span class="pj-ico pj-mhm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mhm"></use></svg></span><span>mHm</span></button>
+          <button type="button" class="pj-fbt" style="--i:4" onClick="{{ pj.go.mvm }}" aria-label="Jump to mVm"><span class="pj-ico pj-mvm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mvm"></use></svg></span><span>mVm</span></button>
+          <button type="button" class="pj-fbt" style="--i:5" onClick="{{ pj.go.myt }}" aria-label="Jump to mYt"><span class="pj-ico pj-myt" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-myt"></use></svg></span><span>mYt</span></button>
           <button type="button" class="pj-fbt" style="--i:6" onClick="{{ pj.go.mft }}" aria-label="Jump to mFt"><span class="pj-ico pj-mft" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mft"></use></svg></span><span>mFt</span></button>
           <button type="button" class="pj-fbt" style="--i:7" onClick="{{ pj.go.mom }}" aria-label="Jump to mOm"><span class="pj-ico pj-mom" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mom"></use></svg></span><span>mOm</span></button>
           <button type="button" class="pj-fbt" style="--i:8" onClick="{{ pj.go.mam }}" aria-label="Jump to mAm"><span class="pj-ico pj-mam" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mam"></use></svg></span><span>mAm</span></button>
@@ -2411,16 +2456,55 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
       </div>
       <h3 class="pjh">Our Max apps</h3>
       <div class="pjgrid pj5" ref="{{ setPjGrid }}">
-        <div class="pj app card pj-mwm feat {{ pj.hl.mwm }}" data-app="mwm" ref="{{ setPjCard }}" data-tip="Our flagship. It has its own website now. I’m very proud. Slightly jealous.">
+        <div class="pj app card pj-mxp feat {{ pj.hl.mxp }}" data-app="mxp" ref="{{ setPjCard }}" data-tip="Our flagship. Like a ride app, except the driver fixes your AC. Investors, I’m all ears. Well, antennas.">
           <span class="app-glow" aria-hidden="true"></span>
           <div class="pj-info">
-            <div class="pj-top"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span class="pj-name"><h3>MaxWorkManager</h3><span class="pj-meta"><span class="pj-tag">mWm</span><span class="pj-code">Maintenance</span><span class="pj-st live">Live</span></span></span></div>
-            <p>Maintenance and complaints by area and department. Staff report by QR, technicians fix with three buttons.</p>
-            <ul class="pj-feats"><li>QR reporting</li><li>Area &amp; department boards</li><li>Photo proof</li><li>Live status</li></ul>
-            <a class="pj-go" href="https://mwm.xumax.site" target="_blank" rel="noopener">Visit mwm.xumax.site <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+            <div class="pj-top"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span class="pj-name"><h3>MaxPerts</h3><span class="pj-meta"><span class="pj-tag">mXp</span><span class="pj-code">Home services</span><span class="pj-st flag">Flagship</span><span class="pj-st">Coming to Android</span></span></span></div>
+            <p>Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.</p>
+            <ul class="pj-feats"><li>Nearby pros on a live map</li><li>Plumbers, electricians, AC techs</li><li>Live arrival time</li><li>Free for workers, always</li></ul>
+            <div class="pj-fund"><b>Now raising funding</b><span>MaxPerts is our flagship project. We’re raising funding to take it to launch, and we’d love to hear from investors and partners.</span></div>
+            <a class="pj-go" href="#contact">Talk to us about investing <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           </div>
+          <div class="pj-demo d-mxp" data-pro="{{ pj.mxp }}">
+            <svg class="dx-map" viewBox="0 0 280 100" aria-hidden="true">
+              <path class="dv-grid" d="M0 25H280M0 62H280M58 0V100M132 0V100M206 0V100"></path>
+              <path class="dx-rt r1" pathLength="100" d="M140 56Q96 52 52 28"></path><path class="dx-rt r2" pathLength="100" d="M140 56Q186 30 228 30"></path><path class="dx-rt r3" pathLength="100" d="M140 56Q176 84 206 82"></path>
+              <g class="dx-home" transform="translate(140 56)"><circle r="11"></circle><path d="M-5.5 1.5L0 -4l5.5 5.5M-3.8 0v5h7.6v-5"></path></g>
+              <g class="dx-pro x1" transform="translate(52 28)"><circle class="dx-pulse" r="10"></circle><circle r="9"></circle><path d="M-3.5 -4.5v3.2a3.5 3.5 0 0 0 7 0v-3.2M0 2.2v3.6"></path></g>
+              <g class="dx-pro x2" transform="translate(228 30)"><circle class="dx-pulse" r="10"></circle><circle r="9"></circle><path d="M1 -5.5l-4 6h3.4l-1.4 5 4.4-6.4h-3.4z"></path></g>
+              <g class="dx-pro x3" transform="translate(206 82)"><circle class="dx-pulse" r="10"></circle><circle r="9"></circle><path d="M0 -5.5v11M-4.8 -2.75l9.6 5.5M-4.8 2.75l9.6 -5.5"></path></g>
+            </svg>
+            <div class="dx-row">
+              <sc-for list="{{ pj.pros }}" as="p" hint-placeholder-count="3">
+                <button type="button" class="dchip {{ p.cls }}" onClick="{{ p.pick }}">{{ p.label }}</button>
+              </sc-for>
+            </div>
+            <span class="dx-eta">{{ pj.mxpEta }}</span>
+          </div>
+        </div>
+        <div class="pj app card pj-mwm {{ pj.hl.mwm }}" data-app="mwm" ref="{{ setPjCard }}" data-tip="It has its own website now. I’m very proud. Slightly jealous.">
+          <span class="app-glow" aria-hidden="true"></span>
+            <div class="pj-top"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span class="pj-name"><h3>MaxWorkManager</h3><span class="pj-meta"><span class="pj-tag">mWm</span><span class="pj-code">Maintenance</span><span class="pj-st live">Live</span></span></span></div>
+          <p>Maintenance and complaints by area and department. Staff report by QR, technicians fix with three buttons.</p>
+          <a class="pj-go" href="https://mwm.xumax.site" target="_blank" rel="noopener">Visit mwm.xumax.site <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
           <div class="pj-demo d-mwm" data-step="{{ pj.mwm }}" data-tip="Try it. Three taps and the AC in Ward 3 is fixed. In real life it also takes a technician.">
-            <div class="dm-qr"><svg viewBox="0 0 21 21" aria-hidden="true"><path d="M9 0h1v1h-1zM12 0h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM10 6h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1z" fill="#14134a"></path><rect x="0" y="0" width="7" height="7" rx="1.2" fill="none" stroke="#14134a" stroke-width="1.4" transform="translate(.7 .7) scale(.8)"></rect><rect x="2" y="2" width="3" height="3" rx=".5" fill="#14134a"></rect><rect x="14" y="0" width="7" height="7" rx="1.2" fill="none" stroke="#14134a" stroke-width="1.4" transform="translate(3.5 .7) scale(.8)"></rect><rect x="16" y="2" width="3" height="3" rx=".5" fill="#14134a"></rect><rect x="0" y="14" width="7" height="7" rx="1.2" fill="none" stroke="#14134a" stroke-width="1.4" transform="translate(.7 3.5) scale(.8)"></rect><rect x="2" y="16" width="3" height="3" rx=".5" fill="#14134a"></rect></svg><span class="dm-scan" aria-hidden="true"></span></div>
+            <svg class="dm-room" viewBox="0 0 280 112" aria-hidden="true">
+              <rect class="dm-wall" width="280" height="112" rx="12"></rect>
+              <path class="dm-floor" d="M0 100H280"></path>
+              <g class="dm-ac">
+                <rect class="dm-ac-b" x="72" y="22" width="136" height="36" rx="10"></rect>
+                <path class="dm-ac-v" d="M88 34h76M88 41h76"></path>
+                <path class="dm-ac-f" d="M82 52h116"></path>
+                <circle class="dm-led" cx="193" cy="36" r="3.2"></circle>
+              </g>
+              <g class="dm-air"><path class="a1" d="M104 64q5 6.5 0 13t0 13"></path><path class="a2" d="M140 64q5 6.5 0 13t0 13"></path><path class="a3" d="M176 64q5 6.5 0 13t0 13"></path></g>
+              <g transform="translate(74 22)"><g class="dm-warn"><circle r="9"></circle><path d="M0 -4.2v4.6M0 4.1v.1"></path></g></g>
+              <g transform="translate(74 22)"><g class="dm-ok"><circle r="9"></circle><path d="M-4 .2l2.8 2.8 5.2-5.4"></path></g></g>
+              <g transform="translate(222 70)"><g class="dm-tool"><g class="dm-wr"><circle class="dm-tool-bg" r="13"></circle><path d="M3.6 -5.6a4.6 4.6 0 0 0-5.3 6l-5 5a1.6 1.6 0 0 0 2.3 2.3l5-5a4.6 4.6 0 0 0 6-5.3l-2.7 2.7-2.4-.6-.6-2.4z"></path></g></g></g>
+              <g transform="translate(36 72) rotate(-8)"><g class="dm-pic"><rect class="dm-pic-f" x="-15" y="-14" width="30" height="33" rx="2.5"></rect><rect class="dm-pic-i" x="-12" y="-11" width="24" height="20" rx="1"></rect><path class="dm-pic-m" d="M-12 6l7-7 5 5 4-3 8 6"></path><circle class="dm-pic-s" cx="6" cy="-5" r="2.4"></circle></g></g>
+              <g class="dm-th"><rect class="dm-th-t" x="243" y="24" width="10" height="56" rx="5"></rect><rect class="dm-th-m" x="246" y="28" width="4" height="52" rx="2"></rect><circle class="dm-th-b" cx="248" cy="84" r="7.5"></circle><text class="dm-tc hot" x="248" y="15">31°C</text><text class="dm-tc cool" x="248" y="15">22°C</text></g>
+              <rect class="dm-flash" width="280" height="112" rx="12"></rect>
+            </svg>
             <div class="dm-tk">
               <span class="dm-from">Scanned in Ward 3 · 9:02</span>
               <b>#2041 · AC not cooling</b>
@@ -2497,27 +2581,6 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
                 </sc-for>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="pj app card pj-mxp {{ pj.hl.mxp }}" data-app="mxp" ref="{{ setPjCard }}" data-tip="Like a ride app, except the driver fixes your AC.">
-          <span class="app-glow" aria-hidden="true"></span>
-            <div class="pj-top"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span class="pj-name"><h3>MaxPerts</h3><span class="pj-meta"><span class="pj-tag">mXp</span><span class="pj-code">Home services</span><span class="pj-st">Coming to Android</span></span></span></div>
-          <p>Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.</p>
-          <div class="pj-demo d-mxp" data-pro="{{ pj.mxp }}">
-            <svg class="dx-map" viewBox="0 0 280 100" aria-hidden="true">
-              <path class="dv-grid" d="M0 25H280M0 62H280M58 0V100M132 0V100M206 0V100"></path>
-              <path class="dx-rt r1" pathLength="100" d="M140 56Q96 52 52 28"></path><path class="dx-rt r2" pathLength="100" d="M140 56Q186 30 228 30"></path><path class="dx-rt r3" pathLength="100" d="M140 56Q176 84 206 82"></path>
-              <g class="dx-home" transform="translate(140 56)"><circle r="11"></circle><path d="M-5.5 1.5L0 -4l5.5 5.5M-3.8 0v5h7.6v-5"></path></g>
-              <g class="dx-pro x1" transform="translate(52 28)"><circle class="dx-pulse" r="10"></circle><circle r="9"></circle><path d="M-3.5 -4.5v3.2a3.5 3.5 0 0 0 7 0v-3.2M0 2.2v3.6"></path></g>
-              <g class="dx-pro x2" transform="translate(228 30)"><circle class="dx-pulse" r="10"></circle><circle r="9"></circle><path d="M1 -5.5l-4 6h3.4l-1.4 5 4.4-6.4h-3.4z"></path></g>
-              <g class="dx-pro x3" transform="translate(206 82)"><circle class="dx-pulse" r="10"></circle><circle r="9"></circle><path d="M0 -5.5v11M-4.8 -2.75l9.6 5.5M-4.8 2.75l9.6 -5.5"></path></g>
-            </svg>
-            <div class="dx-row">
-              <sc-for list="{{ pj.pros }}" as="p" hint-placeholder-count="3">
-                <button type="button" class="dchip {{ p.cls }}" onClick="{{ p.pick }}">{{ p.label }}</button>
-              </sc-for>
-            </div>
-            <span class="dx-eta">{{ pj.mxpEta }}</span>
           </div>
         </div>
         <div class="pj app card pj-mft {{ pj.hl.mft }}" data-app="mft" ref="{{ setPjCard }}" data-tip="I tried to build my own family tree. It’s just me and a toaster. We’re close.">
@@ -3251,12 +3314,12 @@ class Component extends DCLogic {
   // The core keeps feeding streams of particles out to the logos. Selecting one spirals it into the core.
   buildPj3(T) {
     const APPS = [
+      ['mxp', 'mXp', 'MaxPerts', 'Home services', '#5aa8ff', '#2459d6'],
       ['mwm', 'mWm', 'MaxWorkManager', 'Maintenance', '#ff7a4f', '#d9481f'],
       ['mcm', 'mCm', 'MaxCampusManager', 'Education', '#4fe0a6', '#0b8f63'],
       ['mhm', 'mHm', 'MaxHospitalManager', 'Healthcare', '#ff6b81', '#c22f4b'],
       ['mvm', 'mVm', 'MaxVehicleManager', 'Fleet & transport', '#a6e34f', '#5c9512'],
       ['myt', 'mYt', 'MaxYoutify', 'Music', '#b06bff', '#5b2bd6'],
-      ['mxp', 'mXp', 'MaxPerts', 'Home services', '#5aa8ff', '#2459d6'],
       ['mft', 'mFt', 'MaxFamilyTree', 'Family & heritage', '#ffc94f', '#d98a12'],
       ['mom', 'mOm', 'MaxOrderManager', 'Social selling', '#ff5fc8', '#b8238f'],
       ['mam', 'mAm', 'MaxAppointmentManager', 'Clinics & doctors', '#3dd6f5', '#1287b8']
@@ -4657,7 +4720,7 @@ class Component extends DCLogic {
       hl, go,
       on3d: s.pj3d ? '1' : '0',
       hint: s.pjHover || (s.pjSel ? PJC[s.pjSel] + ' is in the core · tap the core to let it go' : (s.pj3d ? 'Drag to spin · pick an app to pull it into the core' : 'Pick an app to try it')),
-      selOn: s.pjSel ? '1' : '0', sel: s.pjSel || 'mwm', openTab: s.pjSel ? '0' : '-1',
+      selOn: s.pjSel ? '1' : '0', sel: s.pjSel || 'mxp', openTab: s.pjSel ? '0' : '-1',
       openLabel: s.pjSel ? 'Try ' + PJC[s.pjSel] + ' below' : '',
       open: () => { if (this.state.pjSel) this.pjSelect(this.state.pjSel); },
       mwm: String(s.pjMwm),

@@ -10,7 +10,7 @@ module.exports = {
 .om-ch{display:flex;gap:6px;flex-wrap:wrap}
 .om-chat{display:flex;flex-direction:column;gap:8px;min-height:120px;margin-bottom:14px;padding:12px;border-radius:16px;background:rgba(160,150,255,.06)}
 .om-b{max-width:84%;padding:9px 13px;border-radius:16px;font-size:13.5px;font-weight:700;animation:omIn .45s var(--back) both}
-.om-b.in{align-self:flex-start;background:rgba(255,255,255,.1);border-bottom-left-radius:5px}
+.om-b.in{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:5px}
 .om-b.out{align-self:flex-end;background:linear-gradient(145deg,var(--pjc),var(--pjd));color:var(--on);border-bottom-right-radius:5px}
 .om-pay{display:block;margin-top:8px;border:0;border-radius:12px;padding:9px 12px;width:100%;font-weight:900;font-size:13.5px;background:#fff;color:#b8238f;cursor:pointer}
 .om-pay:disabled{background:rgba(255,255,255,.4);color:#fff;cursor:default}

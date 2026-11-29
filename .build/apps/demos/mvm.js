@@ -28,13 +28,13 @@ module.exports = {
 .vm-lb{font:800 10.5px Nunito,sans-serif;fill:var(--mut);text-anchor:middle}
 .vm-off{fill:#2c2878;stroke:var(--mut);stroke-width:1.5}
 .vm-win{fill:var(--mut)}
-.vm-van rect{fill:#fff}
+.vm-van rect{fill:#fff;stroke:#14134a;stroke-width:1.2}
 .vm-glass{fill:#9ccaff}
 .vm-ty{fill:#14134a}
 .vm-van{transition:transform 1.4s var(--ease)}
 .vm-log{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;min-height:40px}
 .vm-log li{display:flex;gap:10px;align-items:baseline;font-size:13.5px;font-weight:700;animation:vmIn .5s var(--back) both}
-.vm-log li b{font-family:Fredoka,sans-serif;font-weight:600;color:var(--pjc);min-width:46px}
+.vm-log li b{font-family:Fredoka,sans-serif;font-weight:600;color:var(--pjt);min-width:46px}
 .vm-log li.idle{color:var(--mut);animation:none}
 @keyframes vmIn{from{opacity:0;translate:-10px 0}}
 `,

@@ -77,7 +77,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .btn-sm{min-height:44px;padding:0 20px;font-size:15px}
 
 /* hero */
-.hero{position:relative;padding:64px 0 96px}
+.hero{position:relative;padding:28px 0 72px}
 .beam{position:absolute;left:50%;top:-80px;width:900px;height:620px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(99,64,255,.42),rgba(27,17,140,.18) 55%,transparent);pointer-events:none;filter:blur(8px)}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
@@ -88,6 +88,16 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .hero .ps{margin-top:14px;font-size:16px;color:var(--mut);font-weight:700}
 .hero .ps b{color:var(--pink)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+/* hero: the particle app family on top, the promise centred below it */
+.hero-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.xm .hero-stage{width:100%;height:clamp(340px,54vh,540px);margin:0 0 28px}
+.hero-txt{display:flex;flex-direction:column;align-items:center;max-width:980px}
+.xm .hero-txt h1{margin-top:12px;font-size:clamp(34px,4.3vw,58px)}
+.hero-txt h1 em{display:block}
+.hero-txt .cta-row,.hero-txt .ticks{justify-content:center}
+.play-sec{padding-top:8px}
+.play-sec .play{max-width:760px;margin:0 auto}
+@media (max-width:640px){.xm .hero-stage{height:360px;margin-bottom:22px}.hero-txt .eyebrow{font-size:12.5px}.hero-txt .eyebrow::before{display:none}}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-weight:700;font-size:15px;color:var(--mut)}
 .ticks span{display:inline-flex;align-items:center;gap:7px}
 .ticks .ic{color:var(--ok);width:18px;height:18px}
@@ -1699,12 +1709,37 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 <main id="top">
   <section class="hero">
     <div class="beam" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
+    <div class="wrap hero-c">
+      <div class="pj-stage hero-stage load" data-3d="{{ pj.on3d }}" data-sel="{{ pj.selOn }}" ref="{{ setPjStage }}" data-tip="My app family, made of pure sparkle. That big X in the middle feeds them all. Pick one and it pulls it home.">
+        <canvas class="pj-cv" ref="{{ setPjCv }}" aria-label="The nine Max apps as particle logos orbiting a glowing particle X that feeds them. Drag to spin; select an app to pull it into the core." role="img"></canvas>
+        <div class="pj-lbls" aria-hidden="true">
+          <span class="pj-lbl" data-app="mwm" ref="{{ setPjLbl }}"><b>mWm</b><small>MaxWorkManager</small></span>
+          <span class="pj-lbl" data-app="mcm" ref="{{ setPjLbl }}"><b>mCm</b><small>MaxCampusManager</small></span>
+          <span class="pj-lbl" data-app="mhm" ref="{{ setPjLbl }}"><b>mHm</b><small>MaxHospitalManager</small></span>
+          <span class="pj-lbl" data-app="mvm" ref="{{ setPjLbl }}"><b>mVm</b><small>MaxVehicleManager</small></span>
+          <span class="pj-lbl" data-app="myt" ref="{{ setPjLbl }}"><b>mYt</b><small>MaxYoutify</small></span>
+          <span class="pj-lbl" data-app="mxp" ref="{{ setPjLbl }}"><b>mXp</b><small>MaxPerts</small></span>
+          <span class="pj-lbl" data-app="mft" ref="{{ setPjLbl }}"><b>mFt</b><small>MaxFamilyTree</small></span>
+          <span class="pj-lbl" data-app="mom" ref="{{ setPjLbl }}"><b>mOm</b><small>MaxOrderManager</small></span>
+          <span class="pj-lbl" data-app="mam" ref="{{ setPjLbl }}"><b>mAm</b><small>MaxAppointmentManager</small></span>
+        </div>
+        <div class="pj-fb">
+          <button type="button" class="pj-fbt" style="--i:0" onClick="{{ pj.go.mxp }}" aria-label="Jump to mXp"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span>mXp</span></button>
+          <button type="button" class="pj-fbt" style="--i:1" onClick="{{ pj.go.mwm }}" aria-label="Jump to mWm"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span>mWm</span></button>
+          <button type="button" class="pj-fbt" style="--i:2" onClick="{{ pj.go.mcm }}" aria-label="Jump to mCm"><span class="pj-ico pj-mcm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mcm"></use></svg></span><span>mCm</span></button>
+          <button type="button" class="pj-fbt" style="--i:3" onClick="{{ pj.go.mhm }}" aria-label="Jump to mHm"><span class="pj-ico pj-mhm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mhm"></use></svg></span><span>mHm</span></button>
+          <button type="button" class="pj-fbt" style="--i:4" onClick="{{ pj.go.mvm }}" aria-label="Jump to mVm"><span class="pj-ico pj-mvm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mvm"></use></svg></span><span>mVm</span></button>
+          <button type="button" class="pj-fbt" style="--i:5" onClick="{{ pj.go.myt }}" aria-label="Jump to mYt"><span class="pj-ico pj-myt" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-myt"></use></svg></span><span>mYt</span></button>
+          <button type="button" class="pj-fbt" style="--i:6" onClick="{{ pj.go.mft }}" aria-label="Jump to mFt"><span class="pj-ico pj-mft" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mft"></use></svg></span><span>mFt</span></button>
+          <button type="button" class="pj-fbt" style="--i:7" onClick="{{ pj.go.mom }}" aria-label="Jump to mOm"><span class="pj-ico pj-mom" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mom"></use></svg></span><span>mOm</span></button>
+          <button type="button" class="pj-fbt" style="--i:8" onClick="{{ pj.go.mam }}" aria-label="Jump to mAm"><span class="pj-ico pj-mam" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mam"></use></svg></span><span>mAm</span></button>
+        </div>
+        <span class="pj-hint">{{ pj.hint }}</span>
+        <button type="button" class="pj-open pj-{{ pj.sel }}" onClick="{{ pj.open }}" tabindex="{{ pj.openTab }}">{{ pj.openLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+      </div>
+      <div class="hero-txt">
         <span class="eyebrow load" data-tip="Small and medium businesses: our favourite people. Big enough to have chaos, small enough to fix it fast.">Easy custom-built AI tools for small &amp; medium businesses</span>
         <h1 class="load d1" data-tip="Most software makes you change. We change the software. Revolutionary, we know.">Software that fits your business. <em>Not the other way round.</em></h1>
-        <p class="sub load d2" data-tip="Translation: we build it around you, not around a template someone made in 2009.">xuMax interActive uses AI tools to build products and solutions highly customised around how your business already works: fixed price, live in weeks, at a fraction of agency cost.</p>
-        <p class="ps load d2" data-tip="Yes, we also do the pretty stuff. We’re multi-talented. It’s exhausting.">Oh, and we also build amazing websites and <b>scroll-stopping reels</b> :-)</p>
         <div class="cta-row load d3">
           <a class="btn btn-or" href="#contact" data-tip="30 minutes. You show us the mess. We try very hard not to laugh.">Book a free Problem Hunt
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
@@ -1717,8 +1752,11 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span data-tip="If your staff need training, we built it wrong. That’s the rule."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>Zero training needed</span>
         </div>
       </div>
-
-      <div class="play load d2" ref="{{ setPlay }}">
+    </div>
+  </section>
+  <section class="sec play-sec" id="try">
+    <div class="wrap">
+      <div class="play rv {{ rv.play }}" data-rv="play" ref="{{ setPlay }}">
         <button type="button" class="ledge {{ ledgeCls }}" ref="{{ setLedge }}" data-face="{{ ledgeFace }}" onClick="{{ pokeLedge }}" aria-label="Poke MaxBot" data-tip="My favourite seat. Great view of your chaos. Please don’t scroll too fast. Or poke me.">
           <svg viewBox="-30 -10 180 230" width="84" height="107" aria-hidden="true">
             <ellipse class="r-sh" cx="60" cy="131" rx="40" ry="8" fill="url(#mbCast)"></ellipse><g class="rig"><rect class="bbx" x="-110" y="-21" width="340" height="340"></rect>
@@ -2426,34 +2464,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
       <div class="sh rv {{ rv.projects }}" data-rv="projects">
         <span class="eyebrow">Projects</span>
         <h2>Things we’ve built. <em>And things we’re building.</em></h2>
-        <p>Our own Max apps, plus work we’ve done for clients. Spin the family, then try each app right here.</p>
-      </div>
-      <div class="pj-stage rv {{ rv.pjs }}" data-rv="pjs" data-3d="{{ pj.on3d }}" data-sel="{{ pj.selOn }}" ref="{{ setPjStage }}" data-tip="My app family, made of pure sparkle. That big X in the middle feeds them all. Pick one and it pulls it home.">
-        <canvas class="pj-cv" ref="{{ setPjCv }}" aria-label="The nine Max apps as particle logos orbiting a glowing particle X that feeds them. Drag to spin; select an app to pull it into the core." role="img"></canvas>
-        <div class="pj-lbls" aria-hidden="true">
-          <span class="pj-lbl" data-app="mwm" ref="{{ setPjLbl }}"><b>mWm</b><small>MaxWorkManager</small></span>
-          <span class="pj-lbl" data-app="mcm" ref="{{ setPjLbl }}"><b>mCm</b><small>MaxCampusManager</small></span>
-          <span class="pj-lbl" data-app="mhm" ref="{{ setPjLbl }}"><b>mHm</b><small>MaxHospitalManager</small></span>
-          <span class="pj-lbl" data-app="mvm" ref="{{ setPjLbl }}"><b>mVm</b><small>MaxVehicleManager</small></span>
-          <span class="pj-lbl" data-app="myt" ref="{{ setPjLbl }}"><b>mYt</b><small>MaxYoutify</small></span>
-          <span class="pj-lbl" data-app="mxp" ref="{{ setPjLbl }}"><b>mXp</b><small>MaxPerts</small></span>
-          <span class="pj-lbl" data-app="mft" ref="{{ setPjLbl }}"><b>mFt</b><small>MaxFamilyTree</small></span>
-          <span class="pj-lbl" data-app="mom" ref="{{ setPjLbl }}"><b>mOm</b><small>MaxOrderManager</small></span>
-          <span class="pj-lbl" data-app="mam" ref="{{ setPjLbl }}"><b>mAm</b><small>MaxAppointmentManager</small></span>
-        </div>
-        <div class="pj-fb">
-          <button type="button" class="pj-fbt" style="--i:0" onClick="{{ pj.go.mxp }}" aria-label="Jump to mXp"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span>mXp</span></button>
-          <button type="button" class="pj-fbt" style="--i:1" onClick="{{ pj.go.mwm }}" aria-label="Jump to mWm"><span class="pj-ico pj-mwm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mwm"></use></svg></span><span>mWm</span></button>
-          <button type="button" class="pj-fbt" style="--i:2" onClick="{{ pj.go.mcm }}" aria-label="Jump to mCm"><span class="pj-ico pj-mcm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mcm"></use></svg></span><span>mCm</span></button>
-          <button type="button" class="pj-fbt" style="--i:3" onClick="{{ pj.go.mhm }}" aria-label="Jump to mHm"><span class="pj-ico pj-mhm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mhm"></use></svg></span><span>mHm</span></button>
-          <button type="button" class="pj-fbt" style="--i:4" onClick="{{ pj.go.mvm }}" aria-label="Jump to mVm"><span class="pj-ico pj-mvm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mvm"></use></svg></span><span>mVm</span></button>
-          <button type="button" class="pj-fbt" style="--i:5" onClick="{{ pj.go.myt }}" aria-label="Jump to mYt"><span class="pj-ico pj-myt" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-myt"></use></svg></span><span>mYt</span></button>
-          <button type="button" class="pj-fbt" style="--i:6" onClick="{{ pj.go.mft }}" aria-label="Jump to mFt"><span class="pj-ico pj-mft" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mft"></use></svg></span><span>mFt</span></button>
-          <button type="button" class="pj-fbt" style="--i:7" onClick="{{ pj.go.mom }}" aria-label="Jump to mOm"><span class="pj-ico pj-mom" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mom"></use></svg></span><span>mOm</span></button>
-          <button type="button" class="pj-fbt" style="--i:8" onClick="{{ pj.go.mam }}" aria-label="Jump to mAm"><span class="pj-ico pj-mam" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mam"></use></svg></span><span>mAm</span></button>
-        </div>
-        <span class="pj-hint">{{ pj.hint }}</span>
-        <button type="button" class="pj-open pj-{{ pj.sel }}" onClick="{{ pj.open }}" tabindex="{{ pj.openTab }}">{{ pj.openLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+        <p>Our own Max apps, plus work we’ve done for clients. Try each app right here, or open its own page.</p>
       </div>
       <h3 class="pjh">Our Max apps</h3>
       <div class="pjgrid pj5" ref="{{ setPjGrid }}">
@@ -4905,7 +4916,7 @@ class Component extends DCLogic {
     };
 
     const all = !!s.seen.all;
-    const ids = ['problems', 'pcards', 'how', 'simple', 'case', 'tools', 'projects', 'pjs', 'why', 'cmp', 'exp', 'addons', 'adds', 'cta'];
+    const ids = ['play', 'problems', 'pcards', 'how', 'simple', 'case', 'tools', 'projects', 'pjs', 'why', 'cmp', 'exp', 'addons', 'adds', 'cta'];
     const rv = {};
     ids.forEach((id) => { rv[id] = all || s.seen[id] ? 'in' : ''; });
 

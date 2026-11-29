@@ -166,7 +166,7 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
 .ticks.bad li::before{background:rgba(255,107,129,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/12px no-repeat}
 .pb h3{font-size:22px}
 .pb.good{border-color:color-mix(in srgb,var(--pjc) 50%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--pjc) 16%,var(--card2)),var(--card))}
-.num{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(34px,3.6vw,50px);line-height:1;margin-bottom:12px;background:linear-gradient(120deg,var(--pjc),#bfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(34px,3.6vw,50px);line-height:1;margin-bottom:12px;background:linear-gradient(120deg,var(--pjt),var(--num2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats h3{font-size:17px;margin-bottom:4px}
 .stats p,.kpis p{color:var(--mut);font-size:14.5px;font-weight:700}
 .src{margin-top:14px;font-size:13px;color:var(--mut);font-weight:700;opacity:.85}
@@ -178,7 +178,7 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
 .badge{text-align:left}
 .bdg{display:inline-block;font-size:13px;font-weight:900;padding:5px 12px;border-radius:999px;margin-bottom:10px}
 .bdg.b1{background:rgba(79,224,166,.16);color:var(--ok)}
-.bdg.b2{background:rgba(90,168,255,.18);color:#9ccaff}
+.bdg.b2{background:rgba(90,168,255,.18);color:var(--num2)}
 .bdg.b3{background:rgba(255,197,61,.16);color:var(--warn)}
 .bdg.b4{background:linear-gradient(145deg,var(--pjc),var(--pjd));color:#fff}
 .badge p{color:var(--mut);font-size:14.5px}
@@ -197,14 +197,14 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
 .tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
 .cmp tbody tr:last-child{background:linear-gradient(90deg,color-mix(in srgb,var(--pjc) 18%,transparent),transparent)}
 .cmp tbody tr:last-child td{color:var(--fg)}
-.us{color:var(--pjc)}
+.us{color:var(--pjt)}
 .cmp table{min-width:760px}
 .fin td{font-family:Fredoka,sans-serif;font-weight:500;font-size:16.5px;color:var(--fg);text-align:right}
 .fin thead th:not(:first-child){text-align:right}
 .neg{color:#ff9aa8}
 .pos{color:var(--ok)}
 .risk tbody th{white-space:normal;width:34%}
-.pn{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--pjc);margin-bottom:8px}
+.pn{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--pjt);margin-bottom:8px}
 .phases p,.seas p,.trades p{color:var(--mut);font-size:15px}
 .phases .ph0{border-color:color-mix(in srgb,var(--pjc) 50%,transparent)}
 .seas b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;margin-bottom:4px}
@@ -221,7 +221,7 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
 .ro span{font-weight:700}
 .ro em{display:block;font-style:normal;font-size:13.5px;color:var(--mut);margin-top:2px}
 .kpis .num{font-size:clamp(30px,3vw,40px);margin-bottom:6px}
-.invest .kick{color:#bfe0ff}
+.invest .kick{color:var(--num2)}
 .fund{display:grid;gap:12px;margin:18px 0 6px}
 .fund div{display:flex;gap:14px;align-items:flex-start}
 .fund b{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;background:linear-gradient(145deg,var(--pjc),var(--pjd));color:#fff}

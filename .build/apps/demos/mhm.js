@@ -22,7 +22,7 @@ module.exports = {
 .hm-bed span{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 .hm-bed small{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-bed.occ{border-color:color-mix(in srgb,var(--pjc) 60%,transparent);background:color-mix(in srgb,var(--pjc) 14%,transparent)}
-.hm-bed.occ span{color:var(--pjc)}
+.hm-bed.occ span{color:var(--pjt)}
 .hm-bed.free span{color:var(--ok)}
 .hm-bed.cln{border-color:rgba(255,197,61,.5);background:rgba(255,197,61,.08)}
 .hm-bed.cln span{color:var(--warn)}

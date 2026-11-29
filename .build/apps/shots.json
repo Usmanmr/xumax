@@ -1,0 +1,170 @@
+{
+ "mxp": [
+  {
+   "file": "home",
+   "title": "Pick a trade",
+   "sub": "Six launch trades and MaxPerts online nearby",
+   "w": 497,
+   "h": 887
+  },
+  {
+   "file": "offers",
+   "title": "Offers come in",
+   "sub": "Verified MaxPerts reply with price, distance and ETA",
+   "w": 497,
+   "h": 887
+  },
+  {
+   "file": "code",
+   "title": "Track, then start code",
+   "sub": "Live map and SOS until the job starts",
+   "w": 497,
+   "h": 887
+  },
+  {
+   "file": "worker",
+   "title": "The MaxPert app, in Urdu",
+   "sub": "Online switch, earnings and 0% commission",
+   "w": 497,
+   "h": 887
+  }
+ ],
+ "mcm": [
+  {
+   "file": "class",
+   "title": "Mark the class",
+   "sub": "Every student’s term attendance on one screen",
+   "w": 870,
+   "h": 861
+  },
+  {
+   "file": "flags",
+   "title": "Below 75% flagged",
+   "sub": "Students at risk show up the moment you submit",
+   "w": 870,
+   "h": 986
+  },
+  {
+   "file": "campus",
+   "title": "Every campus, kept separate",
+   "sub": "Switch campus; management sees them all",
+   "w": 870,
+   "h": 861
+  }
+ ],
+ "mhm": [
+  {
+   "file": "beds",
+   "title": "Live bed board",
+   "sub": "Occupied, free and cleaning beds for the whole ward",
+   "w": 870,
+   "h": 783
+  },
+  {
+   "file": "admit",
+   "title": "Admit and discharge",
+   "sub": "Beds move from patient to cleaning to free",
+   "w": 870,
+   "h": 783
+  },
+  {
+   "file": "opd",
+   "title": "OPD token queue",
+   "sub": "Call the next patient from the same screen",
+   "w": 870,
+   "h": 783
+  }
+ ],
+ "mvm": [
+  {
+   "file": "route",
+   "title": "The morning route",
+   "sub": "Stops, staff and the van on one map",
+   "w": 870,
+   "h": 749
+  },
+  {
+   "file": "pickups",
+   "title": "Every pickup logged",
+   "sub": "Time and passenger, tapped by the driver",
+   "w": 870,
+   "h": 804
+  },
+  {
+   "file": "done",
+   "title": "Route complete",
+   "sub": "Who travelled, when, and in which vehicle",
+   "w": 870,
+   "h": 845
+  }
+ ],
+ "mft": [
+  {
+   "file": "gen2",
+   "title": "Grow it generation by generation",
+   "sub": "Parents, children and spouses linked",
+   "w": 870,
+   "h": 839
+  },
+  {
+   "file": "person",
+   "title": "See where anyone fits",
+   "sub": "Tap a person for their place in the family",
+   "w": 870,
+   "h": 867
+  },
+  {
+   "file": "phone",
+   "title": "On your phone too",
+   "sub": "The same tree, sized for a small screen",
+   "w": 870,
+   "h": 635
+  }
+ ],
+ "mom": [
+  {
+   "file": "order",
+   "title": "Order from a WhatsApp group",
+   "sub": "A secure payment link in the same chat",
+   "w": 870,
+   "h": 743
+  },
+  {
+   "file": "packed",
+   "title": "Paid and packed",
+   "sub": "The order moves on by itself once paid",
+   "w": 870,
+   "h": 813
+  },
+  {
+   "file": "delivered",
+   "title": "Delivered",
+   "sub": "Every order numbered and tracked to the door",
+   "w": 870,
+   "h": 956
+  }
+ ],
+ "mam": [
+  {
+   "file": "day",
+   "title": "The whole day",
+   "sub": "Booked, free and seen slots at a glance",
+   "w": 870,
+   "h": 614
+  },
+  {
+   "file": "now",
+   "title": "Call the next patient",
+   "sub": "One tap and the list moves on",
+   "w": 870,
+   "h": 614
+  },
+  {
+   "file": "book",
+   "title": "Book a free slot",
+   "sub": "The front desk fills a gap in seconds",
+   "w": 870,
+   "h": 614
+  }
+ ]
+}

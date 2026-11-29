@@ -4,7 +4,7 @@ Options -Indexes
 AddDefaultCharset utf-8
 
 # keep the repo's working folders and dotfiles away from visitors
-RedirectMatch 404 ^/\.(git|build|claude)(/|$)
+RedirectMatch 404 ^/\.(git|github|build|claude)(/|$)
 <FilesMatch "^\.(cpanel\.yml|gitignore|DS_Store)$">
   Require all denied
 </FilesMatch>

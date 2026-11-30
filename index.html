@@ -88,16 +88,20 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .hero .ps{margin-top:14px;font-size:16px;color:var(--mut);font-weight:700}
 .hero .ps b{color:var(--pink)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-/* hero: the particle app family on top, the promise centred below it */
+/* hero: the promise on top, the particle app family below it, then the buttons */
 .hero-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
-.xm .hero-stage{width:100%;height:clamp(340px,54vh,540px);margin:0 0 28px}
+.xm .hero-stage{width:100%;height:clamp(360px,58vh,580px);margin:22px 0 6px}
 .hero-txt{display:flex;flex-direction:column;align-items:center;max-width:980px}
 .xm .hero-txt h1{margin-top:12px;font-size:clamp(34px,4.3vw,58px)}
 .hero-txt h1 em{display:block}
-.hero-txt .cta-row,.hero-txt .ticks{justify-content:center}
-.play-sec{padding-top:8px}
-.play-sec .play{max-width:760px;margin:0 auto}
-@media (max-width:640px){.xm .hero-stage{height:360px;margin-bottom:22px}.hero-txt .eyebrow{font-size:12.5px}.hero-txt .eyebrow::before{display:none}}
+.hero-cta{display:flex;flex-direction:column;align-items:center}
+.hero-cta .cta-row,.hero-cta .ticks{justify-content:center}
+.xm .hero-cta .cta-row{margin-top:0}
+/* the museum heading with the playground beside it */
+.shx.shx-play{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;margin-bottom:64px}
+.shx-play .play{margin-top:58px}
+@media (max-width:1100px){.shx.shx-play{grid-template-columns:minmax(0,1fr);gap:20px}.shx-play .sh{text-align:center;margin:0 auto}.shx-play .play{width:100%;max-width:760px;margin:58px auto 0}}
+@media (max-width:640px){.xm .hero-stage{height:380px;margin:16px 0 4px}.hero-txt .eyebrow{font-size:12.5px}.hero-txt .eyebrow::before{display:none}}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-weight:700;font-size:15px;color:var(--mut)}
 .ticks span{display:inline-flex;align-items:center;gap:7px}
 .ticks .ic{color:var(--ok);width:18px;height:18px}
@@ -1083,7 +1087,6 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pj-stage[data-sel="1"] .pj-open{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition-delay:.9s,.9s}
 .pj-open:hover{transform:translate(-50%,-2px)}
 .pj-tag{font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.01em;padding:1px 9px 2px;border-radius:8px;color:var(--pjl,var(--pjc));background:color-mix(in srgb,var(--pjc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pjc) 30%,transparent)}
-@media (max-width:1180px){.nav .nav-pj{display:none}}
 @media (max-width:1060px){
   .pj5,.pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pj5 > .app,.pj5 > .wide{grid-column:span 1}
@@ -1684,10 +1687,9 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
       <span><b><span class="bx">xuMax</span> <span class="bi">interActive</span></b><small>Easy custom AI tools</small></span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#projects" data-tip="Real apps, real clients. Some of them even have their own websites.">Projects</a>
       <a href="#problems" data-tip="A museum of business chaos. Bring tissues.">Problems</a>
       <a href="#how" data-tip="Five steps. None of them involve a 200-page manual.">How it works</a>
-      <a href="#tools" data-tip="Tools we build. Each one with exactly three buttons. Mostly.">Tools</a>
-      <a class="nav-pj" href="#projects" data-tip="Real apps, real clients. Some of them even have their own websites.">Projects</a>
       <a href="#why" data-tip="Spoiler: we’re cheaper than the big guys and nicer than your current software.">Why xuMax</a>
     </nav>
     <button type="button" class="btn btn-gh snd" onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" aria-pressed="{{ soundPressed }}" data-on="{{ soundPressed }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path><path class="snd-off" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></button>
@@ -1695,10 +1697,9 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
     <button type="button" class="mnav-btn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="xm-mnav" aria-label="{{ menuLabel }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="mb1" d="M4 7h16"></path><path class="mb2" d="M4 12h16"></path><path class="mb3" d="M4 17h16"></path></svg></button>
   </div>
   <nav class="mnav" id="xm-mnav" aria-label="Menu" data-open="{{ menuOpen }}">
+    <a href="#projects" onClick="{{ closeMenu }}">Projects</a>
     <a href="#problems" onClick="{{ closeMenu }}">Problems</a>
     <a href="#how" onClick="{{ closeMenu }}">How it works</a>
-    <a href="#tools" onClick="{{ closeMenu }}">Tools</a>
-    <a href="#projects" onClick="{{ closeMenu }}">Projects</a>
     <a href="#why" onClick="{{ closeMenu }}">Why xuMax</a>
     <a href="#contact" onClick="{{ closeMenu }}">Contact</a>
     <button type="button" class="mnav-snd" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}">{{ soundText }}</button>
@@ -1710,6 +1711,10 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
   <section class="hero">
     <div class="beam" aria-hidden="true"></div>
     <div class="wrap hero-c">
+      <div class="hero-txt">
+        <span class="eyebrow load" data-tip="Small and medium businesses: our favourite people. Big enough to have chaos, small enough to fix it fast.">Easy custom-built AI tools for small &amp; medium businesses</span>
+        <h1 class="load d1" data-tip="Most software makes you change. We change the software. Revolutionary, we know.">Software that fits your business. <em>Not the other way round.</em></h1>
+      </div>
       <div class="pj-stage hero-stage load" data-3d="{{ pj.on3d }}" data-sel="{{ pj.selOn }}" ref="{{ setPjStage }}" data-tip="My app family, made of pure sparkle. That big X in the middle feeds them all. Pick one and it pulls it home.">
         <canvas class="pj-cv" ref="{{ setPjCv }}" aria-label="The nine Max apps as particle logos orbiting a glowing particle X that feeds them. Drag to spin; select an app to pull it into the core." role="img"></canvas>
         <div class="pj-lbls" aria-hidden="true">
@@ -1737,9 +1742,8 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
         <span class="pj-hint">{{ pj.hint }}</span>
         <button type="button" class="pj-open pj-{{ pj.sel }}" onClick="{{ pj.open }}" tabindex="{{ pj.openTab }}">{{ pj.openLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
       </div>
-      <div class="hero-txt">
-        <span class="eyebrow load" data-tip="Small and medium businesses: our favourite people. Big enough to have chaos, small enough to fix it fast.">Easy custom-built AI tools for small &amp; medium businesses</span>
-        <h1 class="load d1" data-tip="Most software makes you change. We change the software. Revolutionary, we know.">Software that fits your business. <em>Not the other way round.</em></h1>
+      </div>
+      <div class="hero-cta">
         <div class="cta-row load d3">
           <a class="btn btn-or" href="#contact" data-tip="30 minutes. You show us the mess. We try very hard not to laugh.">Book a free Problem Hunt
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
@@ -1751,710 +1755,6 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span data-tip="Weeks. Not months. Not ‘sometime next fiscal year’."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>Live in weeks</span>
           <span data-tip="If your staff need training, we built it wrong. That’s the rule."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>Zero training needed</span>
         </div>
-      </div>
-    </div>
-  </section>
-  <section class="sec play-sec" id="try">
-    <div class="wrap">
-      <div class="play rv {{ rv.play }}" data-rv="play" ref="{{ setPlay }}">
-        <button type="button" class="ledge {{ ledgeCls }}" ref="{{ setLedge }}" data-face="{{ ledgeFace }}" onClick="{{ pokeLedge }}" aria-label="Poke MaxBot" data-tip="My favourite seat. Great view of your chaos. Please don’t scroll too fast. Or poke me.">
-          <svg viewBox="-30 -10 180 230" width="84" height="107" aria-hidden="true">
-            <ellipse class="r-sh" cx="60" cy="131" rx="40" ry="8" fill="url(#mbCast)"></ellipse><g class="rig"><rect class="bbx" x="-110" y="-21" width="340" height="340"></rect>
-              <g class="r-ll"><rect class="bbx" x="17" y="92" width="60" height="60"></rect><use href="#xm-leg" x="47" y="122"></use></g>
-              <g class="r-lr"><rect class="bbx" x="43" y="92" width="60" height="60"></rect><use href="#xm-leg" x="73" y="122"></use></g>
-              <g class="r-al"><rect class="bbx" x="-6" y="52" width="80" height="80"></rect><g class="r-in"><rect class="bbx" x="-6" y="52" width="80" height="80"></rect><path d="M28.8 92.3L30.9 111.2A4.3 4.3 0 0 0 39.5 110.7L39.2 91.7A5.2 5.2 0 0 0 28.8 92.3Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.4L31.5 110.4A3 3 0 0 0 37.5 110L37.1 91A3.8 3.8 0 0 0 29.5 91.4Z" fill="#4c42e8"></path><path d="M38.2 93.2L38.4 109.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.6 93.4L32.4 109.9" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M30.4 103.3L38.8 102.8" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M30.7 104.7L38.7 104.2" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M33.5 107L22.7 112.3A3.8 3.8 0 0 0 25.7 119.3L36.9 114.9A4.3 4.3 0 0 0 33.5 107Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M33.3 107.5L22.5 112.7A2.5 2.5 0 0 0 24.5 117.3L35.7 112.8A2.9 2.9 0 0 0 33.3 107.5Z" fill="#4c42e8"></path><path d="M35.1 114.5L26.7 117.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M33.1 109.1L24.4 113.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M23.1 112.3L26 119" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="35.2" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="35.2" cy="111" r="2.1" fill="#26245a"></circle><circle cx="34.6" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="23.3" cy="116.2" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="23.3" cy="116.2" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(18 120) rotate(144.8) scale(1 -1)"></use><ellipse cx="15.8" cy="117.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g></g>
-              <g class="r-hang"><path d="M90.2 95.1L100.7 79.2A4.3 4.3 0 0 0 93.8 74.1L81.8 88.9A5.2 5.2 0 0 0 90.2 95.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M88.4 93.4L98.9 77.6A3 3 0 0 0 94.1 74.1L82.2 89A3.8 3.8 0 0 0 88.4 93.4Z" fill="#4c42e8"></path><path d="M90.2 93.2L99 79.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M83.9 89L94.3 76" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M95.8 85.7L89.1 80.7" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M96.6 84.4L90.1 79.7" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M101.4 60.2L109.4 28.5" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M101.4 60.2L109.4 28.5" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M100.4 59.9L108.4 28.3" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M101.4 77.7L105.1 61.1A3.8 3.8 0 0 0 97.7 59.3L93.1 75.6A4.3 4.3 0 0 0 101.4 77.7Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M99.3 76.6L103.1 60A2.5 2.5 0 0 0 98.3 58.8L93.7 75.2A2.9 2.9 0 0 0 99.3 76.6Z" fill="#4c42e8"></path><path d="M100.7 76L103.7 62.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M95 74.9L99 60.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M104.9 61.6L97.7 59.8" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="97.2" cy="76.7" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="97.2" cy="76.7" r="2.1" fill="#26245a"></circle><circle cx="96.6" cy="76.1" r=".7" fill="#d2ccff"></circle><circle cx="109.4" cy="28.5" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="109.4" cy="28.5" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(110 22) rotate(-84.7)"></use><ellipse cx="107.8" cy="19.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-              <use href="#xm-ant"></use><use href="#xm-torso"></use>
-              <g class="fc-n"><g class="sb-eyes"><use href="#xm-eyes"></use></g></g>
-              <g class="fc-w"><circle cx="48" cy="46" r="9" fill="url(#mbGlow)"></circle><circle cx="72" cy="46" r="9" fill="url(#mbGlow)"></circle><circle cx="48" cy="46" r="7.5" fill="none" stroke="url(#mbEye)" stroke-width="3"></circle><circle cx="72" cy="46" r="7.5" fill="none" stroke="url(#mbEye)" stroke-width="3"></circle><circle cx="48" cy="46" r="2.2" fill="#ffd2bf"></circle><circle cx="72" cy="46" r="2.2" fill="#ffd2bf"></circle></g>
-              <g class="fc-h"><path d="M41 50q7-9 14 0M65 50q7-9 14 0" fill="none" stroke="#ff9a78" stroke-width="3.4" stroke-linecap="round"></path></g>
-              <use href="#xm-glass"></use><path class="mo-s" d="M52 58q8 6 16 0" fill="none" stroke="#f9b8de" stroke-width="3" stroke-linecap="round"></path>
-              <ellipse class="mo-o" cx="60" cy="59" rx="4" ry="5" fill="#2a0a1a" stroke="#f9b8de" stroke-width="2.4"></ellipse>
-              <ellipse cx="37" cy="58" rx="4" ry="2.2" fill="#f9b8de" opacity=".35"></ellipse><ellipse cx="83" cy="58" rx="4" ry="2.2" fill="#f9b8de" opacity=".35"></ellipse>
-              <g class="r-ar"><rect class="bbx" x="-14" y="-8" width="200" height="200"></rect><g class="r-in"><rect class="bbx" x="-14" y="-8" width="200" height="200"></rect><path d="M80.8 91.7L80.5 110.7A4.3 4.3 0 0 0 89.1 111.2L91.2 92.3A5.2 5.2 0 0 0 80.8 91.7Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M81.5 91L81.1 110A3 3 0 0 0 87.1 110.4L89.1 91.4A3.8 3.8 0 0 0 81.5 91Z" fill="#4c42e8"></path><path d="M90 93.8L88.2 109.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M82.4 93L82.2 109.6" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M81.2 102.8L89.6 103.3" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M81.3 104.2L89.3 104.7" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M83.1 114.9L94.3 119.3A3.8 3.8 0 0 0 97.3 112.3L86.5 107A4.3 4.3 0 0 0 83.1 114.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M82.9 112.8L94.1 117.3A2.5 2.5 0 0 0 96.1 112.7L85.3 107.5A2.9 2.9 0 0 0 82.9 112.8Z" fill="#4c42e8"></path><path d="M84.9 114.5L93.3 117.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M86.9 109.1L95.6 113.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M94 119L96.9 112.3" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="84.8" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="84.8" cy="111" r="2.1" fill="#26245a"></circle><circle cx="84.2" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="96.7" cy="116.2" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="96.7" cy="116.2" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(102 120) rotate(35.2)"></use><ellipse cx="99.8" cy="117.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g></g><circle class="r-shc" cx="86" cy="92" r="7" fill="url(#mbBall)"></circle><g class="r-grip"><use href="#xm-grip" x="15.5" y="125"></use><use href="#xm-grip" x="104.5" y="125"></use></g>
-              <g class="ldz"><use href="#xm-dizzy"></use></g>
-            </g>
-          </svg>
-          <svg class="lmug" viewBox="-14 -14 30 26" aria-hidden="true"><ellipse cx="1" cy="10.6" rx="11" ry="2" fill="url(#mbCast)"></ellipse><g class="lmug-t"><use href="#pr-coffee"></use><path class="steam" d="M-4 -13q-3-4 0-8M3 -13q3-4 0-8" fill="none" stroke="#cfc8ff" stroke-width="1.8" stroke-linecap="round"></path></g></svg>
-          <span class="ldrip" aria-hidden="true"></span>
-          <span class="lrope" aria-hidden="true"></span>
-          <svg class="lhook" viewBox="-8 -10 16 16" aria-hidden="true"><path d="M0 6V-3" stroke="#26245a" stroke-width="3.4" stroke-linecap="round"></path><path d="M0 6V-3" stroke="#d6d4f6" stroke-width="1.8" stroke-linecap="round"></path><path d="M0 -3q-6-3-7 3M0 -3q6-3 7 3" fill="none" stroke="#26245a" stroke-width="3.2" stroke-linecap="round"></path><path d="M0 -3q-6-3-7 3M0 -3q6-3 7 3" fill="none" stroke="#e8e7ff" stroke-width="1.6" stroke-linecap="round"></path><circle cx="0" cy="-3" r="1.9" fill="url(#mbBall)"></circle></svg>
-        </button>
-        <div class="play-h">
-          <b data-tip="Go on, pick one. We know you have a favourite.">Pick your chaos</b>
-          <small>Then press the orange button</small>
-        </div>
-        <div class="chips" role="group" aria-label="Choose an industry">
-          <sc-for list="{{ inds }}" as="it" hint-placeholder-count="6">
-            <button type="button" class="chip {{ it.cls }}" onClick="{{ it.pick }}" data-tip="{{ it.tip }}">{{ it.chip }}</button>
-          </sc-for>
-        </div>
-        <div class="stage {{ stageCls }}">
-          <div class="chaos">
-            <span class="unread" data-tip="312 unread. Somewhere in there is a real emergency. Good luck.">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"></path></svg>312 unread
-            </span>
-            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
-              <div class="msg {{ m.cls }}" data-tip="An actual business process. Running on vibes."><small>{{ m.who }}</small>{{ m.text }}<time>{{ m.time }}</time></div>
-            </sc-for>
-            <p class="joke">{{ joke }}</p>
-            <button type="button" class="xbtn" onClick="{{ xumaxIt }}" data-tip="Press it. Go on. Chaos hates this button.">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>xuMax it
-            </button>
-          </div>
-          <div class="calm">
-            <div class="phone" data-tip="Their app. Their words. Three buttons. Built in weeks.">
-              <div class="ph-top"><span>9:41</span><i></i><span>5G</span></div>
-              <div class="ph-tool">{{ tool }}<small>Built for your workflow</small></div>
-              <div class="ph-job"><b>{{ job }}</b><span>{{ loc }}</span><span class="pill {{ statusCls }}">{{ status }}</span></div>
-              <div class="ph-btns">
-                <sc-for list="{{ pbtns }}" as="b" hint-placeholder-count="3">
-                  <button type="button" class="pb {{ b.cls }}" disabled="{{ b.disabled }}" onClick="{{ b.press }}">{{ b.label }}</button>
-                </sc-for>
-              </div>
-            </div>
-            <div class="calm-copy">
-              <h3>Same job. Three buttons. Zero drama.</h3>
-              <p>Everyone sees who owns it, what stage it’s at and when it’s done. No more “any update??”</p>
-              <span class="tap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M12 10a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M15 11a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.5 1.5 0 0 1 2.3-2L9 16"></path></svg>Tap the orange button on the phone</span>
-              <sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
-                <div class="yay">Done in 3 taps. Your WhatsApp group can retire now.</div>
-              </sc-if>
-              <div><button type="button" class="undo" onClick="{{ undo }}" data-tip="Miss the chaos already? Strange, but okay.">Bring the chaos back</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="problems">
-    <div class="wrap">
-      <div class="shx">
-      <div class="sh rv {{ rv.problems }}" data-rv="problems">
-        <span class="eyebrow">The museum of business chaos</span>
-        <h2>We’ve seen your problems. <em>We’ve built the fixes.</em></h2>
-        <p>Click any card to flip it. Front: the problem you know too well. Back: the xuMax fix.</p>
-      </div>
-      <div class="scene rv {{ rv.problems }} {{ mis.problems }}" ref="{{ setScene }}" data-scene="problems" data-tip="That’s me, fighting a WhatsApp group with my bare robot hands. I’m winning. Mostly.">
-        <svg viewBox="0 0 360 240" role="img" aria-label="MaxBot answering a phone flooded with messages">
-          <rect class="flr" x="0" y="212" width="360" height="28"></rect>
-          <rect class="wood" x="150" y="150" width="196" height="10" rx="4"></rect><rect x="153" y="150.6" width="190" height="1.8" rx=".9" fill="#8f86ff" opacity=".55"></rect>
-          <rect class="wood" x="160" y="160" width="8" height="52"></rect><rect x="160" y="160" width="8" height="6" fill="url(#mbAOtop)"></rect><ellipse cx="164" cy="212" rx="10" ry="2.2" fill="url(#mbCast)"></ellipse><rect class="wood" x="328" y="160" width="8" height="52"></rect><rect x="328" y="160" width="8" height="6" fill="url(#mbAOtop)"></rect><ellipse cx="332" cy="212" rx="10" ry="2.2" fill="url(#mbCast)"></ellipse>
-          <ellipse cx="206" cy="150.5" rx="24" ry="3" fill="url(#mbCast)"></ellipse>
-          <rect x="188" y="96" width="36" height="54" rx="8" fill="url(#mbRubber)" stroke="url(#mbMetal)" stroke-width="1.6"></rect>
-          <rect x="191.5" y="101" width="29" height="44" rx="4" fill="url(#mbScreen)"></rect>
-          <rect x="191.5" y="101" width="29" height="8" rx="3" fill="#4fe0a6"></rect><circle cx="196" cy="105" r="2" fill="#0b7a50"></circle>
-          <rect x="194" y="112" width="18" height="5" rx="2.5" fill="#f5f4ff"></rect>
-          <rect x="200" y="120" width="18" height="5" rx="2.5" fill="#4fe0a6"></rect>
-          <rect x="194" y="128" width="14" height="5" rx="2.5" fill="#f5f4ff"></rect>
-          <rect x="197" y="136" width="21" height="5" rx="2.5" fill="#f9b8de"></rect>
-          <rect x="202" y="97.6" width="8" height="1.6" rx=".8" fill="#05052a"></rect>
-          <path d="M191.5 101h14l-14 26z" fill="#ffffff" opacity=".1"></path>
-          <circle cx="216.5" cy="105" r="2.2" fill="#e5484d" stroke="#4fe0a6" stroke-width=".8"></circle>
-          <circle cx="224" cy="98" r="9" fill="url(#mbRed)" stroke="#05052a" stroke-width="1.2"></circle><text x="224" y="101" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">99+</text>
-          <g class="sbub"><rect x="196" y="66" width="30" height="18" rx="7" fill="#f5f4ff"></rect><text x="211" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#d94a24">!!</text></g>
-          <g class="sbub b2"><rect x="232" y="54" width="30" height="18" rx="7" fill="#f5f4ff"></rect><text x="247" y="67" text-anchor="middle" font-size="12" font-weight="900" fill="#d94a24">??</text></g>
-          <g class="sbub b3"><rect x="262" y="78" width="30" height="18" rx="7" fill="#f5f4ff"></rect><text x="277" y="91" text-anchor="middle" font-size="12" font-weight="900" fill="#d94a24">!?</text></g>
-          <path class="steam" d="M296 122q-5-6 0-12M305 122q5-6 0-12" fill="none" stroke="#b9b8e6" stroke-width="2" stroke-linecap="round"></path>
-          <ellipse class="puddle" cx="320" cy="152" rx="30" ry="3.5" fill="#8b4a2b"></ellipse>
-          <ellipse class="cup-sh" cx="301" cy="150.5" rx="13" ry="2.4" fill="url(#mbCast)"></ellipse>
-          <g class="cup">
-  <path d="M312 133q8 0 8 7t-8 7" fill="none" stroke="url(#mbMug)" stroke-width="3.4"></path>
-  <path d="M290 129h22l-1 18q0 3-3 3h-14q-3 0-3-3z" fill="url(#mbMug)"></path>
-  <path d="M290.4 137h21.2l-.2 3.4h-20.8z" fill="#ff6b45"></path>
-  <rect x="293" y="131" width="2" height="15" rx="1" fill="#ffffff" opacity=".85"></rect>
-  <ellipse cx="301" cy="129" rx="11" ry="2.6" fill="#eceaff"></ellipse>
-  <ellipse cx="301" cy="129.3" rx="9" ry="1.9" fill="#5a2c14"></ellipse>
-  <ellipse cx="299.5" cy="129" rx="4" ry=".8" fill="#b0703f"></ellipse>
-</g>
-          <g transform="translate(30 62)"><ellipse class="csh" cx="60" cy="149.5" rx="36" ry="5" fill="url(#mbCast)"></ellipse><g class="botg">
-            <g class="arm-l o-tr"><path d="M28.8 92L29.8 111A4.3 4.3 0 0 0 38.4 111L39.2 92A5.2 5.2 0 0 0 28.8 92Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.2L30.4 110.2A3 3 0 0 0 36.4 110.2L37.1 91.2A3.8 3.8 0 0 0 29.5 91.2Z" fill="#4c42e8"></path><path d="M38.1 93.5L37.4 109.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.5 93.2L31.4 109.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M29.8 103L38.2 103" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M29.9 104.4L37.9 104.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M32.8 106.9L21.5 110.8A3.8 3.8 0 0 0 23.6 118.1L35.3 115.1A4.3 4.3 0 0 0 32.8 106.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M32.5 107.4L21.1 111.2A2.5 2.5 0 0 0 22.6 116L34.2 113A2.9 2.9 0 0 0 32.5 107.4Z" fill="#4c42e8"></path><path d="M33.5 114.5L24.8 116.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M32.2 108.8L23.1 112" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M21.9 110.8L24 117.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="34.1" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="34.1" cy="111" r="2.1" fill="#26245a"></circle><circle cx="33.5" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="21.6" cy="114.7" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="21.6" cy="114.7" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(16 118) rotate(148.7) scale(1 -1)"></use><ellipse cx="13.8" cy="115.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-            <use href="#xm-bot" width="120" height="150"></use>
-            <g class="arm-r o-bl a-tap"><path d="M86.4 97.2L105.3 94.9A4.3 4.3 0 0 0 104.6 86.3L85.6 86.8A5.2 5.2 0 0 0 86.4 97.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M85.6 95L104.5 92.8A3 3 0 0 0 104 86.8L85 87.4A3.8 3.8 0 0 0 85.6 95Z" fill="#4c42e8"></path><path d="M87.8 96L103.7 94" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M86.9 88.4L103.6 88" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.2 95.4L96.6 87" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M98.6 95.1L98 87.1" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M120.1 82.9L143.6 70.8" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M120.1 82.9L143.6 70.8" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M119.6 82L143.1 69.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M106.9 94.4L121.8 86.2A3.8 3.8 0 0 0 118.3 79.5L103 86.8A4.3 4.3 0 0 0 106.9 94.4Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M105.6 92.4L120.5 84.3A2.5 2.5 0 0 0 118.2 79.8L102.9 87.2A2.9 2.9 0 0 0 105.6 92.4Z" fill="#4c42e8"></path><path d="M107.7 92.8L120 86" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M104.8 87.7L118 81.4" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M121.3 86.4L117.9 79.8" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.9" cy="90.6" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.9" cy="90.6" r="2.1" fill="#26245a"></circle><circle cx="104.3" cy="90" r=".7" fill="#d2ccff"></circle><circle cx="143.6" cy="70.8" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="143.6" cy="70.8" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(148 66) rotate(-47.2)"></use><ellipse cx="145.8" cy="63.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-            <g class="dizzy"><use href="#xm-dizzy"></use></g>
-          </g></g>
-        </svg>
-        <p class="cap"><b>MaxBot vs. the WhatsApp group.</b> Round 312.</p>
-      </div>
-      </div>
-      <div class="pgrid rv {{ rv.pcards }}" data-rv="pcards">
-        <sc-for list="{{ problems }}" as="p" hint-placeholder-count="8">
-          <button type="button" class="pcard stg {{ p.stg }} {{ p.cls }}" onClick="{{ p.flip }}" aria-pressed="{{ p.pressed }}" data-tip="{{ p.tip }}">
-            <div class="pin">
-              <div class="face front">
-                <span class="tag">{{ p.tag }}</span>
-                <h3>{{ p.title }}</h3>
-                <p>{{ p.joke }}</p>
-                <span class="flipme">See the fix
-                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
-                </span>
-              </div>
-              <div class="face back">
-                <span class="tag">The <span class="xm-b">xuMax</span> fix</span>
-                <h3>{{ p.fixTitle }}</h3>
-                <p>{{ p.fix }}</p>
-                <span class="flipme">Flip back</span>
-              </div>
-            </div>
-          </button>
-        </sc-for>
-      </div>
-        <p class="swipe-hint" aria-hidden="true">Swipe for more problems <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></p>
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap">
-      <div class="shx">
-      <div class="sh rv {{ rv.how }}" data-rv="how">
-        <span class="eyebrow">How it works</span>
-        <h2>We watch how you work. <em>Then we build exactly that.</em></h2>
-        <p>Every project starts with your problem, not our software. Scroll and watch it come together.</p>
-      </div>
-      <div class="scene rv {{ rv.how }} {{ mis.how }}" ref="{{ setScene }}" data-scene="how" data-tip="Mapping your workflow on a whiteboard. Standing on a chair. What could go wrong?">
-        <svg viewBox="0 0 360 240" role="img" aria-label="MaxBot standing on a chair drawing a workflow on a whiteboard">
-          <rect class="flr" x="0" y="212" width="360" height="28"></rect>
-          <path d="M200 146L190 212M320 146L330 212" stroke="#8a88c4" stroke-width="5" stroke-linecap="round"></path>
-          <path d="M199 147L189.6 210M319 147L328.6 210" stroke="#e8e7ff" stroke-width="1.3" stroke-linecap="round" opacity=".8"></path>
-          <ellipse cx="190" cy="212" rx="8" ry="2" fill="url(#mbCast)"></ellipse><ellipse cx="330" cy="212" rx="8" ry="2" fill="url(#mbCast)"></ellipse>
-          <rect x="176" y="26" width="168" height="122" rx="9" fill="url(#mbMetalV)"></rect>
-          <rect x="180" y="30" width="160" height="114" rx="6" fill="url(#mbBoard)"></rect>
-          <path d="M262 30h26l-40 114h-26z" fill="#ffffff" opacity=".5"></path>
-          <path d="M296 132q12-5 24 0M206 40q10-3 18 0" stroke="#c9c7e8" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"></path>
-          <rect class="draw" x="194" y="44" width="44" height="24" rx="6" pathLength="100" fill="none" stroke="#ff6b45" stroke-width="3"></rect>
-          <path class="draw d2" d="M238 56H274" pathLength="100" fill="none" stroke="#6340ff" stroke-width="3" stroke-linecap="round"></path>
-          <rect class="draw d3" x="276" y="44" width="50" height="24" rx="6" pathLength="100" fill="none" stroke="#ff6b45" stroke-width="3"></rect>
-          <path class="draw d4" d="M301 68V96" pathLength="100" fill="none" stroke="#6340ff" stroke-width="3" stroke-linecap="round"></path>
-          <rect class="draw d5" x="268" y="98" width="58" height="26" rx="6" pathLength="100" fill="none" stroke="#0b7a50" stroke-width="3"></rect>
-          <text class="tdone" x="297" y="116" text-anchor="middle" font-size="12" font-weight="900" fill="#0b7a50">FIXED</text>
-          <text x="196" y="118" font-size="12" font-weight="800" fill="#6d6c99">chaos</text><path d="M194 114h36" stroke="#e5484d" stroke-width="2.5" stroke-linecap="round"></path>
-          <rect x="194" y="143" width="132" height="5" rx="2" fill="url(#mbMetalV)"></rect><rect x="194" y="147.4" width="132" height="2" fill="#05052a" opacity=".3"></rect>
-          <rect x="214" y="139.6" width="17" height="3.6" rx="1.8" fill="#f5f4ff"></rect><rect x="214" y="139.6" width="5.4" height="3.6" rx="1.4" fill="#6340ff"></rect>
-          <rect x="236" y="139.6" width="17" height="3.6" rx="1.8" fill="#f5f4ff"></rect><rect x="247.6" y="139.6" width="5.4" height="3.6" rx="1.4" fill="#0b7a50"></rect>
-          <rect x="294" y="137" width="20" height="6" rx="2" fill="#4a40e6"></rect><rect x="294" y="141.4" width="20" height="1.6" fill="#e8e7ff"></rect>
-          <g class="chair"><ellipse cx="100" cy="212" rx="44" ry="3.2" fill="url(#mbCast)"></ellipse><rect class="wood" x="62" y="150" width="76" height="10" rx="4"></rect><rect x="65" y="150.6" width="70" height="1.8" rx=".9" fill="#8f86ff" opacity=".6"></rect><rect class="wood" x="62" y="104" width="10" height="50" rx="4"></rect><rect x="63.4" y="106" width="1.6" height="44" rx=".8" fill="#8f86ff" opacity=".5"></rect><path d="M70 160L64 212M130 160L136 212" stroke="#2a2490" stroke-width="6" stroke-linecap="round"></path><path d="M69 161L63.6 206M129 161L134 206" stroke="#5d52f2" stroke-width="1.2" stroke-linecap="round" opacity=".7"></path></g>
-          <g transform="translate(40 4)"><ellipse class="csh" cx="60" cy="149.5" rx="36" ry="5" fill="url(#mbCast)"></ellipse><g class="botg">
-            <g class="arm-l o-tr"><path d="M28.8 92L29.8 111A4.3 4.3 0 0 0 38.4 111L39.2 92A5.2 5.2 0 0 0 28.8 92Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.2L30.4 110.2A3 3 0 0 0 36.4 110.2L37.1 91.2A3.8 3.8 0 0 0 29.5 91.2Z" fill="#4c42e8"></path><path d="M38.1 93.5L37.4 109.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.5 93.2L31.4 109.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M29.8 103L38.2 103" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M29.9 104.4L37.9 104.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M32.8 106.9L21.5 110.8A3.8 3.8 0 0 0 23.6 118.1L35.3 115.1A4.3 4.3 0 0 0 32.8 106.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M32.5 107.4L21.1 111.2A2.5 2.5 0 0 0 22.6 116L34.2 113A2.9 2.9 0 0 0 32.5 107.4Z" fill="#4c42e8"></path><path d="M33.5 114.5L24.8 116.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M32.2 108.8L23.1 112" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M21.9 110.8L24 117.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="34.1" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="34.1" cy="111" r="2.1" fill="#26245a"></circle><circle cx="33.5" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="21.6" cy="114.7" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="21.6" cy="114.7" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(16 118) rotate(148.7) scale(1 -1)"></use><ellipse cx="13.8" cy="115.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-            <use href="#xm-bot" width="120" height="150"></use>
-            <g class="arm-r o-bl a-draw"><path d="M86.5 97.2L105.3 94.5A4.3 4.3 0 0 0 104.5 86L85.5 86.8A5.2 5.2 0 0 0 86.5 97.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M85.6 95L104.5 92.5A3 3 0 0 0 103.9 86.5L85 87.4A3.8 3.8 0 0 0 85.6 95Z" fill="#4c42e8"></path><path d="M87.9 95.9L103.7 93.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M86.9 88.4L103.5 87.7" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.3 95.2L96.6 86.8" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M98.7 94.8L98 86.9" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M120 82.3L145.7 68.8" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M120 82.3L145.7 68.8" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M119.5 81.5L145.2 67.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M106.9 94.1L121.7 85.7A3.8 3.8 0 0 0 118.2 79L102.9 86.5A4.3 4.3 0 0 0 106.9 94.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M105.6 92L120.4 83.8A2.5 2.5 0 0 0 118.1 79.3L102.9 86.9A2.9 2.9 0 0 0 105.6 92Z" fill="#4c42e8"></path><path d="M107.7 92.4L119.9 85.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M104.8 87.4L117.9 81" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M121.2 85.9L117.8 79.3" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.9" cy="90.3" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.9" cy="90.3" r="2.1" fill="#26245a"></circle><circle cx="104.3" cy="89.7" r=".7" fill="#d2ccff"></circle><circle cx="145.7" cy="68.8" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="145.7" cy="68.8" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><rect x="146" y="50" width="6" height="16" rx="2" fill="url(#mbMug)"></rect><rect x="146" y="50" width="6" height="5.4" rx="2" fill="#ff6b45"></rect><path d="M147.4 50.4l1.6-3.4 1.6 3.4z" fill="#ff6b45"></path><use href="#xm-hand" transform="translate(150 64) rotate(-48.0)"></use><ellipse cx="147.8" cy="61.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-            <g class="dizzy"><use href="#xm-dizzy"></use></g>
-          </g></g>
-        </svg>
-        <p class="cap"><b>Mapping your workflow.</b> Chair stability not guaranteed.</p>
-      </div>
-      </div>
-      <div class="steps" ref="{{ setSteps }}" data-on="0">
-        <div class="track" aria-hidden="true"><span></span></div>
-        <div class="walker" ref="{{ setWalker }}" data-face="n" data-dir="r" aria-hidden="true">
-          <svg viewBox="-30 -10 180 230" width="76" height="97">
-            <ellipse class="r-sh" cx="62" cy="149.5" rx="30" ry="5" fill="url(#mbCast)"></ellipse><g class="rig"><rect class="bbx" x="-110" y="-21" width="340" height="340"></rect>
-              <use href="#xs-leg" x="55" y="122"></use><use href="#xs-legd" x="55" y="122"></use>
-              <g class="xs-far"><path d="M51.9 96.2L64.1 110.7A4.3 4.3 0 0 0 71 105.5L60.1 89.8A5.2 5.2 0 0 0 51.9 96.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M52.3 94.5L64.5 109.1A3 3 0 0 0 69.2 105.5L58.3 89.9A3.8 3.8 0 0 0 52.3 94.5Z" fill="#4c42e8"></path><path d="M60.2 91.7L69.3 104.9" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M54 96.1L64.7 108.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M59.4 104.3L66 99.2" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M60.4 105.3L66.8 100.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M66.3 112.2L80.9 116.3A3.8 3.8 0 0 0 83.2 109.1L68.9 104A4.3 4.3 0 0 0 66.3 112.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M66 110L80.6 114.3A2.5 2.5 0 0 0 82.1 109.5L67.7 104.5A2.9 2.9 0 0 0 66 110Z" fill="#4c42e8"></path><path d="M68 111.6L79.8 114.9" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M69.5 106L81.6 110.2" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M80.5 116.1L82.7 109" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="67.6" cy="108.1" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="67.6" cy="108.1" r="2.1" fill="#26245a"></circle><circle cx="67" cy="107.5" r=".7" fill="#d2ccff"></circle><circle cx="83" cy="113" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="83" cy="113" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(89.5 113.3) rotate(2.6)"></use></g>
-              <use href="#xs-leg" x="64" y="122"></use>
-              <use href="#xs-body"></use>
-              <circle cx="60" cy="93" r="8.6" fill="url(#mbAO)"></circle><circle cx="60" cy="93" r="6.6" fill="url(#mbBall)"></circle>
-              <use href="#xs-head"></use>
-              <g class="fc-n"><use href="#xs-eye"></use></g><g class="fc-x"><path d="M68 30h10q16 0 16 16v4q0 16-16 16h-10q-3 0-3-3v-30q0-3 3-3z" fill="url(#mbVisor)"></path><g class="spi"><rect class="bbx" x="77.4" y="40.4" width="13.2" height="13.2"></rect><path d="M83.4 47a1.2 1.2 0 0 1 2.4 0a2.4 2.4 0 0 1 -4.8 0a3.6 3.6 0 0 1 7.2 0a4.8 4.8 0 0 1 -9.6 0a6 6 0 0 1 12 0" fill="none" stroke="#ff6b45" stroke-width="2.4" stroke-linecap="round"></path></g><path d="M85 60q3-2 6 0" fill="none" stroke="#f9b8de" stroke-width="2.4" stroke-linecap="round"></path></g>
-              <g class="fx-stars"><rect class="bbx" x="20" y="-26" width="80" height="60"></rect><path d="M36 0l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#ffc53d"></path><path d="M60 -8l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#ff9a78"></path><path d="M84 0l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#f9b8de"></path></g>
-              <g class="r-prop"><rect class="bbx" x="80" y="72" width="42" height="48"></rect><use href="#pr-clip" transform="translate(101 97) rotate(-24) scale(1.3)"></use></g>
-              <g class="xs-pen"><path d="M57.8 97.1L73.5 108A4.3 4.3 0 0 0 78.7 101.1L64.2 88.9A5.2 5.2 0 0 0 57.8 97.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M58 95.2L73.6 106.1A3 3 0 0 0 77.2 101.4L62.6 89.2A3.8 3.8 0 0 0 58 95.2Z" fill="#4c42e8"></path><path d="M59.7 97.2L72.9 106.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M64.1 91L76.8 101.7" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M67.2 103L72.3 96.4" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M68.4 103.8L73.3 97.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M75.6 108.8L87.6 109.7A3.8 3.8 0 0 0 88.4 102.1L76.6 100.3A4.3 4.3 0 0 0 75.6 108.8Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M75.1 106.6L87 107.6A2.5 2.5 0 0 0 87.6 102.6L75.7 100.9A2.9 2.9 0 0 0 75.1 106.6Z" fill="#4c42e8"></path><path d="M77.2 107.9L86.2 108.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M77.6 102.1L87.1 103.6" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M87.2 109.5L88.1 102.2" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="76.1" cy="104.6" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="76.1" cy="104.6" r="2.1" fill="#26245a"></circle><circle cx="75.5" cy="104" r=".7" fill="#d2ccff"></circle><circle cx="89" cy="106" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="89" cy="106" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(95.2 104.2) rotate(-15.9)"></use><g transform="translate(95.6 101.4) rotate(-62)"><rect x="-3" y="-1.7" width="17" height="3.4" rx="1.5" fill="url(#mbMug)"></rect><rect x="-3" y="-1.7" width="5" height="3.4" rx="1.2" fill="#6340ff"></rect><path d="M14 -1.7l3.6 1.7-3.6 1.7z" fill="#ff6b45"></path><path d="M4 -1.2h8" stroke="#ffffff" stroke-width=".7" opacity=".7"></path></g></g>
-            </g>
-          </svg>
-        </div>
-        <div class="st" data-tip="The free bit. You talk, we listen, we take notes in very small handwriting.">
-          <span class="num">1</span>
-          <span class="when">Free · 30 minutes</span>
-          <h3>Problem Hunt</h3>
-          <p>You show us the messiest part of your day. We take notes and try not to laugh.</p>
-        </div>
-        <div class="st" data-tip="One week of us asking ‘and then what happens?’ about forty times.">
-          <span class="num">2</span>
-          <span class="when">1 week</span>
-          <h3>Audit</h3>
-          <p>We map how you work and hand you three tool ideas, each with a fixed price.</p>
-        </div>
-        <div class="st" data-tip="Your staff test it on their own phones. If they’re confused, we fix it. Not them.">
-          <span class="num">3</span>
-          <span class="when">1 to 2 weeks</span>
-          <h3>Prototype</h3>
-          <p>A clickable version of your tool, tested by your real staff on their real phones.</p>
-        </div>
-        <div class="st" data-tip="The building bit. Mostly coffee, AI and arguing about button colours.">
-          <span class="num">4</span>
-          <span class="when">A few weeks</span>
-          <h3>Build &amp; go live</h3>
-          <p>Built around your workflow, with screens simple enough to pass our 3-button test.</p>
-        </div>
-        <div class="st" data-tip="We stick around. Like a good neighbour. With server access.">
-          <span class="num">5</span>
-          <span class="when">Monthly</span>
-          <h3>Care plan</h3>
-          <p>Hosting, fixes and small upgrades, so the tool grows with your business.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="simple">
-    <div class="wrap">
-      <div class="shx">
-      <div class="sh rv {{ rv.simple }}" data-rv="simple">
-        <span class="eyebrow">Simple by design</span>
-        <h2>If it needs a manual, <em>we built it wrong.</em></h2>
-        <p>Our proof: MaxWorkManager, a maintenance app we built around how a hospital and education campus already worked.</p>
-      </div>
-      <div class="scene rv {{ rv.simple }} {{ mis.simple }}" ref="{{ setScene }}" data-scene="simple" data-tip="Fixing an AC with a wrench and pure confidence. Mostly confidence.">
-        <svg viewBox="0 0 360 240" role="img" aria-label="MaxBot in a hard hat fixing an air conditioner with a wrench">
-          <rect class="flr" x="0" y="212" width="360" height="28"></rect>
-          <rect x="180" y="90" width="152" height="10" rx="5" fill="url(#mbAOtop)" opacity=".8"></rect>
-  <rect x="322" y="38" width="12" height="50" rx="3" fill="#14134a"></rect>
-  <path d="M325 44q4 10 0 20t4 18" stroke="#ff6b45" stroke-width="1.4" fill="none"></path><path d="M330 46q-3 12 0 22" stroke="#4fe0a6" stroke-width="1.4" fill="none"></path>
-  <rect x="176" y="34" width="150" height="58" rx="12" fill="url(#mbCeramicV)" stroke="#b9b8e6" stroke-width="2.5"></rect>
-  <path d="M188 36.6h126" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"></path>
-  <path d="M190 43h100M190 47h100M190 51h100" stroke="#c9c7e8" stroke-width="1.6" stroke-linecap="round"></path>
-  <rect x="190" y="55" width="24" height="5" rx="2" fill="url(#mbMetal)"></rect><circle cx="194" cy="57.5" r=".9" fill="#26245a"></circle><circle cx="210" cy="57.5" r=".9" fill="#26245a"></circle>
-  <rect x="290" y="54" width="26" height="7" rx="2" fill="#14134a"></rect><rect x="293" y="56" width="10" height="3" rx="1" fill="#4fe0a6" opacity=".85"></rect>
-  <circle cx="310" cy="46" r="6.5" fill="url(#mbGlowG)"></circle><circle class="twk" cx="310" cy="46" r="3.4" fill="#4fe0a6"></circle><circle cx="309" cy="45" r="1" fill="#ffffff"></circle>
-  <rect x="184" y="66" width="138" height="20" rx="5" fill="#26235f"></rect>
-  <rect x="187" y="68.4" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="71.2" width="132" height="1" fill="#8a88c4"></rect>
-  <rect x="187" y="74.6" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="77.4" width="132" height="1" fill="#8a88c4"></rect>
-  <rect x="187" y="80.8" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="83.6" width="132" height="1" fill="#8a88c4"></rect>
-  <g class="sidep"><rect x="322" y="38" width="12" height="50" rx="4" fill="url(#mbCeramicV)" stroke="#b9b8e6" stroke-width="1.6"></rect><path d="M325.5 48v30" stroke="#c9c7e8" stroke-width="1.2" stroke-linecap="round"></path><circle cx="328" cy="42.5" r="1.2" fill="url(#mbBall)"></circle><circle cx="328" cy="83.5" r="1.2" fill="url(#mbBall)"></circle></g>
-  <g class="air"><path d="M208 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M240 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M272 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path></g>
-  <g class="sparks"><path d="M318 100l6-10 2 8 8-4-6 10z" fill="#ffc53d"></path><path d="M298 104l-6-8 8 2z" fill="#ffc53d"></path><path d="M332 112l8 2-6 4z" fill="#ffc53d"></path></g>
-  <ellipse cx="265" cy="212" rx="31" ry="3" fill="url(#mbCast)"></ellipse>
-  <path d="M240 194L236 182H286L290 194Z" fill="#7d1d22"></path>
-  <rect x="244" y="186" width="42" height="7" rx="1.5" fill="url(#mbMetalV)"></rect>
-  <rect x="250" y="178" width="3.4" height="9" rx="1.3" fill="#ffc53d"></rect><rect x="256" y="180" width="3.4" height="7" rx="1.3" fill="#4fe0a6"></rect>
-  <path d="M267 187l3-9M273 187l-1.6-9" stroke="#b9b8e6" stroke-width="1.8" stroke-linecap="round"></path>
-  <rect x="240" y="193" width="50" height="19" rx="3" fill="url(#mbTool)"></rect>
-  <rect x="242" y="194.4" width="46" height="1.4" rx=".7" fill="#ffffff" opacity=".5"></rect>
-  <rect x="262" y="196" width="6" height="4" rx="1" fill="url(#mbMetal)"></rect>
-  <path d="M242 205h46" stroke="#7d1d22" stroke-width="1"></path>
-          <g transform="translate(70 62)"><ellipse class="csh" cx="60" cy="149.5" rx="36" ry="5" fill="url(#mbCast)"></ellipse><g class="botg">
-            <g class="arm-l o-tr"><path d="M28.8 92L29.8 111A4.3 4.3 0 0 0 38.4 111L39.2 92A5.2 5.2 0 0 0 28.8 92Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.2L30.4 110.2A3 3 0 0 0 36.4 110.2L37.1 91.2A3.8 3.8 0 0 0 29.5 91.2Z" fill="#4c42e8"></path><path d="M38.1 93.5L37.4 109.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.5 93.2L31.4 109.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M29.8 103L38.2 103" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M29.9 104.4L37.9 104.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M32.8 106.9L21.5 110.8A3.8 3.8 0 0 0 23.6 118.1L35.3 115.1A4.3 4.3 0 0 0 32.8 106.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M32.5 107.4L21.1 111.2A2.5 2.5 0 0 0 22.6 116L34.2 113A2.9 2.9 0 0 0 32.5 107.4Z" fill="#4c42e8"></path><path d="M33.5 114.5L24.8 116.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M32.2 108.8L23.1 112" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M21.9 110.8L24 117.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="34.1" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="34.1" cy="111" r="2.1" fill="#26245a"></circle><circle cx="33.5" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="21.6" cy="114.7" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="21.6" cy="114.7" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(16 118) rotate(148.7) scale(1 -1)"></use><ellipse cx="13.8" cy="115.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-            <use href="#xm-bot" width="120" height="150"></use>
-            <use href="#xm-hardhat"></use><use href="#xm-techkit"></use>
-            <g class="arm-r o-bl a-twist"><path d="M89.2 96.1L103.6 83.6A4.3 4.3 0 0 0 98.2 76.8L82.8 87.9A5.2 5.2 0 0 0 89.2 96.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M87.7 94.2L102.1 81.8A3 3 0 0 0 98.3 77.1L82.9 88.2A3.8 3.8 0 0 0 87.7 94.2Z" fill="#4c42e8"></path><path d="M89.7 94.3L101.8 83.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M84.8 88.5L98.3 78.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.2 88.4L92 81.9" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M98.2 87.4L93.2 81.2" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M109.2 65.3L123 40.4" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M109.2 65.3L123 40.4" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M108.3 64.9L122.1 39.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M104.7 82.3L112.5 67.2A3.8 3.8 0 0 0 105.8 63.5L97.1 78.1A4.3 4.3 0 0 0 104.7 82.3Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M102.7 80.8L110.6 65.8A2.5 2.5 0 0 0 106.3 63.3L97.7 78A2.9 2.9 0 0 0 102.7 80.8Z" fill="#4c42e8"></path><path d="M104.4 80.5L110.9 68" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M99.2 77.9L106.6 65.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M112.1 67.6L105.7 64" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="100.9" cy="80.2" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="100.9" cy="80.2" r="2.1" fill="#26245a"></circle><circle cx="100.3" cy="79.6" r=".7" fill="#d2ccff"></circle><circle cx="123" cy="40.4" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="123" cy="40.4" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#pr-wrench" transform="translate(122 30) scale(.78)"></use><use href="#xm-hand" transform="translate(124 34) rotate(-81.4)"></use><ellipse cx="121.8" cy="31.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-            <g class="dizzy"><use href="#xm-dizzy"></use></g>
-          </g></g>
-        </svg>
-        <p class="cap"><b>Start. Photo. Done.</b> The wrench is just for show.</p>
-      </div>
-      </div>
-      <div class="case rv {{ rv.case }}" data-rv="case">
-        <div class="card hov stg s1" data-tip="Our own product. We eat our own cooking. It’s delicious.">
-          <span class="eyebrow">Case study · MaxWorkManager</span>
-          <h3>Built around <em>their</em> workflow. Not ours.</h3>
-          <p class="lead">They ran maintenance on a WhatsApp group. So we kept what worked and fixed what didn’t. The app speaks their language:</p>
-          <ul class="fits">
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Their areas: wards, blocks, hostels, offices</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9"></path></svg>Their departments, with heads who assign their own team</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 9v6M14 9v6"></path></svg>Their reality: jobs on hold for spare parts and approvals</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M19 10a7 7 0 0 1-14 0M12 17v5"></path></svg>Report by QR, photo or voice note in under a minute</li>
-          </ul>
-          <div class="rules">
-            <div class="rule stg s2" data-tip="We counted. Then we counted again. Still three."><b>3</b><span>buttons for technicians: Start, Photo, Done</span></div>
-            <div class="rule stg s3" data-tip="Faster than finding the right WhatsApp group. Much faster."><b>&lt; 1 min</b><span>to report a fault, no typing needed</span></div>
-          </div>
-        </div>
-        <div class="card hov stg s2" data-tip="A real job, start to finish. No ‘any update??’ was sent. Historic.">
-          <span class="eyebrow">One job, the <span class="xm-b">xuMax</span> way</span>
-          <h3>#2041 · AC not cooling</h3>
-          <p class="lead">Room 12 · Ward 3 · HVAC</p>
-          <ol class="tl">
-            <li class="stg s1"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><path d="M14 14h3v3h-3z"></path></svg></span><div>Reported by QR<small>With a photo</small></div><time>9:02</time></li>
-            <li class="stg s2"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"></path></svg></span><div>Assigned to Ryan<small>By the HVAC head</small></div><time>9:04</time></li>
-            <li class="stg s3"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg></span><div>Started<small>Ward notified</small></div><time>9:15</time></li>
-            <li class="stg s4"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span><div>Photo added<small>Proof of work</small></div><time>9:48</time></li>
-            <li class="ok stg s5"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div>Closed<small>Within the deadline</small></div><time>9:51</time></li>
-          </ol>
-          <div class="big-ok stg s6">Fixed in 49 minutes. Fully recorded.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="tools">
-    <div class="wrap">
-      <div class="sh rv {{ rv.tools }}" data-rv="tools">
-        <span class="eyebrow">Tools we build</span>
-        <h2>Your problem. Your tool. <em>Your three buttons.</em></h2>
-        <p>A few examples. Yours will be built around how your team already works.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filter tools by industry">
-        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
-          <button type="button" class="chip {{ c.cls }}" onClick="{{ c.pick }}" data-tip="Filter by industry. Or don’t. We’re a robot, not your boss.">{{ c.label }}</button>
-        </sc-for>
-      </div>
-      <div class="tlay">
-        <div class="tside">
-          <div class="scene tscene c-{{ costume }} {{ mis.tools }}" ref="{{ setScene }}" data-scene="tools" data-tip="Pick a tool card and I’ll change jobs. I’m very employable. Slightly clumsy.">
-            <svg viewBox="0 0 360 240" role="img" aria-label="MaxBot dressed for the selected tool">
-              <rect class="flr" x="0" y="212" width="360" height="28"></rect>
-
-              <defs>
-                <clipPath id="tsBelt"><rect x="196" y="100" width="154" height="60"></rect></clipPath>
-                <clipPath id="tsBcn"><path d="M313 42v-6a7 7 0 0 1 14 0v6z"></path></clipPath>
-                <clipPath id="tsCode"><rect x="192" y="98" width="64" height="38" rx="2"></rect></clipPath>
-              </defs>
-              <g class="cos cos-chef">
-                <ellipse cx="263" cy="212" rx="78" ry="4" fill="url(#mbCast)"></ellipse>
-                <rect x="190" y="152" width="146" height="60" rx="6" fill="url(#mbStove)"></rect>
-                <rect x="190" y="152" width="146" height="5" rx="2.5" fill="url(#mbMetalV)"></rect>
-                <rect x="200" y="162" width="126" height="8" rx="3" fill="#13126a"></rect>
-                <circle cx="214" cy="190" r="6.4" fill="url(#mbBall)"></circle><path d="M214 185.4v4" stroke="#26245a" stroke-width="1.6" stroke-linecap="round"></path>
-                <circle cx="236" cy="190" r="6.4" fill="url(#mbBall)"></circle><path d="M233 187l2.4 2.4" stroke="#26245a" stroke-width="1.6" stroke-linecap="round"></path>
-                <rect x="262" y="173" width="54" height="3" rx="1.5" fill="url(#mbMetalV)"></rect>
-                <rect x="254" y="179" width="70" height="25" rx="4" fill="url(#mbScreen)" stroke="#8a88c4" stroke-width="1.6"></rect>
-                <path d="M258 182h22l-9 19h-13z" fill="#ffffff" opacity=".08"></path>
-                <path d="M334 158v50" stroke="#ff9a78" stroke-width="1.2" opacity=".5"></path>
-                <ellipse cx="252" cy="151.4" rx="24" ry="3.2" fill="#0b0a2e"></ellipse>
-                <path class="flame" d="M231 151q2-7 4-8q2 1 3 8z" fill="url(#mbGas)"></path>
-                <path class="flame" d="M242 151q2-8 4-9q2 1 3 9z" fill="url(#mbGas)"></path>
-                <path class="flame" d="M256 151q2-8 4-9q2 1 3 9z" fill="url(#mbGas)"></path>
-                <path class="flame" d="M267 151q2-7 4-8q2 1 3 8z" fill="url(#mbGas)"></path>
-                <path d="M224 151v-6.4M280 151v-6.4M224 144.6h56" stroke="#2b2a44" stroke-width="2.8" stroke-linecap="round"></path>
-                <path d="M225 144h54" stroke="#6f6dab" stroke-width=".8" stroke-linecap="round"></path>
-                <ellipse cx="252" cy="146.4" rx="26" ry="2.6" fill="url(#mbAO)"></ellipse>
-                <path d="M219 133q-9-2-9 3q0 4 8 2.6" fill="none" stroke="#8a88c4" stroke-width="2.6" stroke-linecap="round"></path>
-                <path d="M285 133q9-2 9 3q0 4-8 2.6" fill="none" stroke="#8a88c4" stroke-width="2.6" stroke-linecap="round"></path>
-                <path d="M218 134Q252 162 286 134Z" fill="url(#mbSteel)"></path>
-                <path d="M281 137q-7 7-15 9.4" stroke="#ff9a78" stroke-width="1.2" fill="none" opacity=".7"></path>
-                <ellipse cx="252" cy="134" rx="34" ry="6.6" fill="#14152e"></ellipse>
-                <ellipse cx="252" cy="135" rx="30" ry="5" fill="url(#mbSteel)" opacity=".55"></ellipse>
-                <ellipse cx="246" cy="135.4" rx="16" ry="2.4" fill="url(#mbOil)"></ellipse>
-                <circle cx="258" cy="135.4" r="2.2" fill="#e5484d"></circle><circle cx="264" cy="134.6" r="1.8" fill="#4fe0a6"></circle><circle cx="240" cy="135" r="1.6" fill="#ffc53d"></circle>
-                <path d="M236 134.6q8-2 18-.6" stroke="#fff6d8" stroke-width=".9" fill="none" opacity=".8"></path>
-                <ellipse class="scorch" cx="263" cy="135" rx="11" ry="2.6" fill="#05050f"></ellipse>
-                <ellipse cx="252" cy="134" rx="34" ry="6.6" fill="none" stroke="#c9cbe6" stroke-width="1.4"></ellipse>
-                <path d="M222 132.6q30-8 60 0" stroke="#ffffff" stroke-width="1" fill="none" opacity=".8"></path>
-                <g transform="translate(240 121)"><g class="toss"><path class="trail" d="M0 5v8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><g class="spin"><path d="M-5 0q5-4 10 0" fill="none" stroke="#e5484d" stroke-width="3.2" stroke-linecap="round"></path><path d="M5 0l2.4-1.6" stroke="#2bc08a" stroke-width="1.6" stroke-linecap="round"></path></g></g></g>
-                <g class="ig2" transform="translate(255 114)"><g class="toss"><path class="trail" d="M0 5v8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><g class="spin"><ellipse rx="4.4" ry="3.6" fill="none" stroke="#f3dcff" stroke-width="1.9"></ellipse><ellipse rx="2.4" ry="1.9" fill="none" stroke="#c99ee6" stroke-width="1.1"></ellipse></g></g></g>
-                <g class="ig3" transform="translate(267 122)"><g class="toss"><path class="trail" d="M0 5v8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><g class="spin"><circle r="4.4" fill="#e5484d"></circle><circle r="3.2" fill="#ff8a7a"></circle><path d="M0-2.8V2.8M-2.4-1.4l4.8 2.8M-2.4 1.4l4.8-2.8" stroke="#ffd2bf" stroke-width=".6"></path><circle cx="-1.2" cy="-.9" r=".55" fill="#ffe9a0"></circle><circle cx="1.3" cy=".9" r=".55" fill="#ffe9a0"></circle></g></g></g>
-                <g class="ig4" transform="translate(247 108)"><g class="toss"><path class="trail" d="M0 5v8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><g class="spin"><path d="M-4.5 1q4-5 9-1" fill="none" stroke="#2bc08a" stroke-width="2.8" stroke-linecap="round"></path><path d="M-4.5 1l-2-.6" stroke="#1f9d6f" stroke-width="1.4" stroke-linecap="round"></path></g></g></g>
-                <path class="steam" d="M226 126q-4-5 0-10M280 126q4-5 0-10" fill="none" stroke="#cfc8ff" stroke-width="1.8" stroke-linecap="round"></path>
-                <g class="fire">
-                  <path class="fl f1" d="M215 136q-7-12 2-24q0 9 5 11q2-8 7-12q-2 12 2 22z" fill="url(#mbFire)"></path>
-                  <path class="fl f2" d="M230 135q-8-22 8-38q-2 14 8 18q4-16 14-22q-4 18 6 24q6-8 4-18q14 16 4 36z" fill="url(#mbFire)"></path>
-                  <path class="fl f3" d="M277 136q4-12-2-22q8 6 10 13q4-6 2-12q8 10 2 21z" fill="url(#mbFire)"></path>
-                  <path class="fl f4" d="M242 134q-2-12 8-20q0 9 6 11q4-6 2-12q8 10 2 21z" fill="#fff3c4" opacity=".9"></path>
-                </g>
-                <g class="smoke"><circle class="smk" cx="246" cy="98" r="9" fill="url(#mbSmoke)"></circle><circle class="smk s2" cx="262" cy="92" r="11" fill="url(#mbSmoke)"></circle><circle class="smk s3" cx="252" cy="86" r="8" fill="url(#mbSmoke)"></circle></g>
-              </g>
-              <g class="cos cos-house">
-                <ellipse cx="290" cy="212" rx="58" ry="3.6" fill="url(#mbCast)"></ellipse>
-                <path d="M240 164V212M342 164V212" stroke="#2a2490" stroke-width="6"></path>
-                <rect x="232" y="158" width="118" height="10" rx="4" fill="url(#mbWood)"></rect>
-                <rect x="236" y="130" width="110" height="32" rx="8" fill="url(#mbFabric)"></rect>
-                <path d="M262 130h76q8 0 8 8v16q0 8-8 8h-76z" fill="#cfc8ff"></path>
-                <rect x="262" y="130" width="84" height="5" rx="2.5" fill="#e8e5ff"></rect>
-                <path d="M266 136q-4 12 0 24" stroke="#a9a3e8" stroke-width="1.8" fill="none"></path><path d="M282 142q24 4 56 0" stroke="#e8e5ff" stroke-width="1.5" fill="none"></path>
-                <path d="M242 122q0-5 6-5h22q6 0 6 5v8q0 4-6 4h-22q-6 0-6-4z" fill="url(#mbFabric)"></path><path d="M250 125q8 3 18 0" stroke="#d3d1ea" stroke-width="1.2" fill="none"></path>
-                <ellipse cx="187" cy="212" rx="18" ry="2.4" fill="url(#mbCast)"></ellipse>
-                <path d="M190 176L204 212H199L186 181Z" fill="#b97a06"></path>
-                <path d="M175 174q0-3 3-3h14q3 0 3 3l7 38h-34z" fill="url(#mbHat)"></path>
-                <rect x="181" y="174.4" width="8" height="2.8" rx="1.4" fill="#7a5600"></rect>
-                <path d="M185 179.5l6.6 11.4h-13.2z" fill="#ffffff" stroke="#14134a" stroke-width="1.4" stroke-linejoin="round"></path>
-                <text x="185" y="189.6" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14134a">!</text>
-                <g fill="none" stroke="#14134a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M180.6 206.6l4-4.8 5.2 1.4"></path><path d="M184.6 201.8l1.8-5"></path><path d="M186.4 196.8l4.2 1.6M186.4 196.8l-3.2 2.4"></path><path d="M178.4 209h13.6"></path></g>
-                <circle cx="188.6" cy="193.6" r="1.7" fill="#14134a"></circle>
-                <circle class="twk" cx="160" cy="205" r="2.5" fill="#cfc8ff"></circle><circle class="twk" cx="214" cy="202" r="2" fill="#cfc8ff"></circle>
-                <ellipse class="puddle" cx="250" cy="213" rx="30" ry="3" fill="#7fc8ff"></ellipse>
-                <g class="cup">
-                  <ellipse cx="219" cy="212" rx="17" ry="2.4" fill="url(#mbCast)"></ellipse>
-                  <path d="M206 190q13-13 26 0" fill="none" stroke="#b9b8e6" stroke-width="1.6"></path>
-                  <rect x="204" y="191" width="30" height="17" rx="3" fill="url(#mbBucket)"></rect>
-                  <rect x="202" y="188.6" width="34" height="4" rx="2" fill="#ffe27a"></rect>
-                  <ellipse cx="216" cy="190" rx="12" ry="1.6" fill="url(#mbWater)"></ellipse><path d="M209 189.6h7" stroke="#ffffff" stroke-width=".8" stroke-linecap="round"></path>
-                  <rect x="222" y="181" width="12" height="8" rx="2" fill="#6d6c99"></rect><rect x="224" y="183" width="8" height="2" rx="1" fill="#b9b8e6"></rect>
-                  <circle cx="209" cy="209" r="3" fill="url(#mbRubber)"></circle><circle cx="229" cy="209" r="3" fill="url(#mbRubber)"></circle><circle cx="209" cy="209" r="1" fill="url(#mbBall)"></circle><circle cx="229" cy="209" r="1" fill="url(#mbBall)"></circle>
-                </g>
-              </g>
-              <g class="cos cos-tech"><g transform="translate(-26 -6)">
-  <rect x="180" y="90" width="152" height="10" rx="5" fill="url(#mbAOtop)" opacity=".8"></rect>
-  <rect x="322" y="38" width="12" height="50" rx="3" fill="#14134a"></rect>
-  <path d="M325 44q4 10 0 20t4 18" stroke="#ff6b45" stroke-width="1.4" fill="none"></path><path d="M330 46q-3 12 0 22" stroke="#4fe0a6" stroke-width="1.4" fill="none"></path>
-  <rect x="176" y="34" width="150" height="58" rx="12" fill="url(#mbCeramicV)" stroke="#b9b8e6" stroke-width="2.5"></rect>
-  <path d="M188 36.6h126" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"></path>
-  <path d="M190 43h100M190 47h100M190 51h100" stroke="#c9c7e8" stroke-width="1.6" stroke-linecap="round"></path>
-  <rect x="190" y="55" width="24" height="5" rx="2" fill="url(#mbMetal)"></rect><circle cx="194" cy="57.5" r=".9" fill="#26245a"></circle><circle cx="210" cy="57.5" r=".9" fill="#26245a"></circle>
-  <rect x="290" y="54" width="26" height="7" rx="2" fill="#14134a"></rect><rect x="293" y="56" width="10" height="3" rx="1" fill="#4fe0a6" opacity=".85"></rect>
-  <circle cx="310" cy="46" r="6.5" fill="url(#mbGlowG)"></circle><circle class="twk" cx="310" cy="46" r="3.4" fill="#4fe0a6"></circle><circle cx="309" cy="45" r="1" fill="#ffffff"></circle>
-  <rect x="184" y="66" width="138" height="20" rx="5" fill="#26235f"></rect>
-  <rect x="187" y="68.4" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="71.2" width="132" height="1" fill="#8a88c4"></rect>
-  <rect x="187" y="74.6" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="77.4" width="132" height="1" fill="#8a88c4"></rect>
-  <rect x="187" y="80.8" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="83.6" width="132" height="1" fill="#8a88c4"></rect>
-  <g class="sidep"><rect x="322" y="38" width="12" height="50" rx="4" fill="url(#mbCeramicV)" stroke="#b9b8e6" stroke-width="1.6"></rect><path d="M325.5 48v30" stroke="#c9c7e8" stroke-width="1.2" stroke-linecap="round"></path><circle cx="328" cy="42.5" r="1.2" fill="url(#mbBall)"></circle><circle cx="328" cy="83.5" r="1.2" fill="url(#mbBall)"></circle></g>
-  <g class="air"><path d="M208 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M240 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M272 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path></g>
-  <g class="sparks"><path d="M318 100l6-10 2 8 8-4-6 10z" fill="#ffc53d"></path><path d="M298 104l-6-8 8 2z" fill="#ffc53d"></path><path d="M332 112l8 2-6 4z" fill="#ffc53d"></path></g></g>
-  <ellipse cx="211" cy="212" rx="31" ry="3" fill="url(#mbCast)"></ellipse>
-  <path d="M186 194L182 182H232L236 194Z" fill="#7d1d22"></path>
-  <rect x="190" y="186" width="42" height="7" rx="1.5" fill="url(#mbMetalV)"></rect>
-  <rect x="196" y="178" width="3.4" height="9" rx="1.3" fill="#ffc53d"></rect><rect x="202" y="180" width="3.4" height="7" rx="1.3" fill="#4fe0a6"></rect>
-  <path d="M213 187l3-9M219 187l-1.6-9" stroke="#b9b8e6" stroke-width="1.8" stroke-linecap="round"></path>
-  <rect x="186" y="193" width="50" height="19" rx="3" fill="url(#mbTool)"></rect>
-  <rect x="188" y="194.4" width="46" height="1.4" rx=".7" fill="#ffffff" opacity=".5"></rect>
-  <rect x="208" y="196" width="6" height="4" rx="1" fill="url(#mbMetal)"></rect>
-  <path d="M188 205h46" stroke="#7d1d22" stroke-width="1"></path></g>
-              <g class="cos cos-doctor">
-                <rect x="194" y="38" width="128" height="80" rx="11" fill="url(#mbMetalV)"></rect>
-                <rect x="200" y="44" width="116" height="66" rx="6" fill="#05052a"></rect>
-                <path d="M200 55h116M200 66h116M200 77h116M200 88h116M200 99h116M212 44v66M224 44v66M236 44v66M248 44v66M260 44v66M272 44v66M284 44v66M296 44v66M308 44v66" stroke="#4fe0a6" stroke-width=".5" opacity=".14"></path>
-                <polyline class="beat" pathLength="100" points="206,82 226,82 234,64 242,100 250,82 270,82 276,72 282,94 288,82 310,82" fill="none" stroke="#4fe0a6" stroke-width="7" stroke-linejoin="round" opacity=".18"></polyline>
-                <polyline class="beat" pathLength="100" points="206,82 226,82 234,64 242,100 250,82 270,82 276,72 282,94 288,82 310,82" fill="none" stroke="#4fe0a6" stroke-width="3" stroke-linejoin="round"></polyline>
-                <path class="twk" d="M300 54.6c-2-2.6-5.6 0-2.8 2.8l2.8 2.8 2.8-2.8c2.8-2.8-.8-5.4-2.8-2.8z" fill="#ff6b45"></path>
-                <rect x="286" y="96" width="22" height="3" rx="1.5" fill="#4fe0a6" opacity=".55"></rect><rect x="286" y="101" width="14" height="3" rx="1.5" fill="#7fc8ff" opacity=".55"></rect>
-                <path d="M200 44h40l-24 66h-16z" fill="#ffffff" opacity=".05"></path>
-                <circle cx="314" cy="114" r="1.4" fill="#4fe0a6"></circle>
-                <ellipse cx="258" cy="212" rx="24" ry="2.4" fill="url(#mbCast)"></ellipse>
-                <rect x="255.5" y="118" width="5" height="90" fill="url(#mbMetal)"></rect>
-                <path d="M238 210q20-6 40 0z" fill="url(#mbMetalV)"></path><circle cx="240" cy="210.5" r="2" fill="url(#mbRubber)"></circle><circle cx="276" cy="210.5" r="2" fill="url(#mbRubber)"></circle>
-                <rect class="wood" x="286" y="168" width="60" height="6" rx="4"></rect><rect x="289" y="168.6" width="54" height="1.8" rx=".9" fill="#8f86ff" opacity=".55"></rect><path d="M316 174V212" stroke="#2a2490" stroke-width="5"></path><ellipse cx="316" cy="212" rx="12" ry="2" fill="url(#mbCast)"></ellipse>
-                <ellipse class="puddle" cx="330" cy="175" rx="18" ry="2.5" fill="#8b4a2b"></ellipse>
-                <ellipse class="cup-sh" cx="307" cy="168.4" rx="13" ry="2.4" fill="url(#mbCast)"></ellipse>
-                <g class="cup">
-  <path d="M318 152q8 0 8 7t-8 7" fill="none" stroke="url(#mbMug)" stroke-width="3.4"></path>
-  <path d="M296 148h22l-1 18q0 3-3 3h-14q-3 0-3-3z" fill="url(#mbMug)"></path>
-  <path d="M296.4 156h21.2l-.2 3.4h-20.8z" fill="#ff6b45"></path>
-  <rect x="299" y="150" width="2" height="15" rx="1" fill="#ffffff" opacity=".85"></rect>
-  <ellipse cx="307" cy="148" rx="11" ry="2.6" fill="#eceaff"></ellipse>
-  <ellipse cx="307" cy="148.3" rx="9" ry="1.9" fill="#5a2c14"></ellipse>
-  <ellipse cx="305.5" cy="148" rx="4" ry=".8" fill="#b0703f"></ellipse>
-</g>
-              </g>
-              <g class="cos cos-teacher">
-                <rect x="186" y="30" width="158" height="108" rx="9" fill="url(#mbWoodR)"></rect>
-                <rect x="189" y="31.4" width="152" height="1.8" rx=".9" fill="#f0c08f" opacity=".8"></rect>
-                <rect x="192" y="36" width="146" height="96" rx="4" fill="url(#mbChalk)"></rect>
-                <path d="M202 120q30-8 60 2M262 46q30-6 60 4" stroke="#ffffff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".05"></path>
-                <text x="206" y="66" font-family="Fredoka, sans-serif" font-size="18" fill="#f5f4ff">2 + 2 = 4</text>
-                <text x="206" y="92" font-family="Fredoka, sans-serif" font-size="13" fill="#cfc8ff">WhatsApp ≠ system</text>
-                <text x="300" y="124" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#ff6b45">A+</text>
-                <circle cx="224" cy="128" r=".9" fill="#ffffff" opacity=".35"></circle><circle cx="231" cy="126" r=".7" fill="#ffffff" opacity=".3"></circle><circle cx="244" cy="129" r="1" fill="#ffffff" opacity=".25"></circle>
-                <rect x="194" y="132" width="142" height="6" rx="2" fill="url(#mbWoodR)"></rect><rect x="194" y="137" width="142" height="2" fill="#05052a" opacity=".3"></rect>
-                <rect x="220" y="129" width="11" height="3.2" rx="1.6" fill="#f5f4ff"></rect><rect x="235" y="129.4" width="7" height="2.8" rx="1.4" fill="#f9b8de"></rect>
-                <rect x="300" y="127" width="18" height="5" rx="1.5" fill="url(#mbWood)"></rect><rect x="300" y="130.4" width="18" height="1.6" fill="#cfc8ff"></rect>
-                <circle class="twk" cx="228" cy="146" r="1.1" fill="#ffffff" opacity=".6"></circle><circle class="twk" cx="236" cy="152" r=".9" fill="#ffffff" opacity=".5"></circle>
-                <rect class="wood" x="216" y="172" width="90" height="6" rx="4"></rect><rect x="219" y="172.6" width="84" height="1.8" rx=".9" fill="#8f86ff" opacity=".55"></rect><path d="M224 178V212M298 178V212" stroke="#2a2490" stroke-width="5"></path><ellipse cx="261" cy="212" rx="44" ry="2.4" fill="url(#mbCast)"></ellipse>
-                <ellipse class="puddle" cx="312" cy="179" rx="22" ry="2.5" fill="#8b4a2b"></ellipse>
-                <ellipse class="cup-sh" cx="281" cy="172.4" rx="13" ry="2.4" fill="url(#mbCast)"></ellipse>
-                <g class="cup">
-  <path d="M292 156q8 0 8 7t-8 7" fill="none" stroke="url(#mbMug)" stroke-width="3.4"></path>
-  <path d="M270 152h22l-1 18q0 3-3 3h-14q-3 0-3-3z" fill="url(#mbMug)"></path>
-  <path d="M270.4 160h21.2l-.2 3.4h-20.8z" fill="#ff6b45"></path>
-  <rect x="273" y="154" width="2" height="15" rx="1" fill="#ffffff" opacity=".85"></rect>
-  <ellipse cx="281" cy="152" rx="11" ry="2.6" fill="#eceaff"></ellipse>
-  <ellipse cx="281" cy="152.3" rx="9" ry="1.9" fill="#5a2c14"></ellipse>
-  <ellipse cx="279.5" cy="152" rx="4" ry=".8" fill="#b0703f"></ellipse>
-</g>
-              </g>
-              <g class="cos cos-industry">
-                <rect x="216" y="40" width="118" height="64" rx="9" fill="url(#mbMetalV)"></rect>
-                <rect x="220" y="44" width="110" height="56" rx="6" fill="#05052a"></rect>
-                <path d="M220 52h110" stroke="#4fe0a6" stroke-width=".6" opacity=".2"></path>
-                <text x="275" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#4fe0a6">LINE 2</text>
-                <text class="twk run" x="275" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#4fe0a6">RUNNING</text>
-                <path d="M220 44h36l-20 56h-16z" fill="#ffffff" opacity=".05"></path>
-                <rect x="314" y="40.6" width="12" height="4" rx="1.4" fill="url(#mbMetal)"></rect>
-                <path class="bcn-beam" d="M318 34L292 22V46Z" fill="url(#mbConeO)"></path>
-                <path d="M313 42v-6a7 7 0 0 1 14 0v6z" fill="url(#mbBeacon)"></path>
-                <path class="bcn-r" d="M313 42v-6a7 7 0 0 1 14 0v6z" fill="url(#mbBeaconR)"></path>
-                <g clip-path="url(#tsBcn)"><rect class="bcn-sw" x="311" y="28" width="4.4" height="15" fill="#fffbe6" opacity=".85"></rect></g>
-                <ellipse cx="174" cy="212" rx="18" ry="2.6" fill="url(#mbCast)"></ellipse>
-                <path d="M160 212V172l28-4.4V212z" fill="url(#mbWood)"></path>
-                <path d="M159 172l30-4.4v2.6l-30 4.4z" fill="url(#mbMetal)"></path>
-                <path d="M186 170v42" stroke="#ff9a78" stroke-width="1" opacity=".5"></path>
-                <ellipse cx="174" cy="168.4" rx="9" ry="2.6" fill="#ffc53d"></ellipse>
-                <g class="estop"><rect x="169" y="161" width="10" height="7" rx="2" fill="#a51e24"></rect><ellipse cx="174" cy="161.5" rx="7.4" ry="3.6" fill="url(#mbRed)"></ellipse><ellipse cx="171.8" cy="160.4" rx="2.6" ry="1" fill="#ffffff" opacity=".7"></ellipse></g>
-                <circle cx="167" cy="183" r="4" fill="url(#mbGlowG)" class="led-g"></circle><circle class="led-g twk" cx="167" cy="183" r="2.3" fill="#4fe0a6"></circle>
-                <circle cx="174" cy="183" r="2.3" fill="#ffc53d" opacity=".55"></circle>
-                <circle class="led-r" cx="181" cy="183" r="2.3" fill="#e5484d" opacity=".3"></circle>
-                <rect x="164" y="191" width="20" height="5" rx="1.2" fill="#14134a"></rect><path d="M166.5 193.5h10" stroke="#b9b8e6" stroke-width=".8"></path>
-                <path d="M204 170V212M340 170V212" stroke="#2a2490" stroke-width="6"></path><ellipse cx="204" cy="212" rx="9" ry="2" fill="url(#mbCast)"></ellipse><ellipse cx="340" cy="212" rx="9" ry="2" fill="url(#mbCast)"></ellipse>
-                <rect x="196" y="160" width="154" height="10" rx="4" fill="url(#mbWood)"></rect>
-                <g class="roll"><circle cx="206" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M203 165h6M206 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="225" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M222 165h6M225 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="244" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M241 165h6M244 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="263" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M260 165h6M263 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="282" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M279 165h6M282 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="301" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M298 165h6M301 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="320" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M317 165h6M320 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <g class="roll"><circle cx="339" cy="165" r="4.4" fill="url(#mbBall)"></circle><path d="M336 165h6M339 162v6" stroke="#26245a" stroke-width=".9"></path></g>
-                <rect x="196" y="154" width="154" height="6" rx="3" fill="url(#mbRubber)"></rect>
-                <path class="beltx" d="M196 155.6h154" stroke="#4b4680" stroke-width="2.4" stroke-dasharray="2 10"></path>
-                <g clip-path="url(#tsBelt)"><g class="boxes">
-                  <g><ellipse cx="157" cy="154.4" rx="13" ry="1.6" fill="url(#mbCast)"></ellipse><rect x="146" y="132" width="22" height="22" rx="2.5" fill="url(#mbCard)"></rect><rect x="155.5" y="132" width="3" height="22" fill="#f6e7c0" opacity=".75"></rect><rect x="146" y="132" width="22" height="2.6" rx="1.3" fill="#f3d39a" opacity=".7"></rect><rect x="149" y="140" width="6" height="7.4" rx="1" fill="#ffffff"></rect><path d="M150 142.4h4M150 144h4M150 145.6h3" stroke="#14134a" stroke-width=".6"></path><rect x="146" y="150" width="22" height="4" fill="#05052a" opacity=".18"></rect></g><g><ellipse cx="207" cy="154.4" rx="13" ry="1.6" fill="url(#mbCast)"></ellipse><rect x="196" y="132" width="22" height="22" rx="2.5" fill="url(#mbCard)"></rect><rect x="205.5" y="132" width="3" height="22" fill="#f6e7c0" opacity=".75"></rect><rect x="196" y="132" width="22" height="2.6" rx="1.3" fill="#f3d39a" opacity=".7"></rect><rect x="199" y="140" width="6" height="7.4" rx="1" fill="#ffffff"></rect><path d="M200 142.4h4M200 144h4M200 145.6h3" stroke="#14134a" stroke-width=".6"></path><rect x="196" y="150" width="22" height="4" fill="#05052a" opacity=".18"></rect></g><g><ellipse cx="257" cy="154.4" rx="13" ry="1.6" fill="url(#mbCast)"></ellipse><rect x="246" y="132" width="22" height="22" rx="2.5" fill="url(#mbCard)"></rect><rect x="255.5" y="132" width="3" height="22" fill="#f6e7c0" opacity=".75"></rect><rect x="246" y="132" width="22" height="2.6" rx="1.3" fill="#f3d39a" opacity=".7"></rect><rect x="249" y="140" width="6" height="7.4" rx="1" fill="#ffffff"></rect><path d="M250 142.4h4M250 144h4M250 145.6h3" stroke="#14134a" stroke-width=".6"></path><rect x="246" y="150" width="22" height="4" fill="#05052a" opacity=".18"></rect></g><g><ellipse cx="307" cy="154.4" rx="13" ry="1.6" fill="url(#mbCast)"></ellipse><rect x="296" y="132" width="22" height="22" rx="2.5" fill="url(#mbCard)"></rect><rect x="305.5" y="132" width="3" height="22" fill="#f6e7c0" opacity=".75"></rect><rect x="296" y="132" width="22" height="2.6" rx="1.3" fill="#f3d39a" opacity=".7"></rect><rect x="299" y="140" width="6" height="7.4" rx="1" fill="#ffffff"></rect><path d="M300 142.4h4M300 144h4M300 145.6h3" stroke="#14134a" stroke-width=".6"></path><rect x="296" y="150" width="22" height="4" fill="#05052a" opacity=".18"></rect></g>
-                </g></g>
-                <g class="sparks"><path d="M326 136l6-10 2 8 8-4-6 10z" fill="#ffc53d"></path></g>
-              </g>
-              <g class="cos cos-trainer">
-                <rect x="184" y="42" width="124" height="62" rx="9" fill="url(#mbCeramicV)"></rect>
-                <rect x="190" y="48" width="112" height="50" rx="5" fill="none" stroke="#e1dff4" stroke-width="1.4"></rect>
-                <text x="246" y="80" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" fill="#ff6b45">LEG DAY</text>
-                <ellipse cx="260" cy="212" rx="66" ry="3" fill="url(#mbCast)"></ellipse>
-                <path d="M212 194V212M308 194V212" stroke="#2a2490" stroke-width="5" stroke-linecap="round"></path>
-                <rect class="wood" x="200" y="190" width="120" height="6" rx="3"></rect>
-                <rect x="204" y="181" width="112" height="10" rx="5" fill="url(#mbCuff)"></rect><path d="M210 183.6h100" stroke="#ffd2bf" stroke-width="1.2" stroke-linecap="round" opacity=".8"></path>
-                <ellipse cx="306" cy="212" rx="9" ry="2" fill="url(#mbCast)"></ellipse>
-                <rect x="300" y="186" width="12" height="26" rx="4" fill="url(#mbWater)"></rect><rect x="302" y="180" width="8" height="7" rx="2" fill="#14134a"></rect>
-                <rect x="300" y="196" width="12" height="7" fill="#ff6b45" opacity=".9"></rect><rect x="301.6" y="189" width="2" height="20" rx="1" fill="#ffffff" opacity=".7"></rect>
-              </g>
-              <g class="cos cos-coder">
-                <rect class="wood" x="170" y="150" width="176" height="10" rx="4"></rect><rect x="173" y="150.6" width="170" height="1.8" rx=".9" fill="#8f86ff" opacity=".55"></rect><path d="M180 160V212M336 160V212" stroke="#2a2490" stroke-width="6"></path><ellipse cx="180" cy="212" rx="9" ry="2" fill="url(#mbCast)"></ellipse><ellipse cx="336" cy="212" rx="9" ry="2" fill="url(#mbCast)"></ellipse>
-                <ellipse cx="224" cy="150" rx="15" ry="2.2" fill="url(#mbCast)"></ellipse>
-                <rect x="220" y="138" width="8" height="11" fill="url(#mbMetal)"></rect><path d="M211 150q13-5 26 0z" fill="url(#mbMetalV)"></path>
-                <rect x="188" y="94" width="72" height="46" rx="5" fill="#14134a" stroke="url(#mbMetal)" stroke-width="2"></rect>
-                <rect x="192" y="98" width="64" height="38" rx="2" fill="url(#mbScreen)"></rect>
-                <g clip-path="url(#tsCode)"><g class="code">
-                  <rect x="197" y="102" width="10" height="3" rx="1.5" fill="#ff6b45"></rect><rect x="209" y="102" width="16" height="3" rx="1.5" fill="#cfc8ff"></rect><rect x="201" y="108" width="20" height="3" rx="1.5" fill="#4fe0a6"></rect><rect x="201" y="114" width="8" height="3" rx="1.5" fill="#f9b8de"></rect><rect x="211" y="114" width="18" height="3" rx="1.5" fill="#cfc8ff"></rect><rect x="197" y="120" width="12" height="3" rx="1.5" fill="#8f86ff"></rect><rect x="197" y="126" width="10" height="3" rx="1.5" fill="#ff6b45"></rect><rect x="209" y="126" width="16" height="3" rx="1.5" fill="#cfc8ff"></rect><rect x="201" y="132" width="20" height="3" rx="1.5" fill="#4fe0a6"></rect><rect x="201" y="138" width="8" height="3" rx="1.5" fill="#f9b8de"></rect><rect x="211" y="138" width="18" height="3" rx="1.5" fill="#cfc8ff"></rect><rect x="197" y="144" width="12" height="3" rx="1.5" fill="#8f86ff"></rect>
-                </g></g>
-                <rect class="rec" x="232" y="120" width="4" height="4" rx="1" fill="#ffffff"></rect>
-                <path d="M192 98h22l-12 38h-10z" fill="#ffffff" opacity=".07"></path>
-                <rect x="180" y="144" width="88" height="6" rx="2" fill="url(#mbRubber)"></rect>
-                <path d="M183 145.6h82" stroke="#e8e7ff" stroke-width="2.4" stroke-dasharray="4.4 1.8"></path><path d="M184 148.2h80" stroke="#8a88c4" stroke-width="1.2" stroke-dasharray="4.4 1.8"></path>
-                <rect x="255.4" y="144.3" width="5" height="2.6" rx=".8" fill="#ff6b45"></rect>
-                <path class="steam" d="M296 124q-4-5 0-10M305 124q4-5 0-10" fill="none" stroke="#cfc8ff" stroke-width="1.8" stroke-linecap="round"></path>
-                <ellipse class="puddle" cx="326" cy="151" rx="20" ry="2.5" fill="#8b4a2b"></ellipse>
-                <ellipse class="cup-sh" cx="301" cy="150.4" rx="13" ry="2.4" fill="url(#mbCast)"></ellipse>
-                <g class="cup">
-  <path d="M312 134q8 0 8 7t-8 7" fill="none" stroke="url(#mbMug)" stroke-width="3.4"></path>
-  <path d="M290 130h22l-1 18q0 3-3 3h-14q-3 0-3-3z" fill="url(#mbMug)"></path>
-  <path d="M290.4 138h21.2l-.2 3.4h-20.8z" fill="#ff6b45"></path>
-  <rect x="293" y="132" width="2" height="15" rx="1" fill="#ffffff" opacity=".85"></rect>
-  <ellipse cx="301" cy="130" rx="11" ry="2.6" fill="#eceaff"></ellipse>
-  <ellipse cx="301" cy="130.3" rx="9" ry="1.9" fill="#5a2c14"></ellipse>
-  <ellipse cx="299.5" cy="130" rx="4" ry=".8" fill="#b0703f"></ellipse>
-</g>
-              </g>
-
-              <g transform="translate(30 62)"><ellipse class="csh" cx="60" cy="149.5" rx="36" ry="5" fill="url(#mbCast)"></ellipse><g class="botg">
-                <g class="arm-l o-tr cos cos-chef cos-house cos-tech cos-doctor cos-teacher cos-industry cos-coder"><path d="M28.8 92L29.8 111A4.3 4.3 0 0 0 38.4 111L39.2 92A5.2 5.2 0 0 0 28.8 92Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.2L30.4 110.2A3 3 0 0 0 36.4 110.2L37.1 91.2A3.8 3.8 0 0 0 29.5 91.2Z" fill="#4c42e8"></path><path d="M38.1 93.5L37.4 109.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.5 93.2L31.4 109.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M29.8 103L38.2 103" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M29.9 104.4L37.9 104.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M32.8 106.9L21.5 110.8A3.8 3.8 0 0 0 23.6 118.1L35.3 115.1A4.3 4.3 0 0 0 32.8 106.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M32.5 107.4L21.1 111.2A2.5 2.5 0 0 0 22.6 116L34.2 113A2.9 2.9 0 0 0 32.5 107.4Z" fill="#4c42e8"></path><path d="M33.5 114.5L24.8 116.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M32.2 108.8L23.1 112" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M21.9 110.8L24 117.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="34.1" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="34.1" cy="111" r="2.1" fill="#26245a"></circle><circle cx="33.5" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="21.6" cy="114.7" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="21.6" cy="114.7" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(16 118) rotate(148.7) scale(1 -1)"></use><ellipse cx="13.8" cy="115.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <use href="#xm-bot" width="120" height="150"></use>
-                <g class="cos cos-chef">
-                  <ellipse cx="60" cy="25.5" rx="31" ry="4.2" fill="url(#mbAO)"></ellipse>
-                  <path d="M35 15C28-2 30-14 42-14C44-24 56-25 60-19C64-25 76-24 78-14C90-14 92-2 85 15Q60 19 35 15Z" fill="url(#mbFabricV)"></path>
-                  <path d="M43 15Q40 1 42-11M51 16.4Q49 0 50-17M60 17V-18M69 16.4Q71 0 70-17M77 15Q80 1 78-11" fill="none" stroke="#c9c7e4" stroke-width="1.8" stroke-linecap="round"></path>
-                  <path d="M44.4 15Q41.6 1 43.6-10M52.4 16.4Q50.6 0 51.6-16M61.4 17V-17M70.4 16.4Q72.4 0 71.4-16" fill="none" stroke="#ffffff" stroke-width=".8" stroke-linecap="round"></path>
-                  <path d="M35.6 3q-4-12 6-15.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
-                  <path d="M86.6-4q2 10-2 18" fill="none" stroke="#ffc2a8" stroke-width="1.2" stroke-linecap="round" opacity=".75"></path>
-                  <path d="M33 15.5q27 4.5 54 0v10q-27 4.5-54 0z" fill="url(#mbFabric)"></path>
-                  <path d="M33 16.5q27 4.5 54 0" fill="none" stroke="#ffffff" stroke-width="1"></path><path d="M33 24.6q27 4.5 54 0" fill="none" stroke="#bdbbdc" stroke-width="1"></path>
-                  <path d="M41 90q0-4 4-4h30q4 0 4 4v32q0 4-4 4h-30q-4 0-4-4z" fill="url(#mbFabric)"></path>
-                  <path d="M45 86l15 12 15-12" fill="none" stroke="#d6d4ec" stroke-width="2"></path>
-                  <path d="M47 106q-1.6 9 0 18M73 106q1.6 9 0 18" fill="none" stroke="#d3d1ea" stroke-width="1.4"></path>
-                  <circle cx="52.5" cy="103" r="1.7" fill="#eceaf8" stroke="#9f9cc9" stroke-width=".7"></circle><circle cx="67.5" cy="103" r="1.7" fill="#eceaf8" stroke="#9f9cc9" stroke-width=".7"></circle><circle cx="52.5" cy="112" r="1.7" fill="#eceaf8" stroke="#9f9cc9" stroke-width=".7"></circle><circle cx="67.5" cy="112" r="1.7" fill="#eceaf8" stroke="#9f9cc9" stroke-width=".7"></circle>
-                  <path d="M71 117l3-12" stroke="#b9b8e6" stroke-width="1.8" stroke-linecap="round"></path><circle cx="74.2" cy="104.6" r="1.4" fill="url(#mbBall)"></circle>
-                  <path d="M62 116h12v6q0 2-2 2h-8q-2 0-2-2z" fill="#eeedf8" stroke="#cfcde8" stroke-width=".8"></path>
-                </g>
-                <g class="cos cos-house">
-                  <ellipse cx="60" cy="31.5" rx="38" ry="5" fill="url(#mbAO)"></ellipse>
-                  <path d="M22 31Q24 4 60 4Q96 4 98 31Z" fill="url(#mbCap)"></path>
-                  <path d="M60 4.4V31M40 8q-8 10-9 23M80 8q8 10 9 23" fill="none" stroke="#1f9d6f" stroke-width="1" opacity=".7"></path>
-                  <path d="M31 21q6-12 20-15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".5"></path>
-                  <circle cx="60" cy="5" r="2.4" fill="#2bc08a"></circle>
-                  <path d="M26 30Q60 24 94 30Q96 37 60 38Q24 37 26 30Z" fill="#2bc08a"></path>
-                  <path d="M30 30.6Q60 25.6 90 30.6" fill="none" stroke="#b6f7de" stroke-width="1"></path>
-                  <path d="M44 94l-4-8M76 94l4-8" stroke="#e6e5f6" stroke-width="2.4" stroke-linecap="round"></path>
-                  <path d="M42 94h36v24q0 6-6 6h-24q-6 0-6-6z" fill="url(#mbFabric)"></path>
-                  <path d="M50 108h20v6q0 3-3 3h-14q-3 0-3-3z" fill="#eceaf8" stroke="#cfcde8" stroke-width="1"></path>
-                  <path d="M47 98q-1.4 10 0 20" fill="none" stroke="#d3d1ea" stroke-width="1.2"></path>
-                </g>
-                <g class="cos cos-tech cos-industry"><use href="#xm-hardhat"></use></g>
-                <g class="cos cos-tech"><use href="#xm-techkit"></use></g>
-                <g class="cos cos-industry">
-                  <path class="lampc" d="M64 19L132 46L120 74Z" fill="url(#mbCone)"></path>
-                  <rect x="53" y="13" width="14" height="9" rx="3" fill="url(#mbRubber)"></rect><circle cx="60" cy="17.5" r="5.6" fill="url(#mbFil)"></circle><circle cx="60" cy="17.5" r="3" fill="#fff8d8"></circle>
-                  <path d="M42 80q18 12 36 0" fill="none" stroke="#2a2860" stroke-width="3" stroke-linecap="round"></path>
-                  <rect x="36.5" y="75.5" width="9" height="11" rx="4" fill="url(#mbHat)"></rect><rect x="74.5" y="75.5" width="9" height="11" rx="4" fill="url(#mbHat)"></rect>
-                  <path d="M38.6 78v6M76.6 78v6" stroke="#fff4bf" stroke-width="1" stroke-linecap="round"></path>
-                  <path d="M35.5 99q0-14 13-15h4l6 18v24h-12q-11 0-11-11z" fill="url(#mbHiVis)"></path>
-                  <path d="M84.5 99q0-14-13-15h-4l-6 18v24h12q11 0 11-11z" fill="url(#mbHiVis)"></path>
-                  <rect x="35.6" y="104" width="22.8" height="3.6" fill="#dcdbf2"></rect><rect x="61.6" y="104" width="22.8" height="3.6" fill="#dcdbf2"></rect>
-                  <rect x="35.6" y="113" width="22.8" height="3.6" fill="#dcdbf2"></rect><rect x="61.6" y="113" width="22.8" height="3.6" fill="#dcdbf2"></rect>
-                  <path d="M36 104.8h22M62 104.8h22M36 113.8h22M62 113.8h22" stroke="#ffffff" stroke-width=".8"></path>
-                  <path d="M52.5 84l6 18v24M67.5 84l-6 18v24" fill="none" stroke="#9fbd14" stroke-width="1.2"></path>
-                  <rect x="40" y="90.5" width="10" height="7" rx="1.5" fill="#ffffff"></rect><rect x="40" y="90.5" width="10" height="2.2" rx="1" fill="#ff6b45"></rect><path d="M41.6 95.2h6.8" stroke="#6d6c99" stroke-width=".9"></path>
-                  <rect x="77" y="113" width="2.6" height="18" rx="1.2" fill="url(#mbWoodR)"></rect><rect x="73.4" y="110.6" width="9.8" height="4" rx="1" fill="url(#mbMetalV)"></rect>
-                  <rect x="34" y="118.5" width="52" height="5" rx="2.5" fill="url(#mbLeather)"></rect>
-                  <rect x="56.5" y="118" width="7" height="6" rx="1.2" fill="none" stroke="url(#mbMetal)" stroke-width="1.5"></rect>
-                  <path d="M36 121h12v8q0 3-3 3h-6q-3 0-3-3z" fill="url(#mbLeather)"></path>
-                  <rect x="38" y="116.6" width="8" height="7" rx="2.4" fill="#ffc53d"></rect><circle cx="42" cy="120.1" r="1.4" fill="#b97a06"></circle><rect x="45.4" y="121.6" width="3" height="1.4" fill="url(#mbMetal)"></rect>
-                  <path d="M73 121h11v6q0 3-3 3h-5q-3 0-3-3z" fill="url(#mbLeather)"></path>
-                </g>
-                <g class="cos cos-doctor">
-                  <path d="M33 92q0-8 9-8h36q9 0 9 8v22q0 12-12 12h-30q-12 0-12-12z" fill="url(#mbFabric)"></path>
-                  <path d="M51 85h18l-9 17z" fill="#7fc8ff"></path>
-                  <path d="M48 85l12 19-5-1-9-15zM72 85l-12 19 5-1 9-15z" fill="#e6e5f6" stroke="#cfcde8" stroke-width=".8"></path>
-                  <path d="M45 104q-2 12 0 21M76 104q2 12 0 21" fill="none" stroke="#d3d1ea" stroke-width="1.4"></path>
-                  <circle cx="60" cy="111" r="1.4" fill="#c9c7e8"></circle><circle cx="60" cy="119" r="1.4" fill="#c9c7e8"></circle>
-                  <rect x="41" y="94" width="2.4" height="8" rx="1" fill="#6340ff"></rect><rect x="45" y="95" width="2.4" height="7" rx="1" fill="#ff6b45"></rect><rect x="41" y="94" width="2.4" height="1.4" fill="url(#mbMetal)"></rect>
-                  <path d="M39 100h11v8q0 2-2 2h-7q-2 0-2-2z" fill="#eeedf8" stroke="#cfcde8" stroke-width="1"></path>
-                  <path d="M46 85q-4 24 14 26q18-2 14-26" fill="none" stroke="#3b3666" stroke-width="2.6" stroke-linecap="round"></path>
-                  <path d="M46.6 86q-3.4 22 13.4 24" fill="none" stroke="#8a88c4" stroke-width=".8" stroke-linecap="round"></path>
-                  <path d="M46 85q-1-3 2-4.6M74 85q1-3-2-4.6" fill="none" stroke="#b9b8e6" stroke-width="1.6" stroke-linecap="round"></path>
-                  <circle cx="48.6" cy="80.4" r="1.5" fill="#14134a"></circle><circle cx="71.4" cy="80.4" r="1.5" fill="#14134a"></circle>
-                  <path d="M60 111q3 4 6 7" fill="none" stroke="#3b3666" stroke-width="2.4"></path>
-                  <circle cx="67" cy="119.5" r="3.8" fill="url(#mbBall)" stroke="#26245a" stroke-width=".7"></circle><circle cx="67" cy="119.5" r="2" fill="#dcdaf5"></circle>
-                  <path d="M26 30Q60 6 94 30" fill="none" stroke="#3b3666" stroke-width="3"></path>
-                  <circle cx="60" cy="18" r="9" fill="url(#mbMetal)"></circle><circle cx="60" cy="18" r="7.2" fill="url(#mbMirror)"></circle><circle cx="60" cy="18" r="1.6" fill="#14134a"></circle>
-                  <path d="M55 14q3-3 7-3" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"></path>
-                </g>
-                <g class="cos cos-teacher">
-                  <ellipse cx="60" cy="27" rx="34" ry="5" fill="url(#mbAO)"></ellipse>
-                  <path d="M34 24q26 12 52 0v6q-26 12-52 0z" fill="#14134a"></path>
-                  <path d="M18 22L60 38L102 22V25.4L60 41.4L18 25.4Z" fill="#05052a"></path>
-                  <path d="M18 22L60 6L102 22L60 38Z" fill="url(#mbBoardCap)" stroke="#ff9a78" stroke-width="1.4"></path>
-                  <path d="M32 18L60 8L72 12.4L44 23Z" fill="#ffffff" opacity=".1"></path>
-                  <path d="M60 22L98 22.6" stroke="#ff6b45" stroke-width="1.4"></path>
-                  <circle cx="60" cy="22" r="2.2" fill="#ff6b45"></circle>
-                  <g class="tassel"><rect class="bbx" x="92" y="22.6" width="12" height="26"></rect><path d="M98 22.6V38" stroke="#ff6b45" stroke-width="1.6"></path><path d="M95.5 38h5l1.6 9h-8.2z" fill="#ff6b45"></path><path d="M96.5 40v7M98 40v7.4M99.5 40v7" stroke="#ffb59c" stroke-width=".6"></path><circle cx="98" cy="38" r="1.7" fill="#ff9a78"></circle></g>
-                  <path d="M54 86.6l6 3 6-3v6l-6-3-6 3z" fill="#ff6b45"></path><circle cx="60" cy="89.6" r="1.4" fill="#d9502e"></circle>
-                </g>
-                <g class="cos cos-trainer">
-                  <ellipse cx="60" cy="29" rx="38" ry="4" fill="url(#mbAO)"></ellipse>
-                  <rect x="20" y="20" width="80" height="8" rx="4" fill="url(#mbCuff)"></rect>
-                  <path d="M26 21v6M31 21v6M36 21v6M41 21v6M46 21v6M51 21v6M56 21v6M61 21v6M66 21v6M71 21v6M76 21v6M81 21v6M86 21v6M91 21v6" stroke="#b3361a" stroke-width=".8" opacity=".45"></path>
-                  <path d="M24 21.4h72" stroke="#ffd2bf" stroke-width="1" stroke-linecap="round"></path>
-                  <path d="M50 84L58.6 103M70 84L61.4 103" stroke="#e5484d" stroke-width="1.8" stroke-linecap="round"></path>
-                  <circle cx="60" cy="104.6" r="2" fill="none" stroke="#b9b8e6" stroke-width="1"></circle>
-                  <path d="M56 106h7q4 0 4 4t-4 4h-3q-4 0-4-4z" fill="url(#mbMetal)"></path>
-                  <rect x="51.4" y="107" width="5.4" height="3" rx="1" fill="url(#mbMetalV)"></rect>
-                  <circle cx="63.6" cy="110" r="1.2" fill="#26245a"></circle>
-                </g>
-                <g class="cos cos-coder"><use href="#xm-phones"></use></g>
-
-                <g class="arm-r o-bl a-tap cos cos-chef"><path d="M84.8 97.1L103.5 100.5A4.3 4.3 0 0 0 105.5 92.2L87.2 86.9A5.2 5.2 0 0 0 84.8 97.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M84.4 94.9L103.1 98.5A3 3 0 0 0 104.5 92.6L86.2 87.5A3.8 3.8 0 0 0 84.4 94.9Z" fill="#4c42e8"></path><path d="M86.5 96.3L102.3 99.2" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M88 88.9L103.9 93.5" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M95.8 98.6L97.7 90.5" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M97.2 98.7L99 90.9" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M121.2 93.4L144.4 89.2" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M121.2 93.4L144.4 89.2" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M121.1 92.4L144.2 88.2" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M105.3 100.6L121.9 97.1A3.8 3.8 0 0 0 120.6 89.6L103.7 92.1A4.3 4.3 0 0 0 105.3 100.6Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M104.3 98.4L121 95A2.5 2.5 0 0 0 120.1 90.1L103.3 92.7A2.9 2.9 0 0 0 104.3 98.4Z" fill="#4c42e8"></path><path d="M106.5 99.2L120.2 96.4" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M105.2 93.6L119.7 91.4" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M121.4 97.1L120.1 89.8" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.5" cy="96.4" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.5" cy="96.4" r="2.1" fill="#26245a"></circle><circle cx="103.9" cy="95.8" r=".7" fill="#d2ccff"></circle><circle cx="144.4" cy="89.2" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="144.4" cy="89.2" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><path d="M148 87.5L168 82" stroke="url(#mbWoodR)" stroke-width="4.4" stroke-linecap="round"></path><path d="M149 86.2L167 81.2" stroke="#f0c08f" stroke-width=".8" stroke-linecap="round" opacity=".8"></path><circle cx="154" cy="85.8" r=".9" fill="url(#mbBall)"></circle><circle cx="161" cy="83.9" r=".9" fill="url(#mbBall)"></circle><path d="M168 82L178 79.4" stroke="#b9b8e6" stroke-width="1.8" stroke-linecap="round"></path><path d="M176.6 74.6L190.4 71.4L192 79L178.2 82.2Z" fill="url(#mbMetal)" stroke="#6f6dab" stroke-width=".6"></path><path d="M181.4 75.2l.8 4.4M184.6 74.4l.8 4.4M187.8 73.6l.8 4.4" stroke="#26245a" stroke-width="1.1" stroke-linecap="round"></path><use href="#xm-hand" transform="translate(150 86) rotate(-29.9)"></use><ellipse cx="147.8" cy="83.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="arm-r o-tl a-swing cos cos-house"><path d="M81.2 94L89.2 111.2A4.3 4.3 0 0 0 97.1 108L90.8 90A5.2 5.2 0 0 0 81.2 94Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M81.8 92.6L89.7 109.9A3 3 0 0 0 95.2 107.7L88.8 89.8A3.8 3.8 0 0 0 81.8 92.6Z" fill="#4c42e8"></path><path d="M90.4 91.8L95.6 107" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M83.2 94.4L90.2 109.5" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M86.2 103.8L94 100.6" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M87 105L94.4 102" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M90.9 113.3L103.2 120.2A3.8 3.8 0 0 0 107.1 113.7L95.4 105.9A4.3 4.3 0 0 0 90.9 113.3Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M90.9 111.3L103.1 118.3A2.5 2.5 0 0 0 105.8 114L94 106.3A2.9 2.9 0 0 0 90.9 111.3Z" fill="#4c42e8"></path><path d="M92.8 113.1L102.4 118.6" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M95.5 108L105.3 114.5" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M102.9 119.9L106.7 113.6" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="93.2" cy="109.6" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="93.2" cy="109.6" r="2.1" fill="#26245a"></circle><circle cx="92.6" cy="109" r=".7" fill="#d2ccff"></circle><circle cx="106" cy="117.5" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="106" cy="117.5" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><path d="M112 120L140 147" stroke="#b9b8e6" stroke-width="3.6" stroke-linecap="round"></path><path d="M111.4 118.6L139.4 145.6" stroke="#ffffff" stroke-width=".9" opacity=".7"></path><rect x="133" y="142.5" width="14" height="5.5" rx="2" fill="#ffc53d"></rect><g class="mophead"><rect class="bbx" x="122" y="147.4" width="36" height="6"></rect><path d="M127 148q-2 3-4 5M131 148q-1 3-1.6 5.4M135 148q0 3-.4 5.6M139 148q.4 3 .4 5.6M143 148q1 3 1.6 5.4M147 148q2 3 3.4 5.2M151 148q2.4 2.6 5 4.4" fill="none" stroke="#bdb6ee" stroke-width="2.6" stroke-linecap="round"></path><path d="M129 148q-1.4 3-2.4 5.2M133 148q-.4 3-.6 5.6M137 148q.2 3 .2 5.8M141 148q.8 3 1 5.6M145 148q1.4 3 2.4 5.4M149 148q2 2.6 3.6 4.8" fill="none" stroke="#f1eeff" stroke-width="2.2" stroke-linecap="round"></path></g><use href="#xm-hand" transform="translate(112 120) rotate(22.8)"></use><ellipse cx="109.8" cy="117.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="arm-r o-bl a-twist cos cos-tech"><path d="M89.2 96.1L103.6 83.6A4.3 4.3 0 0 0 98.2 76.8L82.8 87.9A5.2 5.2 0 0 0 89.2 96.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M87.7 94.2L102.1 81.8A3 3 0 0 0 98.3 77.1L82.9 88.2A3.8 3.8 0 0 0 87.7 94.2Z" fill="#4c42e8"></path><path d="M89.7 94.3L101.8 83.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M84.8 88.5L98.3 78.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.2 88.4L92 81.9" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M98.2 87.4L93.2 81.2" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M109.2 65.3L123 40.4" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M109.2 65.3L123 40.4" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M108.3 64.9L122.1 39.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M104.7 82.3L112.5 67.2A3.8 3.8 0 0 0 105.8 63.5L97.1 78.1A4.3 4.3 0 0 0 104.7 82.3Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M102.7 80.8L110.6 65.8A2.5 2.5 0 0 0 106.3 63.3L97.7 78A2.9 2.9 0 0 0 102.7 80.8Z" fill="#4c42e8"></path><path d="M104.4 80.5L110.9 68" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M99.2 77.9L106.6 65.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M112.1 67.6L105.7 64" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="100.9" cy="80.2" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="100.9" cy="80.2" r="2.1" fill="#26245a"></circle><circle cx="100.3" cy="79.6" r=".7" fill="#d2ccff"></circle><circle cx="123" cy="40.4" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="123" cy="40.4" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#pr-wrench" transform="translate(122 30) scale(.78)"></use><use href="#xm-hand" transform="translate(124 34) rotate(-81.4)"></use><ellipse cx="121.8" cy="31.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="arm-r o-l a-tap cos cos-doctor"><path d="M82.8 96.1L98.2 107.2A4.3 4.3 0 0 0 103.5 100.5L89.2 87.9A5.2 5.2 0 0 0 82.8 96.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M82.9 94.2L98.3 105.4A3 3 0 0 0 102 100.7L87.7 88.2A3.8 3.8 0 0 0 82.9 94.2Z" fill="#4c42e8"></path><path d="M84.6 96.1L97.6 105.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M89.1 90L101.6 101" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M92 102.2L97.2 95.6" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M93.2 102.9L98.2 96.6" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M101.7 108.1L113.4 105.2A3.8 3.8 0 0 0 111.9 97.8L100 99.6A4.3 4.3 0 0 0 101.7 108.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M100.7 105.9L112.4 103.1A2.5 2.5 0 0 0 111.4 98.2L99.6 100.2A2.9 2.9 0 0 0 100.7 105.9Z" fill="#4c42e8"></path><path d="M103 106.7L111.7 104.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M101.5 101.1L111 99.6" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M113 105.2L111.5 97.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="100.9" cy="103.8" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="100.9" cy="103.8" r="2.1" fill="#26245a"></circle><circle cx="100.3" cy="103.2" r=".7" fill="#d2ccff"></circle><circle cx="113.6" cy="101.3" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="113.6" cy="101.3" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#pr-clip" transform="translate(127 95) scale(1.2)"></use><use href="#xm-hand" transform="translate(120 100) rotate(-11.7)"></use><ellipse cx="117.8" cy="97.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="arm-r o-bl a-draw cos cos-teacher"><path d="M87.4 97L105.4 90.8A4.3 4.3 0 0 0 103.1 82.6L84.6 87A5.2 5.2 0 0 0 87.4 97Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M86.4 94.8L104.4 88.8A3 3 0 0 0 102.7 83L84.2 87.6A3.8 3.8 0 0 0 86.4 94.8Z" fill="#4c42e8"></path><path d="M88.6 95.5L103.7 90.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M86.2 88.3L102.3 84.5" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.7 93L95.4 85" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M99 92.4L96.8 84.7" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M116.7 75.1L124.8 67.6" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M116.7 75.1L124.8 67.6" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M116 74.4L124.1 66.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M107.2 89.9L119.3 77.9A3.8 3.8 0 0 0 114.1 72.4L101.3 83.6A4.3 4.3 0 0 0 107.2 89.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M105.5 88L117.7 76.2A2.5 2.5 0 0 0 114.3 72.5L101.6 83.8A2.9 2.9 0 0 0 105.5 88Z" fill="#4c42e8"></path><path d="M107.5 88L117.5 78.2" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M103.4 84L114.3 74.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M118.8 78.2L113.8 72.8" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.2" cy="86.7" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.2" cy="86.7" r="2.1" fill="#26245a"></circle><circle cx="103.6" cy="86.1" r=".7" fill="#d2ccff"></circle><circle cx="124.8" cy="67.6" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="124.8" cy="67.6" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><path d="M128 62L172 38" stroke="url(#mbWoodR)" stroke-width="4" stroke-linecap="round"></path><path d="M128.6 60.6L171 37.4" stroke="#ffe2c0" stroke-width=".9" stroke-linecap="round" opacity=".75"></path><path d="M168.4 40L172 38" stroke="#14134a" stroke-width="4.4" stroke-linecap="round"></path><use href="#xm-hand" transform="translate(128 62) rotate(-60.1)"></use><ellipse cx="125.8" cy="59.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="arm-r o-bl a-tap cos cos-industry"><path d="M85.4 97.2L104.4 98.4A4.3 4.3 0 0 0 105.4 89.8L86.6 86.8A5.2 5.2 0 0 0 85.4 97.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M84.9 95L103.8 96.3A3 3 0 0 0 104.5 90.3L85.7 87.4A3.8 3.8 0 0 0 84.9 95Z" fill="#4c42e8"></path><path d="M87 96.2L103 97.2" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M87.6 88.7L104 91.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M96.4 97.5L97.4 89.1" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M97.9 97.3L98.8 89.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M120 86.5L120.9 86.1" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M120 86.5L120.9 86.1" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M119.6 85.7L120.5 85.2" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M106.8 98L121.7 89.9A3.8 3.8 0 0 0 118.3 83.1L103 90.3A4.3 4.3 0 0 0 106.8 98Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M105.5 95.9L120.4 88A2.5 2.5 0 0 0 118.2 83.5L102.9 90.7A2.9 2.9 0 0 0 105.5 95.9Z" fill="#4c42e8"></path><path d="M107.7 96.3L119.9 89.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M104.8 91.3L117.9 85.1" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M121.2 90.1L117.9 83.5" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.9" cy="94.1" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.9" cy="94.1" r="2.1" fill="#26245a"></circle><circle cx="104.3" cy="93.5" r=".7" fill="#d2ccff"></circle><circle cx="120.9" cy="86.1" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="120.9" cy="86.1" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><rect x="121" y="61" width="28" height="36" rx="6" fill="url(#mbRubber)" stroke="#ffc53d" stroke-width="1.6"></rect><rect x="125" y="66" width="20" height="26" rx="2" fill="url(#mbScreen)"></rect><clipPath id="tsTick"><rect x="126.5" y="68" width="17" height="6" rx="1.5"></rect></clipPath><rect x="126.5" y="68" width="17" height="6" rx="1.5" fill="#0b3a2a"></rect><g clip-path="url(#tsTick)"><text class="tick" x="127" y="72.6" font-size="4.6" font-weight="900" fill="#4fe0a6">RUNNING</text></g><rect x="127" y="77" width="4" height="12" rx="1" fill="#4fe0a6" opacity=".85"></rect><rect x="133" y="81" width="4" height="8" rx="1" fill="#ffc53d"></rect><rect x="139" y="79" width="4" height="10" rx="1" fill="#f9b8de"></rect><path d="M125 66h9l-9 14z" fill="#ffffff" opacity=".1"></path><use href="#xm-hand" transform="translate(126 82) rotate(-39.0)"></use><ellipse cx="123.8" cy="79.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="arm-r o-bl a-type cos cos-coder"><path d="M84.9 97.1L103.7 100.1A4.3 4.3 0 0 0 105.5 91.7L87.1 86.9A5.2 5.2 0 0 0 84.9 97.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M84.5 94.9L103.3 98.1A3 3 0 0 0 104.5 92.2L86.1 87.5A3.8 3.8 0 0 0 84.5 94.9Z" fill="#4c42e8"></path><path d="M86.6 96.3L102.4 98.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M87.9 88.8L104 93" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M95.9 98.4L97.7 90.1" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M97.3 98.5L98.9 90.6" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M121.3 92.8L150.4 87.4" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M121.3 92.8L150.4 87.4" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M121.1 91.8L150.2 86.4" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M105.4 100.2L122 96.5A3.8 3.8 0 0 0 120.6 89.1L103.8 91.7A4.3 4.3 0 0 0 105.4 100.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M104.4 98L121.1 94.5A2.5 2.5 0 0 0 120.1 89.6L103.4 92.3A2.9 2.9 0 0 0 104.4 98Z" fill="#4c42e8"></path><path d="M106.7 98.8L120.3 95.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M105.3 93.1L119.7 90.9" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M121.5 96.5L120.1 89.3" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.6" cy="95.9" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.6" cy="95.9" r="2.1" fill="#26245a"></circle><circle cx="104" cy="95.3" r=".7" fill="#d2ccff"></circle><circle cx="150.4" cy="87.4" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="150.4" cy="87.4" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(156 84) rotate(-31.3)"></use><ellipse cx="153.8" cy="81.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
-                <g class="cos cos-trainer"><g class="lift"><path d="M38.4 89.2L27.5 73.6A4.3 4.3 0 0 0 20.2 78.2L29.6 94.8A5.2 5.2 0 0 0 38.4 89.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M36.5 89.2L25.7 73.5A3 3 0 0 0 20.6 76.7L30.1 93.2A3.8 3.8 0 0 0 36.5 89.2Z" fill="#4c42e8"></path><path d="M36.7 88.5L27.4 75.4" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.4 92.9L22.2 78.4" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M31.7 80.5L24.5 85" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M30.8 79.4L24 83.7" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M22.1 59L20.7 46.4" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M22.1 59L20.7 46.4" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M21.1 59.1L19.7 46.5" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M28.1 75.5L25.8 58.6A3.8 3.8 0 0 0 18.3 59.4L19.6 76.4A4.3 4.3 0 0 0 28.1 75.5Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M26 74.8L23.8 58A2.5 2.5 0 0 0 18.9 58.5L20.3 75.4A2.9 2.9 0 0 0 26 74.8Z" fill="#4c42e8"></path><path d="M26.9 74.1L25 60.2" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M21.1 75L20 60.5" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M25.8 59.1L18.4 59.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="23.9" cy="75.9" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="23.9" cy="75.9" r="2.1" fill="#26245a"></circle><circle cx="23.3" cy="75.3" r=".7" fill="#d2ccff"></circle><circle cx="20.7" cy="46.4" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="20.7" cy="46.4" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><path d="M90.4 94.8L99.8 78.2A4.3 4.3 0 0 0 92.5 73.6L81.6 89.2A5.2 5.2 0 0 0 90.4 94.8Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M88.5 93.2L98 76.7A3 3 0 0 0 92.9 73.5L82.1 89.2A3.8 3.8 0 0 0 88.5 93.2Z" fill="#4c42e8"></path><path d="M90.3 92.9L98.1 79" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M83.7 89.1L93.2 75.5" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M95.5 85L88.3 80.5" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M96 83.7L89.2 79.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M97.9 59L99.3 46.4" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M97.9 59L99.3 46.4" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M97 58.9L98.3 46.3" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M100.4 76.4L101.7 59.4A3.8 3.8 0 0 0 94.2 58.6L91.9 75.5A4.3 4.3 0 0 0 100.4 76.4Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M98.3 75.4L99.7 58.5A2.5 2.5 0 0 0 94.8 58L92.6 74.8A2.9 2.9 0 0 0 98.3 75.4Z" fill="#4c42e8"></path><path d="M99.5 74.8L100.6 60.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M93.7 74.5L95.6 60" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M101.6 59.9L94.2 59.1" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="96.1" cy="75.9" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="96.1" cy="75.9" r="2.1" fill="#26245a"></circle><circle cx="95.5" cy="75.3" r=".7" fill="#d2ccff"></circle><circle cx="99.3" cy="46.4" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="99.3" cy="46.4" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><g class="panel"><rect x="-24" y="34.2" width="168" height="3.6" rx="1.8" fill="url(#mbMetalV)"></rect><path d="M44 36h32" stroke="#6f6dab" stroke-width="3.6" stroke-dasharray=".8 1" opacity=".55"></path>
-                  <rect x="-2" y="31" width="3" height="10" rx="1" fill="url(#mbMetal)"></rect><rect x="-9" y="18" width="7" height="36" rx="2.4" fill="#ff6b45"></rect><rect x="-9" y="18" width="7" height="36" rx="2.4" fill="url(#mbShade)"></rect><rect x="-8.4" y="19" width="1.4" height="34" rx=".7" fill="#ffd2bf" opacity=".85"></rect><rect x="-14" y="24" width="5" height="24" rx="2" fill="#6340ff"></rect><rect x="-13.6" y="25" width="1.1" height="22" rx=".5" fill="#c3bdff" opacity=".8"></rect><rect x="-18" y="28.5" width="4" height="15" rx="1.6" fill="#4fe0a6"></rect><rect x="-21" y="32" width="3" height="8" rx="1" fill="url(#mbMetal)"></rect>
-                  <rect x="119" y="31" width="3" height="10" rx="1" fill="url(#mbMetal)"></rect><rect x="122" y="18" width="7" height="36" rx="2.4" fill="#ff6b45"></rect><rect x="122" y="18" width="7" height="36" rx="2.4" fill="url(#mbShade)"></rect><rect x="122.6" y="19" width="1.4" height="34" rx=".7" fill="#ffd2bf" opacity=".85"></rect><rect x="129" y="24" width="5" height="24" rx="2" fill="#6340ff"></rect><rect x="129.4" y="25" width="1.1" height="22" rx=".5" fill="#c3bdff" opacity=".8"></rect><rect x="134" y="28.5" width="4" height="15" rx="1.6" fill="#4fe0a6"></rect><rect x="138" y="32" width="3" height="8" rx="1" fill="url(#mbMetal)"></rect></g><use href="#xm-hand" transform="translate(22 40) rotate(-78.3)"></use><ellipse cx="19.8" cy="37.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse><use href="#xm-hand" transform="translate(98 40) rotate(-101.7) scale(1 -1)"></use><ellipse cx="95.8" cy="37.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g></g>
-
-                <g class="dizzy"><use href="#xm-dizzy"></use></g>
-              </g></g>
-            </svg>
-            <p class="cap"><b>{{ costumeName }}</b> {{ costumeHint }}</p>
-          </div>
-        </div>
-        <div class="tgrid">
-          <sc-for list="{{ tools }}" as="t" hint-placeholder-count="6">
-            <button type="button" class="card hov tool {{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" data-tip="{{ t.tip }}">
-              <span class="for">{{ t.for }}</span>
-              <h3>{{ t.name }}</h3>
-              <p>{{ t.desc }}</p>
-              <span class="ai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg><span>{{ t.ai }}</span></span>
-              <span class="three"><span>{{ t.b1 }}</span><span>{{ t.b2 }}</span><span>{{ t.b3 }}</span></span>
-              <span class="pick">{{ t.pickLabel }}</span>
-            </button>
-          </sc-for>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -2656,6 +1956,282 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
         <div class="pj card pj-client" data-tip="Making the web usable for everyone. And making a video about it. Two good deeds.">
           <div class="pj-top"><span class="pj-ico pj-cnv" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-cnv"></use></svg></span><span class="pj-name"><h3>Connectivo</h3><span class="pj-meta"><span class="pj-code">by DNA-Micro</span><span class="pj-st">Brand video</span></span></span></div>
           <p>Brand video and marketing content for Connectivo’s AI-powered web accessibility compliance tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="problems">
+    <div class="wrap">
+      <div class="shx shx-play">
+      <div class="sh rv {{ rv.problems }}" data-rv="problems">
+        <span class="eyebrow">The museum of business chaos</span>
+        <h2>We’ve seen your problems. <em>We’ve built the fixes.</em></h2>
+        <p>Click any card to flip it. Front: the problem you know too well. Back: the xuMax fix.</p>
+      </div>
+      <div class="play play-side rv {{ rv.play }}" data-rv="play" ref="{{ setPlay }}">
+        <button type="button" class="ledge {{ ledgeCls }}" ref="{{ setLedge }}" data-face="{{ ledgeFace }}" onClick="{{ pokeLedge }}" aria-label="Poke MaxBot" data-tip="My favourite seat. Great view of your chaos. Please don’t scroll too fast. Or poke me.">
+          <svg viewBox="-30 -10 180 230" width="84" height="107" aria-hidden="true">
+            <ellipse class="r-sh" cx="60" cy="131" rx="40" ry="8" fill="url(#mbCast)"></ellipse><g class="rig"><rect class="bbx" x="-110" y="-21" width="340" height="340"></rect>
+              <g class="r-ll"><rect class="bbx" x="17" y="92" width="60" height="60"></rect><use href="#xm-leg" x="47" y="122"></use></g>
+              <g class="r-lr"><rect class="bbx" x="43" y="92" width="60" height="60"></rect><use href="#xm-leg" x="73" y="122"></use></g>
+              <g class="r-al"><rect class="bbx" x="-6" y="52" width="80" height="80"></rect><g class="r-in"><rect class="bbx" x="-6" y="52" width="80" height="80"></rect><path d="M28.8 92.3L30.9 111.2A4.3 4.3 0 0 0 39.5 110.7L39.2 91.7A5.2 5.2 0 0 0 28.8 92.3Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.4L31.5 110.4A3 3 0 0 0 37.5 110L37.1 91A3.8 3.8 0 0 0 29.5 91.4Z" fill="#4c42e8"></path><path d="M38.2 93.2L38.4 109.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.6 93.4L32.4 109.9" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M30.4 103.3L38.8 102.8" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M30.7 104.7L38.7 104.2" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M33.5 107L22.7 112.3A3.8 3.8 0 0 0 25.7 119.3L36.9 114.9A4.3 4.3 0 0 0 33.5 107Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M33.3 107.5L22.5 112.7A2.5 2.5 0 0 0 24.5 117.3L35.7 112.8A2.9 2.9 0 0 0 33.3 107.5Z" fill="#4c42e8"></path><path d="M35.1 114.5L26.7 117.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M33.1 109.1L24.4 113.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M23.1 112.3L26 119" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="35.2" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="35.2" cy="111" r="2.1" fill="#26245a"></circle><circle cx="34.6" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="23.3" cy="116.2" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="23.3" cy="116.2" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(18 120) rotate(144.8) scale(1 -1)"></use><ellipse cx="15.8" cy="117.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g></g>
+              <g class="r-hang"><path d="M90.2 95.1L100.7 79.2A4.3 4.3 0 0 0 93.8 74.1L81.8 88.9A5.2 5.2 0 0 0 90.2 95.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M88.4 93.4L98.9 77.6A3 3 0 0 0 94.1 74.1L82.2 89A3.8 3.8 0 0 0 88.4 93.4Z" fill="#4c42e8"></path><path d="M90.2 93.2L99 79.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M83.9 89L94.3 76" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M95.8 85.7L89.1 80.7" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M96.6 84.4L90.1 79.7" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M101.4 60.2L109.4 28.5" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M101.4 60.2L109.4 28.5" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M100.4 59.9L108.4 28.3" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M101.4 77.7L105.1 61.1A3.8 3.8 0 0 0 97.7 59.3L93.1 75.6A4.3 4.3 0 0 0 101.4 77.7Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M99.3 76.6L103.1 60A2.5 2.5 0 0 0 98.3 58.8L93.7 75.2A2.9 2.9 0 0 0 99.3 76.6Z" fill="#4c42e8"></path><path d="M100.7 76L103.7 62.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M95 74.9L99 60.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M104.9 61.6L97.7 59.8" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="97.2" cy="76.7" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="97.2" cy="76.7" r="2.1" fill="#26245a"></circle><circle cx="96.6" cy="76.1" r=".7" fill="#d2ccff"></circle><circle cx="109.4" cy="28.5" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="109.4" cy="28.5" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(110 22) rotate(-84.7)"></use><ellipse cx="107.8" cy="19.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
+              <use href="#xm-ant"></use><use href="#xm-torso"></use>
+              <g class="fc-n"><g class="sb-eyes"><use href="#xm-eyes"></use></g></g>
+              <g class="fc-w"><circle cx="48" cy="46" r="9" fill="url(#mbGlow)"></circle><circle cx="72" cy="46" r="9" fill="url(#mbGlow)"></circle><circle cx="48" cy="46" r="7.5" fill="none" stroke="url(#mbEye)" stroke-width="3"></circle><circle cx="72" cy="46" r="7.5" fill="none" stroke="url(#mbEye)" stroke-width="3"></circle><circle cx="48" cy="46" r="2.2" fill="#ffd2bf"></circle><circle cx="72" cy="46" r="2.2" fill="#ffd2bf"></circle></g>
+              <g class="fc-h"><path d="M41 50q7-9 14 0M65 50q7-9 14 0" fill="none" stroke="#ff9a78" stroke-width="3.4" stroke-linecap="round"></path></g>
+              <use href="#xm-glass"></use><path class="mo-s" d="M52 58q8 6 16 0" fill="none" stroke="#f9b8de" stroke-width="3" stroke-linecap="round"></path>
+              <ellipse class="mo-o" cx="60" cy="59" rx="4" ry="5" fill="#2a0a1a" stroke="#f9b8de" stroke-width="2.4"></ellipse>
+              <ellipse cx="37" cy="58" rx="4" ry="2.2" fill="#f9b8de" opacity=".35"></ellipse><ellipse cx="83" cy="58" rx="4" ry="2.2" fill="#f9b8de" opacity=".35"></ellipse>
+              <g class="r-ar"><rect class="bbx" x="-14" y="-8" width="200" height="200"></rect><g class="r-in"><rect class="bbx" x="-14" y="-8" width="200" height="200"></rect><path d="M80.8 91.7L80.5 110.7A4.3 4.3 0 0 0 89.1 111.2L91.2 92.3A5.2 5.2 0 0 0 80.8 91.7Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M81.5 91L81.1 110A3 3 0 0 0 87.1 110.4L89.1 91.4A3.8 3.8 0 0 0 81.5 91Z" fill="#4c42e8"></path><path d="M90 93.8L88.2 109.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M82.4 93L82.2 109.6" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M81.2 102.8L89.6 103.3" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M81.3 104.2L89.3 104.7" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M83.1 114.9L94.3 119.3A3.8 3.8 0 0 0 97.3 112.3L86.5 107A4.3 4.3 0 0 0 83.1 114.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M82.9 112.8L94.1 117.3A2.5 2.5 0 0 0 96.1 112.7L85.3 107.5A2.9 2.9 0 0 0 82.9 112.8Z" fill="#4c42e8"></path><path d="M84.9 114.5L93.3 117.8" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M86.9 109.1L95.6 113.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M94 119L96.9 112.3" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="84.8" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="84.8" cy="111" r="2.1" fill="#26245a"></circle><circle cx="84.2" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="96.7" cy="116.2" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="96.7" cy="116.2" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(102 120) rotate(35.2)"></use><ellipse cx="99.8" cy="117.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g></g><circle class="r-shc" cx="86" cy="92" r="7" fill="url(#mbBall)"></circle><g class="r-grip"><use href="#xm-grip" x="15.5" y="125"></use><use href="#xm-grip" x="104.5" y="125"></use></g>
+              <g class="ldz"><use href="#xm-dizzy"></use></g>
+            </g>
+          </svg>
+          <svg class="lmug" viewBox="-14 -14 30 26" aria-hidden="true"><ellipse cx="1" cy="10.6" rx="11" ry="2" fill="url(#mbCast)"></ellipse><g class="lmug-t"><use href="#pr-coffee"></use><path class="steam" d="M-4 -13q-3-4 0-8M3 -13q3-4 0-8" fill="none" stroke="#cfc8ff" stroke-width="1.8" stroke-linecap="round"></path></g></svg>
+          <span class="ldrip" aria-hidden="true"></span>
+          <span class="lrope" aria-hidden="true"></span>
+          <svg class="lhook" viewBox="-8 -10 16 16" aria-hidden="true"><path d="M0 6V-3" stroke="#26245a" stroke-width="3.4" stroke-linecap="round"></path><path d="M0 6V-3" stroke="#d6d4f6" stroke-width="1.8" stroke-linecap="round"></path><path d="M0 -3q-6-3-7 3M0 -3q6-3 7 3" fill="none" stroke="#26245a" stroke-width="3.2" stroke-linecap="round"></path><path d="M0 -3q-6-3-7 3M0 -3q6-3 7 3" fill="none" stroke="#e8e7ff" stroke-width="1.6" stroke-linecap="round"></path><circle cx="0" cy="-3" r="1.9" fill="url(#mbBall)"></circle></svg>
+        </button>
+        <div class="play-h">
+          <b data-tip="Go on, pick one. We know you have a favourite.">Pick your chaos</b>
+          <small>Then press the orange button</small>
+        </div>
+        <div class="chips" role="group" aria-label="Choose an industry">
+          <sc-for list="{{ inds }}" as="it" hint-placeholder-count="6">
+            <button type="button" class="chip {{ it.cls }}" onClick="{{ it.pick }}" data-tip="{{ it.tip }}">{{ it.chip }}</button>
+          </sc-for>
+        </div>
+        <div class="stage {{ stageCls }}">
+          <div class="chaos">
+            <span class="unread" data-tip="312 unread. Somewhere in there is a real emergency. Good luck.">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"></path></svg>312 unread
+            </span>
+            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
+              <div class="msg {{ m.cls }}" data-tip="An actual business process. Running on vibes."><small>{{ m.who }}</small>{{ m.text }}<time>{{ m.time }}</time></div>
+            </sc-for>
+            <p class="joke">{{ joke }}</p>
+            <button type="button" class="xbtn" onClick="{{ xumaxIt }}" data-tip="Press it. Go on. Chaos hates this button.">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>xuMax it
+            </button>
+          </div>
+          <div class="calm">
+            <div class="phone" data-tip="Their app. Their words. Three buttons. Built in weeks.">
+              <div class="ph-top"><span>9:41</span><i></i><span>5G</span></div>
+              <div class="ph-tool">{{ tool }}<small>Built for your workflow</small></div>
+              <div class="ph-job"><b>{{ job }}</b><span>{{ loc }}</span><span class="pill {{ statusCls }}">{{ status }}</span></div>
+              <div class="ph-btns">
+                <sc-for list="{{ pbtns }}" as="b" hint-placeholder-count="3">
+                  <button type="button" class="pb {{ b.cls }}" disabled="{{ b.disabled }}" onClick="{{ b.press }}">{{ b.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div class="calm-copy">
+              <h3>Same job. Three buttons. Zero drama.</h3>
+              <p>Everyone sees who owns it, what stage it’s at and when it’s done. No more “any update??”</p>
+              <span class="tap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M12 10a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M15 11a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.5 1.5 0 0 1 2.3-2L9 16"></path></svg>Tap the orange button on the phone</span>
+              <sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+                <div class="yay">Done in 3 taps. Your WhatsApp group can retire now.</div>
+              </sc-if>
+              <div><button type="button" class="undo" onClick="{{ undo }}" data-tip="Miss the chaos already? Strange, but okay.">Bring the chaos back</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="pgrid rv {{ rv.pcards }}" data-rv="pcards">
+        <sc-for list="{{ problems }}" as="p" hint-placeholder-count="8">
+          <button type="button" class="pcard stg {{ p.stg }} {{ p.cls }}" onClick="{{ p.flip }}" aria-pressed="{{ p.pressed }}" data-tip="{{ p.tip }}">
+            <div class="pin">
+              <div class="face front">
+                <span class="tag">{{ p.tag }}</span>
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.joke }}</p>
+                <span class="flipme">See the fix
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+                </span>
+              </div>
+              <div class="face back">
+                <span class="tag">The <span class="xm-b">xuMax</span> fix</span>
+                <h3>{{ p.fixTitle }}</h3>
+                <p>{{ p.fix }}</p>
+                <span class="flipme">Flip back</span>
+              </div>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+        <p class="swipe-hint" aria-hidden="true">Swipe for more problems <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="how">
+    <div class="wrap">
+      <div class="shx">
+      <div class="sh rv {{ rv.how }}" data-rv="how">
+        <span class="eyebrow">How it works</span>
+        <h2>We watch how you work. <em>Then we build exactly that.</em></h2>
+        <p>Every project starts with your problem, not our software. Scroll and watch it come together.</p>
+      </div>
+      <div class="scene rv {{ rv.how }} {{ mis.how }}" ref="{{ setScene }}" data-scene="how" data-tip="Mapping your workflow on a whiteboard. Standing on a chair. What could go wrong?">
+        <svg viewBox="0 0 360 240" role="img" aria-label="MaxBot standing on a chair drawing a workflow on a whiteboard">
+          <rect class="flr" x="0" y="212" width="360" height="28"></rect>
+          <path d="M200 146L190 212M320 146L330 212" stroke="#8a88c4" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M199 147L189.6 210M319 147L328.6 210" stroke="#e8e7ff" stroke-width="1.3" stroke-linecap="round" opacity=".8"></path>
+          <ellipse cx="190" cy="212" rx="8" ry="2" fill="url(#mbCast)"></ellipse><ellipse cx="330" cy="212" rx="8" ry="2" fill="url(#mbCast)"></ellipse>
+          <rect x="176" y="26" width="168" height="122" rx="9" fill="url(#mbMetalV)"></rect>
+          <rect x="180" y="30" width="160" height="114" rx="6" fill="url(#mbBoard)"></rect>
+          <path d="M262 30h26l-40 114h-26z" fill="#ffffff" opacity=".5"></path>
+          <path d="M296 132q12-5 24 0M206 40q10-3 18 0" stroke="#c9c7e8" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"></path>
+          <rect class="draw" x="194" y="44" width="44" height="24" rx="6" pathLength="100" fill="none" stroke="#ff6b45" stroke-width="3"></rect>
+          <path class="draw d2" d="M238 56H274" pathLength="100" fill="none" stroke="#6340ff" stroke-width="3" stroke-linecap="round"></path>
+          <rect class="draw d3" x="276" y="44" width="50" height="24" rx="6" pathLength="100" fill="none" stroke="#ff6b45" stroke-width="3"></rect>
+          <path class="draw d4" d="M301 68V96" pathLength="100" fill="none" stroke="#6340ff" stroke-width="3" stroke-linecap="round"></path>
+          <rect class="draw d5" x="268" y="98" width="58" height="26" rx="6" pathLength="100" fill="none" stroke="#0b7a50" stroke-width="3"></rect>
+          <text class="tdone" x="297" y="116" text-anchor="middle" font-size="12" font-weight="900" fill="#0b7a50">FIXED</text>
+          <text x="196" y="118" font-size="12" font-weight="800" fill="#6d6c99">chaos</text><path d="M194 114h36" stroke="#e5484d" stroke-width="2.5" stroke-linecap="round"></path>
+          <rect x="194" y="143" width="132" height="5" rx="2" fill="url(#mbMetalV)"></rect><rect x="194" y="147.4" width="132" height="2" fill="#05052a" opacity=".3"></rect>
+          <rect x="214" y="139.6" width="17" height="3.6" rx="1.8" fill="#f5f4ff"></rect><rect x="214" y="139.6" width="5.4" height="3.6" rx="1.4" fill="#6340ff"></rect>
+          <rect x="236" y="139.6" width="17" height="3.6" rx="1.8" fill="#f5f4ff"></rect><rect x="247.6" y="139.6" width="5.4" height="3.6" rx="1.4" fill="#0b7a50"></rect>
+          <rect x="294" y="137" width="20" height="6" rx="2" fill="#4a40e6"></rect><rect x="294" y="141.4" width="20" height="1.6" fill="#e8e7ff"></rect>
+          <g class="chair"><ellipse cx="100" cy="212" rx="44" ry="3.2" fill="url(#mbCast)"></ellipse><rect class="wood" x="62" y="150" width="76" height="10" rx="4"></rect><rect x="65" y="150.6" width="70" height="1.8" rx=".9" fill="#8f86ff" opacity=".6"></rect><rect class="wood" x="62" y="104" width="10" height="50" rx="4"></rect><rect x="63.4" y="106" width="1.6" height="44" rx=".8" fill="#8f86ff" opacity=".5"></rect><path d="M70 160L64 212M130 160L136 212" stroke="#2a2490" stroke-width="6" stroke-linecap="round"></path><path d="M69 161L63.6 206M129 161L134 206" stroke="#5d52f2" stroke-width="1.2" stroke-linecap="round" opacity=".7"></path></g>
+          <g transform="translate(40 4)"><ellipse class="csh" cx="60" cy="149.5" rx="36" ry="5" fill="url(#mbCast)"></ellipse><g class="botg">
+            <g class="arm-l o-tr"><path d="M28.8 92L29.8 111A4.3 4.3 0 0 0 38.4 111L39.2 92A5.2 5.2 0 0 0 28.8 92Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.2L30.4 110.2A3 3 0 0 0 36.4 110.2L37.1 91.2A3.8 3.8 0 0 0 29.5 91.2Z" fill="#4c42e8"></path><path d="M38.1 93.5L37.4 109.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.5 93.2L31.4 109.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M29.8 103L38.2 103" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M29.9 104.4L37.9 104.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M32.8 106.9L21.5 110.8A3.8 3.8 0 0 0 23.6 118.1L35.3 115.1A4.3 4.3 0 0 0 32.8 106.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M32.5 107.4L21.1 111.2A2.5 2.5 0 0 0 22.6 116L34.2 113A2.9 2.9 0 0 0 32.5 107.4Z" fill="#4c42e8"></path><path d="M33.5 114.5L24.8 116.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M32.2 108.8L23.1 112" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M21.9 110.8L24 117.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="34.1" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="34.1" cy="111" r="2.1" fill="#26245a"></circle><circle cx="33.5" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="21.6" cy="114.7" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="21.6" cy="114.7" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(16 118) rotate(148.7) scale(1 -1)"></use><ellipse cx="13.8" cy="115.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
+            <use href="#xm-bot" width="120" height="150"></use>
+            <g class="arm-r o-bl a-draw"><path d="M86.5 97.2L105.3 94.5A4.3 4.3 0 0 0 104.5 86L85.5 86.8A5.2 5.2 0 0 0 86.5 97.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M85.6 95L104.5 92.5A3 3 0 0 0 103.9 86.5L85 87.4A3.8 3.8 0 0 0 85.6 95Z" fill="#4c42e8"></path><path d="M87.9 95.9L103.7 93.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M86.9 88.4L103.5 87.7" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.3 95.2L96.6 86.8" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M98.7 94.8L98 86.9" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M120 82.3L145.7 68.8" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M120 82.3L145.7 68.8" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M119.5 81.5L145.2 67.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M106.9 94.1L121.7 85.7A3.8 3.8 0 0 0 118.2 79L102.9 86.5A4.3 4.3 0 0 0 106.9 94.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M105.6 92L120.4 83.8A2.5 2.5 0 0 0 118.1 79.3L102.9 86.9A2.9 2.9 0 0 0 105.6 92Z" fill="#4c42e8"></path><path d="M107.7 92.4L119.9 85.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M104.8 87.4L117.9 81" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M121.2 85.9L117.8 79.3" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="104.9" cy="90.3" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="104.9" cy="90.3" r="2.1" fill="#26245a"></circle><circle cx="104.3" cy="89.7" r=".7" fill="#d2ccff"></circle><circle cx="145.7" cy="68.8" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="145.7" cy="68.8" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><rect x="146" y="50" width="6" height="16" rx="2" fill="url(#mbMug)"></rect><rect x="146" y="50" width="6" height="5.4" rx="2" fill="#ff6b45"></rect><path d="M147.4 50.4l1.6-3.4 1.6 3.4z" fill="#ff6b45"></path><use href="#xm-hand" transform="translate(150 64) rotate(-48.0)"></use><ellipse cx="147.8" cy="61.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
+            <g class="dizzy"><use href="#xm-dizzy"></use></g>
+          </g></g>
+        </svg>
+        <p class="cap"><b>Mapping your workflow.</b> Chair stability not guaranteed.</p>
+      </div>
+      </div>
+      <div class="steps" ref="{{ setSteps }}" data-on="0">
+        <div class="track" aria-hidden="true"><span></span></div>
+        <div class="walker" ref="{{ setWalker }}" data-face="n" data-dir="r" aria-hidden="true">
+          <svg viewBox="-30 -10 180 230" width="76" height="97">
+            <ellipse class="r-sh" cx="62" cy="149.5" rx="30" ry="5" fill="url(#mbCast)"></ellipse><g class="rig"><rect class="bbx" x="-110" y="-21" width="340" height="340"></rect>
+              <use href="#xs-leg" x="55" y="122"></use><use href="#xs-legd" x="55" y="122"></use>
+              <g class="xs-far"><path d="M51.9 96.2L64.1 110.7A4.3 4.3 0 0 0 71 105.5L60.1 89.8A5.2 5.2 0 0 0 51.9 96.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M52.3 94.5L64.5 109.1A3 3 0 0 0 69.2 105.5L58.3 89.9A3.8 3.8 0 0 0 52.3 94.5Z" fill="#4c42e8"></path><path d="M60.2 91.7L69.3 104.9" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M54 96.1L64.7 108.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M59.4 104.3L66 99.2" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M60.4 105.3L66.8 100.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M66.3 112.2L80.9 116.3A3.8 3.8 0 0 0 83.2 109.1L68.9 104A4.3 4.3 0 0 0 66.3 112.2Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M66 110L80.6 114.3A2.5 2.5 0 0 0 82.1 109.5L67.7 104.5A2.9 2.9 0 0 0 66 110Z" fill="#4c42e8"></path><path d="M68 111.6L79.8 114.9" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M69.5 106L81.6 110.2" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M80.5 116.1L82.7 109" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="67.6" cy="108.1" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="67.6" cy="108.1" r="2.1" fill="#26245a"></circle><circle cx="67" cy="107.5" r=".7" fill="#d2ccff"></circle><circle cx="83" cy="113" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="83" cy="113" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(89.5 113.3) rotate(2.6)"></use></g>
+              <use href="#xs-leg" x="64" y="122"></use>
+              <use href="#xs-body"></use>
+              <circle cx="60" cy="93" r="8.6" fill="url(#mbAO)"></circle><circle cx="60" cy="93" r="6.6" fill="url(#mbBall)"></circle>
+              <use href="#xs-head"></use>
+              <g class="fc-n"><use href="#xs-eye"></use></g><g class="fc-x"><path d="M68 30h10q16 0 16 16v4q0 16-16 16h-10q-3 0-3-3v-30q0-3 3-3z" fill="url(#mbVisor)"></path><g class="spi"><rect class="bbx" x="77.4" y="40.4" width="13.2" height="13.2"></rect><path d="M83.4 47a1.2 1.2 0 0 1 2.4 0a2.4 2.4 0 0 1 -4.8 0a3.6 3.6 0 0 1 7.2 0a4.8 4.8 0 0 1 -9.6 0a6 6 0 0 1 12 0" fill="none" stroke="#ff6b45" stroke-width="2.4" stroke-linecap="round"></path></g><path d="M85 60q3-2 6 0" fill="none" stroke="#f9b8de" stroke-width="2.4" stroke-linecap="round"></path></g>
+              <g class="fx-stars"><rect class="bbx" x="20" y="-26" width="80" height="60"></rect><path d="M36 0l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#ffc53d"></path><path d="M60 -8l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#ff9a78"></path><path d="M84 0l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#f9b8de"></path></g>
+              <g class="r-prop"><rect class="bbx" x="80" y="72" width="42" height="48"></rect><use href="#pr-clip" transform="translate(101 97) rotate(-24) scale(1.3)"></use></g>
+              <g class="xs-pen"><path d="M57.8 97.1L73.5 108A4.3 4.3 0 0 0 78.7 101.1L64.2 88.9A5.2 5.2 0 0 0 57.8 97.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M58 95.2L73.6 106.1A3 3 0 0 0 77.2 101.4L62.6 89.2A3.8 3.8 0 0 0 58 95.2Z" fill="#4c42e8"></path><path d="M59.7 97.2L72.9 106.3" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M64.1 91L76.8 101.7" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M67.2 103L72.3 96.4" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M68.4 103.8L73.3 97.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M75.6 108.8L87.6 109.7A3.8 3.8 0 0 0 88.4 102.1L76.6 100.3A4.3 4.3 0 0 0 75.6 108.8Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M75.1 106.6L87 107.6A2.5 2.5 0 0 0 87.6 102.6L75.7 100.9A2.9 2.9 0 0 0 75.1 106.6Z" fill="#4c42e8"></path><path d="M77.2 107.9L86.2 108.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M77.6 102.1L87.1 103.6" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M87.2 109.5L88.1 102.2" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="76.1" cy="104.6" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="76.1" cy="104.6" r="2.1" fill="#26245a"></circle><circle cx="75.5" cy="104" r=".7" fill="#d2ccff"></circle><circle cx="89" cy="106" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="89" cy="106" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(95.2 104.2) rotate(-15.9)"></use><g transform="translate(95.6 101.4) rotate(-62)"><rect x="-3" y="-1.7" width="17" height="3.4" rx="1.5" fill="url(#mbMug)"></rect><rect x="-3" y="-1.7" width="5" height="3.4" rx="1.2" fill="#6340ff"></rect><path d="M14 -1.7l3.6 1.7-3.6 1.7z" fill="#ff6b45"></path><path d="M4 -1.2h8" stroke="#ffffff" stroke-width=".7" opacity=".7"></path></g></g>
+            </g>
+          </svg>
+        </div>
+        <div class="st" data-tip="The free bit. You talk, we listen, we take notes in very small handwriting.">
+          <span class="num">1</span>
+          <span class="when">Free · 30 minutes</span>
+          <h3>Problem Hunt</h3>
+          <p>You show us the messiest part of your day. We take notes and try not to laugh.</p>
+        </div>
+        <div class="st" data-tip="One week of us asking ‘and then what happens?’ about forty times.">
+          <span class="num">2</span>
+          <span class="when">1 week</span>
+          <h3>Audit</h3>
+          <p>We map how you work and hand you three tool ideas, each with a fixed price.</p>
+        </div>
+        <div class="st" data-tip="Your staff test it on their own phones. If they’re confused, we fix it. Not them.">
+          <span class="num">3</span>
+          <span class="when">1 to 2 weeks</span>
+          <h3>Prototype</h3>
+          <p>A clickable version of your tool, tested by your real staff on their real phones.</p>
+        </div>
+        <div class="st" data-tip="The building bit. Mostly coffee, AI and arguing about button colours.">
+          <span class="num">4</span>
+          <span class="when">A few weeks</span>
+          <h3>Build &amp; go live</h3>
+          <p>Built around your workflow, with screens simple enough to pass our 3-button test.</p>
+        </div>
+        <div class="st" data-tip="We stick around. Like a good neighbour. With server access.">
+          <span class="num">5</span>
+          <span class="when">Monthly</span>
+          <h3>Care plan</h3>
+          <p>Hosting, fixes and small upgrades, so the tool grows with your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="simple">
+    <div class="wrap">
+      <div class="shx">
+      <div class="sh rv {{ rv.simple }}" data-rv="simple">
+        <span class="eyebrow">Simple by design</span>
+        <h2>If it needs a manual, <em>we built it wrong.</em></h2>
+        <p>Our proof: MaxWorkManager, a maintenance app we built around how a hospital and education campus already worked.</p>
+      </div>
+      <div class="scene rv {{ rv.simple }} {{ mis.simple }}" ref="{{ setScene }}" data-scene="simple" data-tip="Fixing an AC with a wrench and pure confidence. Mostly confidence.">
+        <svg viewBox="0 0 360 240" role="img" aria-label="MaxBot in a hard hat fixing an air conditioner with a wrench">
+          <rect class="flr" x="0" y="212" width="360" height="28"></rect>
+          <rect x="180" y="90" width="152" height="10" rx="5" fill="url(#mbAOtop)" opacity=".8"></rect>
+  <rect x="322" y="38" width="12" height="50" rx="3" fill="#14134a"></rect>
+  <path d="M325 44q4 10 0 20t4 18" stroke="#ff6b45" stroke-width="1.4" fill="none"></path><path d="M330 46q-3 12 0 22" stroke="#4fe0a6" stroke-width="1.4" fill="none"></path>
+  <rect x="176" y="34" width="150" height="58" rx="12" fill="url(#mbCeramicV)" stroke="#b9b8e6" stroke-width="2.5"></rect>
+  <path d="M188 36.6h126" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"></path>
+  <path d="M190 43h100M190 47h100M190 51h100" stroke="#c9c7e8" stroke-width="1.6" stroke-linecap="round"></path>
+  <rect x="190" y="55" width="24" height="5" rx="2" fill="url(#mbMetal)"></rect><circle cx="194" cy="57.5" r=".9" fill="#26245a"></circle><circle cx="210" cy="57.5" r=".9" fill="#26245a"></circle>
+  <rect x="290" y="54" width="26" height="7" rx="2" fill="#14134a"></rect><rect x="293" y="56" width="10" height="3" rx="1" fill="#4fe0a6" opacity=".85"></rect>
+  <circle cx="310" cy="46" r="6.5" fill="url(#mbGlowG)"></circle><circle class="twk" cx="310" cy="46" r="3.4" fill="#4fe0a6"></circle><circle cx="309" cy="45" r="1" fill="#ffffff"></circle>
+  <rect x="184" y="66" width="138" height="20" rx="5" fill="#26235f"></rect>
+  <rect x="187" y="68.4" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="71.2" width="132" height="1" fill="#8a88c4"></rect>
+  <rect x="187" y="74.6" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="77.4" width="132" height="1" fill="#8a88c4"></rect>
+  <rect x="187" y="80.8" width="132" height="3.4" rx="1.7" fill="#eceaff"></rect><rect x="187" y="83.6" width="132" height="1" fill="#8a88c4"></rect>
+  <g class="sidep"><rect x="322" y="38" width="12" height="50" rx="4" fill="url(#mbCeramicV)" stroke="#b9b8e6" stroke-width="1.6"></rect><path d="M325.5 48v30" stroke="#c9c7e8" stroke-width="1.2" stroke-linecap="round"></path><circle cx="328" cy="42.5" r="1.2" fill="url(#mbBall)"></circle><circle cx="328" cy="83.5" r="1.2" fill="url(#mbBall)"></circle></g>
+  <g class="air"><path d="M208 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M240 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path><path d="M272 104q6 8 0 16t0 16" fill="none" stroke="#cfc8ff" stroke-width="2.5" stroke-linecap="round"></path></g>
+  <g class="sparks"><path d="M318 100l6-10 2 8 8-4-6 10z" fill="#ffc53d"></path><path d="M298 104l-6-8 8 2z" fill="#ffc53d"></path><path d="M332 112l8 2-6 4z" fill="#ffc53d"></path></g>
+  <ellipse cx="265" cy="212" rx="31" ry="3" fill="url(#mbCast)"></ellipse>
+  <path d="M240 194L236 182H286L290 194Z" fill="#7d1d22"></path>
+  <rect x="244" y="186" width="42" height="7" rx="1.5" fill="url(#mbMetalV)"></rect>
+  <rect x="250" y="178" width="3.4" height="9" rx="1.3" fill="#ffc53d"></rect><rect x="256" y="180" width="3.4" height="7" rx="1.3" fill="#4fe0a6"></rect>
+  <path d="M267 187l3-9M273 187l-1.6-9" stroke="#b9b8e6" stroke-width="1.8" stroke-linecap="round"></path>
+  <rect x="240" y="193" width="50" height="19" rx="3" fill="url(#mbTool)"></rect>
+  <rect x="242" y="194.4" width="46" height="1.4" rx=".7" fill="#ffffff" opacity=".5"></rect>
+  <rect x="262" y="196" width="6" height="4" rx="1" fill="url(#mbMetal)"></rect>
+  <path d="M242 205h46" stroke="#7d1d22" stroke-width="1"></path>
+          <g transform="translate(70 62)"><ellipse class="csh" cx="60" cy="149.5" rx="36" ry="5" fill="url(#mbCast)"></ellipse><g class="botg">
+            <g class="arm-l o-tr"><path d="M28.8 92L29.8 111A4.3 4.3 0 0 0 38.4 111L39.2 92A5.2 5.2 0 0 0 28.8 92Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M29.5 91.2L30.4 110.2A3 3 0 0 0 36.4 110.2L37.1 91.2A3.8 3.8 0 0 0 29.5 91.2Z" fill="#4c42e8"></path><path d="M38.1 93.5L37.4 109.5" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M30.5 93.2L31.4 109.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M29.8 103L38.2 103" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M29.9 104.4L37.9 104.4" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M32.8 106.9L21.5 110.8A3.8 3.8 0 0 0 23.6 118.1L35.3 115.1A4.3 4.3 0 0 0 32.8 106.9Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M32.5 107.4L21.1 111.2A2.5 2.5 0 0 0 22.6 116L34.2 113A2.9 2.9 0 0 0 32.5 107.4Z" fill="#4c42e8"></path><path d="M33.5 114.5L24.8 116.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M32.2 108.8L23.1 112" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M21.9 110.8L24 117.9" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="34.1" cy="111" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="34.1" cy="111" r="2.1" fill="#26245a"></circle><circle cx="33.5" cy="110.4" r=".7" fill="#d2ccff"></circle><circle cx="21.6" cy="114.7" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="21.6" cy="114.7" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#xm-hand" transform="translate(16 118) rotate(148.7) scale(1 -1)"></use><ellipse cx="13.8" cy="115.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
+            <use href="#xm-bot" width="120" height="150"></use>
+            <use href="#xm-hardhat"></use><use href="#xm-techkit"></use>
+            <g class="arm-r o-bl a-twist"><path d="M89.2 96.1L103.6 83.6A4.3 4.3 0 0 0 98.2 76.8L82.8 87.9A5.2 5.2 0 0 0 89.2 96.1Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M87.7 94.2L102.1 81.8A3 3 0 0 0 98.3 77.1L82.9 88.2A3.8 3.8 0 0 0 87.7 94.2Z" fill="#4c42e8"></path><path d="M89.7 94.3L101.8 83.7" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M84.8 88.5L98.3 78.8" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M97.2 88.4L92 81.9" stroke="#16115c" stroke-width="1.6" stroke-linecap="round"></path><path d="M98.2 87.4L93.2 81.2" stroke="#ff6b45" stroke-width="0.9" stroke-linecap="round"></path><path d="M109.2 65.3L123 40.4" stroke="#4a478f" stroke-width="5.6" stroke-linecap="round"></path><path d="M109.2 65.3L123 40.4" stroke="#b9b8e6" stroke-width="4.2" stroke-linecap="round"></path><path d="M108.3 64.9L122.1 39.9" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".85"></path><path d="M104.7 82.3L112.5 67.2A3.8 3.8 0 0 0 105.8 63.5L97.1 78.1A4.3 4.3 0 0 0 104.7 82.3Z" fill="#241b9a" stroke="#15105e" stroke-width=".7"></path><path d="M102.7 80.8L110.6 65.8A2.5 2.5 0 0 0 106.3 63.3L97.7 78A2.9 2.9 0 0 0 102.7 80.8Z" fill="#4c42e8"></path><path d="M104.4 80.5L110.9 68" stroke="#120d52" stroke-width="1.3" stroke-linecap="round" opacity=".55"></path><path d="M99.2 77.9L106.6 65.3" stroke="#d2ccff" stroke-width="1.5" stroke-linecap="round" opacity=".8"></path><path d="M112.1 67.6L105.7 64" stroke="#16115c" stroke-width="2" stroke-linecap="round"></path><circle cx="100.9" cy="80.2" r="5.3" fill="url(#mbBall)" stroke="#26245a" stroke-width=".8"></circle><circle cx="100.9" cy="80.2" r="2.1" fill="#26245a"></circle><circle cx="100.3" cy="79.6" r=".7" fill="#d2ccff"></circle><circle cx="123" cy="40.4" r="5.4" fill="url(#mbCuff)" stroke="#8a2a12" stroke-width=".7"></circle><circle cx="123" cy="40.4" r="2.4" fill="none" stroke="#8a2a12" stroke-width=".7" opacity=".6"></circle><use href="#pr-wrench" transform="translate(122 30) scale(.78)"></use><use href="#xm-hand" transform="translate(124 34) rotate(-81.4)"></use><ellipse cx="121.8" cy="31.4" rx="2" ry="1.1" fill="#ffffff" opacity=".6"></ellipse></g>
+            <g class="dizzy"><use href="#xm-dizzy"></use></g>
+          </g></g>
+        </svg>
+        <p class="cap"><b>Start. Photo. Done.</b> The wrench is just for show.</p>
+      </div>
+      </div>
+      <div class="case rv {{ rv.case }}" data-rv="case">
+        <div class="card hov stg s1" data-tip="Our own product. We eat our own cooking. It’s delicious.">
+          <span class="eyebrow">Case study · MaxWorkManager</span>
+          <h3>Built around <em>their</em> workflow. Not ours.</h3>
+          <p class="lead">They ran maintenance on a WhatsApp group. So we kept what worked and fixed what didn’t. The app speaks their language:</p>
+          <ul class="fits">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Their areas: wards, blocks, hostels, offices</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9"></path></svg>Their departments, with heads who assign their own team</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 9v6M14 9v6"></path></svg>Their reality: jobs on hold for spare parts and approvals</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M19 10a7 7 0 0 1-14 0M12 17v5"></path></svg>Report by QR, photo or voice note in under a minute</li>
+          </ul>
+          <div class="rules">
+            <div class="rule stg s2" data-tip="We counted. Then we counted again. Still three."><b>3</b><span>buttons for technicians: Start, Photo, Done</span></div>
+            <div class="rule stg s3" data-tip="Faster than finding the right WhatsApp group. Much faster."><b>&lt; 1 min</b><span>to report a fault, no typing needed</span></div>
+          </div>
+        </div>
+        <div class="card hov stg s2" data-tip="A real job, start to finish. No ‘any update??’ was sent. Historic.">
+          <span class="eyebrow">One job, the <span class="xm-b">xuMax</span> way</span>
+          <h3>#2041 · AC not cooling</h3>
+          <p class="lead">Room 12 · Ward 3 · HVAC</p>
+          <ol class="tl">
+            <li class="stg s1"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><path d="M14 14h3v3h-3z"></path></svg></span><div>Reported by QR<small>With a photo</small></div><time>9:02</time></li>
+            <li class="stg s2"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"></path></svg></span><div>Assigned to Ryan<small>By the HVAC head</small></div><time>9:04</time></li>
+            <li class="stg s3"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg></span><div>Started<small>Ward notified</small></div><time>9:15</time></li>
+            <li class="stg s4"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span><div>Photo added<small>Proof of work</small></div><time>9:48</time></li>
+            <li class="ok stg s5"><span class="d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div>Closed<small>Within the deadline</small></div><time>9:51</time></li>
+          </ol>
+          <div class="big-ok stg s6">Fixed in 49 minutes. Fully recorded.</div>
         </div>
       </div>
     </div>
@@ -2967,7 +2543,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
       <div><p style="color:#f5f4ff;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600">Easy custom-built AI tools for small and medium businesses.</p><p>© 2026 xuMax interActive</p></div>
     </div>
     <nav aria-label="Footer">
-      <a href="#problems">Problems</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#why">Why xuMax</a><a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#problems">Problems</a><a href="#how">How it works</a><a href="#why">Why xuMax</a><a href="#contact">Contact</a>
     </nav>
     <div class="ft-more">
       <div><b>Tools we build</b><nav aria-label="Services"><a href="/services/maintenance-management-software/">Maintenance software</a><a href="/services/restaurant-ordering-app/">Restaurant ordering</a><a href="/services/hotel-housekeeping-app/">Hotel housekeeping</a><a href="/services/clinic-appointment-app/">Clinic booking</a><a href="/services/school-admissions-software/">School admissions</a><a href="/services/factory-downtime-tracker/">Factory downtime</a><a href="/services/sales-order-app/">Sales order app</a><a href="/services/gym-member-app/">Gym member app</a><a href="/services/websites-and-reels/">Websites &amp; reels</a><a href="/services/custom-business-software/">Custom software</a></nav></div>
@@ -3344,7 +2920,7 @@ class Component extends DCLogic {
       ['mam', 'mAm', 'MaxAppointmentManager', 'Clinics & doctors', '#2bb3a0', '#0c6e62', '#2bb3a0']
     ];
     // trace each app icon onto a small canvas and keep the lit pixels
-    const CW = 128;
+    const CW = 192;
     const sample = (a) => new Promise((res) => {
       const c = document.createElement('canvas'); c.width = c.height = CW;
       const x = c.getContext('2d');
@@ -3356,9 +2932,9 @@ class Component extends DCLogic {
       const sym = document.getElementById('pji-' + a[0]);
       if (!sym) { done(); return; }
       const img = new Image();
-      img.onload = () => { try { x.drawImage(img, 2, 2, 124, 124); } catch (e) { /* empty logo */ } done(); };
+      img.onload = () => { try { x.drawImage(img, 3, 3, 186, 186); } catch (e) { /* empty logo */ } done(); };
       img.onerror = done;
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="124" height="124" viewBox="0 0 48 48" color="#ffffff" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' + sym.innerHTML + '</svg>');
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="186" height="186" viewBox="0 0 48 48" color="#ffffff" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' + sym.innerHTML + '</svg>');
     });
     Promise.all(APPS.map(sample)).then((sets) => {
       if (!this.pjCv || this.pj3 || this.lite) return;
@@ -3384,18 +2960,18 @@ class Component extends DCLogic {
     let RX = R, RZ = R;
     const orbit = new T.Mesh(new T.TorusGeometry(R, 0.01, 8, 220), new T.MeshBasicMaterial({ color: 0x8f86ff, transparent: true, opacity: 0.16 }));
     orbit.rotation.x = Math.PI / 2; scene.add(orbit);
-    const DN = 420, dpos = new Float32Array(DN * 3);
+    const DN = 900, dpos = new Float32Array(DN * 3);
     for (let i = 0; i < DN; i++) {
       const r = 5 + Math.random() * 9, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
       dpos[i * 3] = r * Math.sin(p) * Math.cos(t); dpos[i * 3 + 1] = r * Math.cos(p) * 0.6; dpos[i * 3 + 2] = r * Math.sin(p) * Math.sin(t) - 3;
     }
     const dustG = new T.BufferGeometry(); dustG.setAttribute('position', new T.BufferAttribute(dpos, 3));
-    const dust = new T.Points(dustG, new T.PointsMaterial({ color: 0xc3bdff, size: 0.045, transparent: true, opacity: 0.6, depthWrite: false }));
+    const dust = new T.Points(dustG, new T.PointsMaterial({ color: 0xc3bdff, size: 0.032, transparent: true, opacity: 0.6, depthWrite: false }));
     scene.add(dust);
 
     // ---- particles. kinds: 0 logo (+ its halo), 1 orb shell, 2 the X, 3 feed stream
     const small = (stage.clientWidth || 800) < 640;
-    const PER = small ? 620 : 950, SHELL = small ? 380 : 620, XN = small ? 1100 : 1700, FEED = small ? 60 : 110, NA = APPS.length;
+    const PER = small ? 1150 : 2100, SHELL = small ? 650 : 1150, XN = small ? 1900 : 3300, FEED = small ? 90 : 170, NA = APPS.length;
     const M = NA * (PER + 1) + SHELL + XN + NA * FEED;
     const P = new Float32Array(M * 3), COL = new Float32Array(M * 3), SZ = new Float32Array(M), AL = new Float32Array(M);
     const kind = new Uint8Array(M), own = new Int16Array(M), LX = new Float32Array(M), LY = new Float32Array(M), LZ = new Float32Array(M), PH = new Float32Array(M);
@@ -3420,7 +2996,7 @@ class Component extends DCLogic {
         LX[j] = (px - CW / 2) * LS; LY[j] = -(py - CW / 2) * LS;
         const f = Math.min(1, py / CW) * 0.95, lift = Math.random() * 0.22, sparkle = Math.random() < 0.1 ? 0.55 : 0;
         for (let c = 0; c < 3; c++) { let v = l.c1[c] + (l.c2[c] - l.c1[c]) * f; v += (1 - v) * (lift + sparkle); BC[j * 3 + c] = v; }
-        BS[j] = (0.045 + Math.random() * 0.035) * (sparkle ? 1.3 : 1); AL[j] = 0.75 + Math.random() * 0.25;
+        BS[j] = (0.03 + Math.random() * 0.024) * (sparkle ? 1.35 : 1); AL[j] = 0.78 + Math.random() * 0.22;
         PH[j] = Math.random() * Math.PI * 2; DL[j] = 0.6 * Math.pow(Math.random(), 1.4);
         setCoreSwirl(j, 0.3, 1.35); A[j] = 1;
       }
@@ -3434,7 +3010,7 @@ class Component extends DCLogic {
       kind[j] = 1; own[j] = -1; setCoreSwirl(j, 1.5, 1.85); PH[j] = Math.random() * Math.PI * 2;
       const w = Math.random();
       BC[j * 3] = 1; BC[j * 3 + 1] = 0.55 + w * 0.3; BC[j * 3 + 2] = 0.35 + w * 0.35;
-      BS[j] = 0.034 + Math.random() * 0.036; AL[j] = 0.55 + Math.random() * 0.4; A[j] = 1;
+      BS[j] = 0.024 + Math.random() * 0.026; AL[j] = 0.55 + Math.random() * 0.4; A[j] = 1;
     }
     // the X: two bold strokes with round ends, given a round, tube-like depth
     {
@@ -3457,7 +3033,7 @@ class Component extends DCLogic {
         const w = Math.random(), edge = dd / HW, sparkle = Math.random() < 0.08 ? 0.6 : 0;
         BC[j * 3] = 1; BC[j * 3 + 1] = 0.42 + w * 0.22 + (1 - edge) * 0.12; BC[j * 3 + 2] = 0.24 + w * 0.2;
         for (let c = 0; c < 3; c++) BC[j * 3 + c] += (1 - BC[j * 3 + c]) * sparkle;
-        BS[j] = (0.05 + Math.random() * 0.035) * (sparkle ? 1.3 : 1); AL[j] = 0.7 + Math.random() * 0.3; PH[j] = Math.random() * Math.PI * 2; A[j] = 1;
+        BS[j] = (0.034 + Math.random() * 0.026) * (sparkle ? 1.35 : 1); AL[j] = 0.72 + Math.random() * 0.28; PH[j] = Math.random() * Math.PI * 2; A[j] = 1;
       }
     }
     // the feed: streams of particles flowing from the core out to every logo
@@ -3473,7 +3049,7 @@ class Component extends DCLogic {
     L.forEach((l, i) => {
       for (let n = 0; n < FEED; n++, j++) {
         kind[j] = 3; own[j] = i; PH[j] = Math.random() * Math.PI * 2;
-        BS[j] = 0.055 + Math.random() * 0.04; AL[j] = 0.8 + Math.random() * 0.2; A[j] = 0;
+        BS[j] = 0.04 + Math.random() * 0.03; AL[j] = 0.8 + Math.random() * 0.2; A[j] = 0;
         resetFeed(j, true);
       }
     });
@@ -4898,7 +4474,7 @@ class Component extends DCLogic {
     const costumeName = CN[costume];
     const costumeHint = s.toolSel ? 'Now working on: ' + s.toolSel + '.' : 'Pick a tool card and I’ll change jobs.';
     const mis = {};
-    ['problems', 'how', 'simple', 'tools', 'why', 'addons', 'contact'].forEach((id) => { mis[id] = s.mis[id] ? 'oops m-' + s.mis[id] : ''; });
+    ['problems', 'how', 'simple', 'why', 'addons', 'contact'].forEach((id) => { mis[id] = s.mis[id] ? 'oops m-' + s.mis[id] : ''; });
     const B = this.bizData();
     const bz = B[s.biz];
     const biz = bz ? { quip: bz.q, fix: bz.f } : null;
@@ -4916,7 +4492,7 @@ class Component extends DCLogic {
     };
 
     const all = !!s.seen.all;
-    const ids = ['play', 'problems', 'pcards', 'how', 'simple', 'case', 'tools', 'projects', 'pjs', 'why', 'cmp', 'exp', 'addons', 'adds', 'cta'];
+    const ids = ['projects', 'pjs', 'problems', 'play', 'pcards', 'how', 'simple', 'case', 'why', 'cmp', 'exp', 'addons', 'adds', 'cta'];
     const rv = {};
     ids.forEach((id) => { rv[id] = all || s.seen[id] ? 'in' : ''; });
 

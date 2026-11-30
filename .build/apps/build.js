@@ -40,11 +40,11 @@ const IC = {
 
 const CSS = `
 :root{color-scheme:dark;--ink:#05052a;--navy:#0b0a44;--card:#0d0c4c;--card2:#12105a;--line:rgba(160,150,255,.18);--line2:rgba(160,150,255,.32);--fg:#f5f4ff;--mut:#b9b8e6;--ok:#4fe0a6;--warn:#ffc53d;--bad:#ff6b81;--or:#ff6b45;--ease:cubic-bezier(.22,1,.36,1);--back:cubic-bezier(.34,1.56,.64,1);--r:24px;
-  --pjt:var(--pjc);--chipc:color-mix(in srgb,var(--pjc) 55%,#fff);--em2:color-mix(in srgb,var(--pjc) 45%,#fff);--num2:#bfe0ff;--glow2:rgba(99,64,255,.28);--hdbg:rgba(5,5,42,.72);--demo1:rgba(18,16,90,.92);--demo2:rgba(9,8,56,.92);--cta1:#17147a;--cta2:#0b0a44;--mbarbg:rgba(11,10,68,.9);--toastbg:#fff;--toastfg:#0b0a44;--bubble:rgba(255,255,255,.1);--navbg:#0b0a44;--shot:#0d0c4c}
+  --pjt:var(--pjtd,var(--pjc));--chipc:color-mix(in srgb,var(--pjc) 55%,#fff);--em2:color-mix(in srgb,var(--pjc) 45%,#fff);--num2:#bfe0ff;--glow2:rgba(99,64,255,.28);--hdbg:rgba(5,5,42,.72);--demo1:rgba(18,16,90,.92);--demo2:rgba(9,8,56,.92);--cta1:#17147a;--cta2:#0b0a44;--mbarbg:rgba(11,10,68,.9);--toastbg:#fff;--toastfg:#0b0a44;--bubble:rgba(255,255,255,.1);--navbg:#0b0a44;--shot:#0d0c4c}
 :root[data-theme="light"]{color-scheme:light;--ink:#f6f5ff;--navy:#ffffff;--card:#ffffff;--card2:#fbfaff;--line:rgba(60,50,160,.13);--line2:rgba(60,50,160,.26);--fg:#14123d;--mut:#55547f;--ok:#0c9a6a;--warn:#b87400;--bad:#d63a41;
-  --pjt:color-mix(in srgb,var(--pjc) 62%,#000);--chipc:color-mix(in srgb,var(--pjc) 58%,#000);--em2:color-mix(in srgb,var(--pjc) 55%,#000);--num2:var(--pjd);--glow2:rgba(99,64,255,.12);--hdbg:rgba(246,245,255,.82);--demo1:#ffffff;--demo2:#f4f3ff;--cta1:#efedff;--cta2:#fbfaff;--mbarbg:rgba(255,255,255,.92);--toastbg:#14123d;--toastfg:#fff;--bubble:#ecebfa;--navbg:#ffffff;--shot:#f1f0fb}
+  --pjt:var(--pjtl,color-mix(in srgb,var(--pjc) 62%,#000));--chipc:color-mix(in srgb,var(--pjc) 58%,#000);--em2:color-mix(in srgb,var(--pjc) 55%,#000);--num2:var(--pjd);--glow2:rgba(99,64,255,.12);--hdbg:rgba(246,245,255,.82);--demo1:#ffffff;--demo2:#f4f3ff;--cta1:#efedff;--cta2:#fbfaff;--mbarbg:rgba(255,255,255,.92);--toastbg:#14123d;--toastfg:#fff;--bubble:#ecebfa;--navbg:#ffffff;--shot:#f1f0fb}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--ink:#f6f5ff;--navy:#ffffff;--card:#ffffff;--card2:#fbfaff;--line:rgba(60,50,160,.13);--line2:rgba(60,50,160,.26);--fg:#14123d;--mut:#55547f;--ok:#0c9a6a;--warn:#b87400;--bad:#d63a41;
-  --pjt:color-mix(in srgb,var(--pjc) 62%,#000);--chipc:color-mix(in srgb,var(--pjc) 58%,#000);--em2:color-mix(in srgb,var(--pjc) 55%,#000);--num2:var(--pjd);--glow2:rgba(99,64,255,.12);--hdbg:rgba(246,245,255,.82);--demo1:#ffffff;--demo2:#f4f3ff;--cta1:#efedff;--cta2:#fbfaff;--mbarbg:rgba(255,255,255,.92);--toastbg:#14123d;--toastfg:#fff;--bubble:#ecebfa;--navbg:#ffffff;--shot:#f1f0fb}}
+  --pjt:var(--pjtl,color-mix(in srgb,var(--pjc) 62%,#000));--chipc:color-mix(in srgb,var(--pjc) 58%,#000);--em2:color-mix(in srgb,var(--pjc) 55%,#000);--num2:var(--pjd);--glow2:rgba(99,64,255,.12);--hdbg:rgba(246,245,255,.82);--demo1:#ffffff;--demo2:#f4f3ff;--cta1:#efedff;--cta2:#fbfaff;--mbarbg:rgba(255,255,255,.92);--toastbg:#14123d;--toastfg:#fff;--bubble:#ecebfa;--navbg:#ffffff;--shot:#f1f0fb}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:radial-gradient(1100px 620px at 85% -8%,color-mix(in srgb,var(--pjc) 26%,transparent),transparent 62%),radial-gradient(900px 560px at -12% 18%,var(--glow2),transparent 62%),var(--ink);background-repeat:no-repeat;color:var(--fg);font:600 16.5px/1.6 Nunito,ui-rounded,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -373,7 +373,7 @@ function render(a) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800;900&display=swap">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>:root{--pjc:${a.c};--pjd:${a.d};--on:${a.on}}${CSS}${demo.css}${a.css || ''}</style>
+<style>:root{--pjc:${a.c};--pjd:${a.d};--on:${a.on}${a.t ? ';--pjtd:' + a.t : ''}${a.tl ? ';--pjtl:' + a.tl : ''}}${CSS}${demo.css}${a.css || ''}</style>
 </head>
 <body>
 <header class="hd"><div class="wrap">

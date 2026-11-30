@@ -1,7 +1,7 @@
 // MaxPerts demo, following the product spec: one app, two modes, Urdu or English.
 // Hirer: trade → problem tile → budget → offers (best match, ETA) → live tracking with SOS → start code → rate with tags.
 // MaxPert: CNIC scan → selfie match → under review → online → job request with a 60-second timer (accept / counter / skip).
-// Colours follow the app's own visual system: teal #0F766E, amber #F59E0B, off-white #F8FAF9.
+// Colours follow the app's own visual system: dark green #166534, amber #F59E0B, off-white #F8FAF9.
 module.exports = {
   html: `
 <div class="mx-top">
@@ -12,7 +12,7 @@ module.exports = {
   css: `
 .mx-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px}
 .mx-seg{display:flex;gap:6px}
-.ph{--t:#0F766E;--t2:#14a394;--tl:#e1f2ef;--am:#F59E0B;--ok:#16A34A;--al:#DC2626;position:relative;width:100%;max-width:330px;height:590px;margin:0 auto;border-radius:42px;background:#F8FAF9;border:9px solid #1b1868;box-shadow:0 30px 60px -30px #000;overflow:hidden;display:flex;flex-direction:column;color:#10302c}
+.ph{--t:#166534;--t2:#1f9d55;--tl:#e3f2e8;--am:#F59E0B;--ok:#16A34A;--al:#DC2626;position:relative;width:100%;max-width:330px;height:590px;margin:0 auto;border-radius:42px;background:#F8FAF9;border:9px solid #1b1868;box-shadow:0 30px 60px -30px #000;overflow:hidden;display:flex;flex-direction:column;color:#12301f}
 .ph-notch{position:absolute;top:7px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:14px;background:#1b1868;z-index:3}
 .ph-bar{padding:36px 18px 11px;background:linear-gradient(160deg,var(--t2),var(--t));color:#fff;display:flex;flex-direction:column;gap:2px}
 .ph-logo{font-family:Fredoka,sans-serif;font-weight:600;font-size:13px;opacity:.85}
@@ -22,27 +22,27 @@ module.exports = {
 .ph[dir=rtl] .ph-scr,.ph[dir=rtl] .ph-title{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif;line-height:1.9}
 .ph[dir=rtl] .ph-title{font-size:18px}
 .mx-trades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.mx-trade{border:0;border-radius:16px;background:#fff;box-shadow:0 6px 16px -10px rgba(15,118,110,.45);padding:13px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-weight:900;font-size:12px;color:#10302c;min-height:88px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.mx-trade{border:0;border-radius:16px;background:#fff;box-shadow:0 6px 16px -10px rgba(22,101,52,.45);padding:13px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-weight:900;font-size:12px;color:#12301f;min-height:88px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .mx-trade:hover{transform:translateY(-3px)}
 .mx-trade i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tl);color:var(--t)}
 .mx-trade svg{width:24px;height:24px}
-.mx-map{position:relative;border-radius:16px;overflow:hidden;background:#dcebe7}
+.mx-map{position:relative;border-radius:16px;overflow:hidden;background:#dcebe1}
 .mx-map svg{display:block;width:100%;height:auto}
-.mx-card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 16px -12px rgba(16,48,44,.45);display:flex;flex-direction:column;gap:6px}
+.mx-card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 16px -12px rgba(18,48,31,.45);display:flex;flex-direction:column;gap:6px}
 .mx-card h4{margin:0;font-size:15px;font-weight:900}
-.mx-mut{color:#58736f;font-size:12.5px;font-weight:800}
+.mx-mut{color:#587364;font-size:12.5px;font-weight:800}
 .mx-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mx-presets{display:flex;flex-wrap:wrap;gap:6px}
-.mx-pre{border:1.5px solid #c5ddd8;background:#fff;border-radius:999px;padding:5px 11px;font-weight:800;font-size:12.5px;color:#10302c;cursor:pointer}
+.mx-pre{border:1.5px solid #c8ddd0;background:#fff;border-radius:999px;padding:5px 11px;font-weight:800;font-size:12.5px;color:#12301f;cursor:pointer}
 .mx-pre.on{border-color:var(--t);background:var(--tl);color:var(--t)}
-.mx-price{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 16px -12px rgba(16,48,44,.45)}
+.mx-price{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 16px -12px rgba(18,48,31,.45)}
 .mx-price b{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;direction:ltr}
 .mx-pm{width:40px;height:40px;border-radius:12px;border:0;background:var(--tl);color:var(--t);font-size:22px;font-weight:900;cursor:pointer}
 .mx-go{border:0;border-radius:999px;padding:13px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(145deg,var(--t2),var(--t));box-shadow:0 12px 24px -14px var(--t);cursor:pointer;min-height:48px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s}
 .mx-go:hover{transform:translateY(-1px)}
 .mx-go:disabled{opacity:.45;cursor:default;transform:none}
 .mx-go.alt{background:var(--tl);color:var(--t);box-shadow:none}
-.mx-go.ghost{background:#eef1f0;color:#58736f;box-shadow:none}
+.mx-go.ghost{background:#eef1f0;color:#587364;box-shadow:none}
 .mx-go.sm{padding:8px 12px;font-size:13px;min-height:38px}
 .mx-offer{animation:mxIn .5s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes mxIn{from{opacity:0;translate:0 16px;scale:.96}}
@@ -52,8 +52,8 @@ module.exports = {
 .mx-amt{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;direction:ltr;white-space:nowrap}
 .mx-amt.up{color:#b45309}
 .mx-eta{color:#b45309;font-weight:900;direction:ltr;white-space:nowrap}
-.mx-wait{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#58736f}
-.mx-wait::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid #c5ddd8;border-top-color:var(--t);animation:mxSpin .8s linear infinite}
+.mx-wait{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#587364}
+.mx-wait::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid #c8ddd0;border-top-color:var(--t);animation:mxSpin .8s linear infinite}
 @keyframes mxSpin{to{rotate:1turn}}
 .mx-code{display:flex;justify-content:center;gap:8px;direction:ltr}
 .mx-code b{width:42px;height:50px;border-radius:12px;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:26px;background:var(--tl);color:var(--t)}
@@ -62,24 +62,24 @@ module.exports = {
 .mx-star svg{width:32px;height:32px;fill:#dde6e4;transition:fill .2s,scale .3s cubic-bezier(.34,1.56,.64,1)}
 .mx-star.on svg{fill:var(--am);scale:1.08}
 .mx-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.mx-step{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 16px -12px rgba(16,48,44,.45)}
+.mx-step{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 16px -12px rgba(18,48,31,.45)}
 .mx-step .ic{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--tl);color:var(--t);font-weight:900}
 .mx-step.ok .ic{background:var(--ok);color:#fff}
 .mx-step.wait .ic{background:#fef3c7;color:#b45309}
 .mx-step .tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .mx-step .tx b{font-size:14px}
-.mx-scan{position:relative;height:84px;border-radius:14px;background:linear-gradient(135deg,#0F766E,#5fd0c2);overflow:hidden;color:#fff;padding:10px 12px;font-size:11px;font-weight:800;direction:ltr;text-align:left}
+.mx-scan{position:relative;height:84px;border-radius:14px;background:linear-gradient(135deg,#166534,#6fdc9c);overflow:hidden;color:#fff;padding:10px 12px;font-size:11px;font-weight:800;direction:ltr;text-align:left}
 .mx-scan::after{content:"";position:absolute;left:0;right:0;height:3px;top:0;background:#F59E0B;box-shadow:0 0 12px 3px #F59E0B;animation:mxScan 1s ease-in-out infinite alternate}
 @keyframes mxScan{to{top:calc(100% - 3px)}}
-.mx-toggle{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 16px -12px rgba(16,48,44,.45);cursor:pointer;border:0;width:100%;font-weight:900;font-size:16px;color:#10302c}
-.mx-sw{width:60px;height:34px;border-radius:999px;background:#c5ddd8;position:relative;transition:background .3s;direction:ltr}
+.mx-toggle{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 16px -12px rgba(18,48,31,.45);cursor:pointer;border:0;width:100%;font-weight:900;font-size:16px;color:#12301f}
+.mx-sw{width:60px;height:34px;border-radius:999px;background:#c8ddd0;position:relative;transition:background .3s;direction:ltr}
 .mx-sw::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:translate .35s cubic-bezier(.34,1.56,.64,1)}
 .mx-toggle.on .mx-sw{background:var(--am)}
 .mx-toggle.on .mx-sw::after{translate:26px 0}
 .mx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mx-kpi{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;box-shadow:0 6px 16px -12px rgba(16,48,44,.45)}
+.mx-kpi{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;box-shadow:0 6px 16px -12px rgba(18,48,31,.45)}
 .mx-kpi b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;direction:ltr}
-.mx-kpi span{font-size:11px;font-weight:800;color:#58736f}
+.mx-kpi span{font-size:11px;font-weight:800;color:#587364}
 .mx-timer{font-family:Fredoka,sans-serif;font-weight:600;font-size:14px;color:#b45309;direction:ltr}
 .mx-tbar{height:5px;border-radius:5px;background:#eef1f0;overflow:hidden}
 .mx-tbar i{display:block;height:100%;background:var(--am);transition:width 1s linear}
@@ -147,7 +147,7 @@ module.exports = {
       var h = '', tr = S.trade != null ? TR[S.trade] : null;
       if (S.scr === 'home') {
         title.textContent = t('hHome');
-        h = '<div class="mx-map"><svg viewBox="0 0 280 110" aria-hidden="true"><path d="M0 36H280M0 80H280M70 0V110M160 0V110M230 0V110" stroke="#fff" stroke-width="6"/><circle cx="140" cy="58" r="9" fill="#0F766E" stroke="#fff" stroke-width="3"/>' +
+        h = '<div class="mx-map"><svg viewBox="0 0 280 110" aria-hidden="true"><path d="M0 36H280M0 80H280M70 0V110M160 0V110M230 0V110" stroke="#fff" stroke-width="6"/><circle cx="140" cy="58" r="9" fill="#166534" stroke="#fff" stroke-width="3"/>' +
           [[52, 22], [214, 26], [196, 96], [96, 94], [250, 62]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6.5" fill="#F59E0B" stroke="#fff" stroke-width="2.5"/>'; }).join('') + '</svg></div>' +
           '<div class="mx-mut">● 5 ' + t('near') + '</div><div class="mx-trades">' +
           TR.map(function (x, i) { return '<button type="button" class="mx-trade" data-trade="' + i + '"><i>' + ic(x.ic) + '</i>' + L([x.en, x.ur]) + '</button>'; }).join('') + '</div>';
@@ -168,8 +168,8 @@ module.exports = {
       } else if (S.scr === 'track') {
         var pr = PROS[S.pick];
         title.textContent = S.started ? t('inJob') : S.arrived ? L(pr.n) + ' · ' + t('hArrived') : t('hTrack');
-        h = '<div class="mx-map"><svg viewBox="0 0 280 160" aria-hidden="true"><path d="M0 48H280M0 116H280M60 0V160M150 0V160M230 0V160" stroke="#fff" stroke-width="7"/><path class="mx-route" d="M40 146 C 60 116, 60 58, 150 48 S 250 86, 230 116" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>' +
-          '<g transform="translate(230 116)"><circle r="12" fill="#0F766E" stroke="#fff" stroke-width="3"/><path d="M-5 1 0-4l5 5M-3.5 0v5h7v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>' +
+        h = '<div class="mx-map"><svg viewBox="0 0 280 160" aria-hidden="true"><path d="M0 48H280M0 116H280M60 0V160M150 0V160M230 0V160" stroke="#fff" stroke-width="7"/><path class="mx-route" d="M40 146 C 60 116, 60 58, 150 48 S 250 86, 230 116" fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>' +
+          '<g transform="translate(230 116)"><circle r="12" fill="#166534" stroke="#fff" stroke-width="3"/><path d="M-5 1 0-4l5 5M-3.5 0v5h7v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>' +
           '<g class="mx-me"' + (S.arrived ? ' transform="translate(230 116)"' : '') + '><circle r="11" fill="#F59E0B" stroke="#fff" stroke-width="3"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">' + pr.n[0][0] + '</text></g></svg><button type="button" class="mx-sos" data-act="sos">' + t('sos') + '</button></div>' +
           '<div class="mx-card"><div class="mx-row"><div class="mx-who"><span class="mx-av">' + pr.n[0][0] + '</span><div><h4>' + L(pr.n) + ' · ★ ' + pr.r + '</h4><span class="mx-ver">✓ ' + t('ver') + '</span></div></div><span class="mx-amt">' + rs(S.price + pr.d) + '</span></div>' +
           (S.arrived ? '' : '<div class="mx-row"><span class="mx-mut">' + t('arriving') + '</span><b class="mx-eta mx-etat">' + pr.eta + ' ' + t('min') + '</b></div>') + '</div>';

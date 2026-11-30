@@ -61,8 +61,8 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
       <p class="mut rv" style="margin-top:14px">Women hirers can choose to see only MaxPerts with the Top and Police verified badges. Hirers sign in with Google and a phone OTP, and are rated by workers too.</p>`) +
     section('score', head('MaxPert Score', 'Ranked on quality and punctuality, not speed',
       'Rating on speed alone would push workers to rush jobs. The MaxPert Score blends what hirers think with what the app can measure.') +
-      `<div class="card rv"><div class="wbar" role="img" aria-label="MaxPert Score weights: hirer stars 60%, on-time arrival 15%, finished within estimate 15%, reliability 10%"><i style="--w:60%;--c:var(--pjc)"></i><i style="--w:15%;--c:#4fe0a6"></i><i style="--w:15%;--c:#ffc53d"></i><i style="--w:10%;--c:#ff9a78"></i></div>
-        <div class="wleg"><span><i style="--c:var(--pjc)"></i><b>60%</b> Hirer stars, last 50 jobs</span><span><i style="--c:#4fe0a6"></i><b>15%</b> On-time arrival (ETA + 10 min)</span><span><i style="--c:#ffc53d"></i><b>15%</b> Finished within the quoted time</span><span><i style="--c:#ff9a78"></i><b>10%</b> Reliability: no cancellations</span></div>
+      `<div class="card rv"><div class="wbar" role="img" aria-label="MaxPert Score weights: hirer stars 60%, on-time arrival 15%, finished within estimate 15%, reliability 10%"><i style="--w:60%;--c:var(--pjc)"></i><i style="--w:15%;--c:#4cc3ff"></i><i style="--w:15%;--c:#ffc53d"></i><i style="--w:10%;--c:#ff9a78"></i></div>
+        <div class="wleg"><span><i style="--c:var(--pjc)"></i><b>60%</b> Hirer stars, last 50 jobs</span><span><i style="--c:#4cc3ff"></i><b>15%</b> On-time arrival (ETA + 10 min)</span><span><i style="--c:#ffc53d"></i><b>15%</b> Finished within the quoted time</span><span><i style="--c:#ff9a78"></i><b>10%</b> Reliability: no cancellations</span></div>
         <p class="mut" style="margin-top:16px">Offers are sorted by a blend of Score, distance and price, never by price alone. New MaxPerts get a small boost for their first 10 jobs; a Score below 3.5 after 20 jobs triggers a coaching call, below 3.0 a suspension review.</p></div>`) +
     section('compare', head('Competition', 'Nobody owns the open, worker-first, live-tracked marketplace yet',
       'The leaders run managed, menu-priced services in the biggest cities. MaxPerts is the open alternative, starting where competition is thin.') +
@@ -232,7 +232,7 @@ module.exports = function ({ site, wa, mail, WA_IC, MAIL_IC }) {
 `;
 
   return {
-    key: 'mxp', code: 'mXp', name: 'MaxPerts', c: '#5aa8ff', d: '#2459d6', on: '#fff',
+    key: 'mxp', code: 'mXp', name: 'MaxPerts', c: '#1e9a52', d: '#0b5530', on: '#fff', t: '#6fdc9c',
     sector: 'Home services', category: 'LifestyleApplication', os: 'Android',
     badges: [['flag', 'Flagship'], ['', 'Coming to Android']],
     title: 'MaxPerts: verified plumbers, electricians and AC techs, minutes away | xuMax',

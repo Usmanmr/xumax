@@ -12,15 +12,15 @@ const mail = (subject, body) => 'mailto:' + site.email + '?subject=' + encodeURI
 
 // every Max app, in the order the homepage shows them (used for the cross-links at the foot of each page)
 const family = [
-  { key: 'mxp', code: 'mXp', name: 'MaxPerts', c: '#5aa8ff', d: '#2459d6', url: site.domain + '/mxp/' },
-  { key: 'mwm', code: 'mWm', name: 'MaxWorkManager', c: '#ff7a4f', d: '#d9481f', url: 'https://mwm.xumax.site' },
-  { key: 'mcm', code: 'mCm', name: 'MaxCampusManager', c: '#4fe0a6', d: '#0b8f63', url: site.domain + '/mcm/' },
-  { key: 'mhm', code: 'mHm', name: 'MaxHospitalManager', c: '#ff6b81', d: '#c22f4b', url: site.domain + '/mhm/' },
-  { key: 'mvm', code: 'mVm', name: 'MaxVehicleManager', c: '#a6e34f', d: '#5c9512', url: site.domain + '/mvm/' },
-  { key: 'myt', code: 'mYt', name: 'MaxYoutify', c: '#b06bff', d: '#5b2bd6', url: 'https://myt.xumax.site' },
+  { key: 'mxp', code: 'mXp', name: 'MaxPerts', c: '#1e9a52', d: '#0b5530', url: site.domain + '/mxp/' },
+  { key: 'mwm', code: 'mWm', name: 'MaxWorkManager', c: '#2e63e6', d: '#142f8c', url: 'https://mwm.xumax.site' },
+  { key: 'mcm', code: 'mCm', name: 'MaxCampusManager', c: '#4cc3ff', d: '#1784c7', url: site.domain + '/mcm/' },
+  { key: 'mhm', code: 'mHm', name: 'MaxHospitalManager', c: '#d42a3c', d: '#85101f', url: site.domain + '/mhm/' },
+  { key: 'mvm', code: 'mVm', name: 'MaxVehicleManager', c: '#62e3b1', d: '#13926a', url: site.domain + '/mvm/' },
+  { key: 'myt', code: 'mYt', name: 'MaxYoutify', c: '#b9835a', d: '#6f4528', url: 'https://myt.xumax.site' },
   { key: 'mft', code: 'mFt', name: 'MaxFamilyTree', c: '#ffc94f', d: '#d98a12', url: site.domain + '/mft/' },
   { key: 'mom', code: 'mOm', name: 'MaxOrderManager', c: '#ff5fc8', d: '#b8238f', url: site.domain + '/mom/' },
-  { key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#3dd6f5', d: '#1287b8', url: site.domain + '/mam/' }
+  { key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#2bb3a0', d: '#0c6e62', url: site.domain + '/mam/' }
 ];
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
@@ -33,7 +33,7 @@ const mxp = require('./mxp.js')({ site, wa, mail, WA_IC, MAIL_IC });
 const apps = [
   mxp,
   {
-    key: 'mcm', code: 'mCm', name: 'MaxCampusManager', c: '#4fe0a6', d: '#0b8f63', on: '#032a1c',
+    key: 'mcm', code: 'mCm', name: 'MaxCampusManager', c: '#4cc3ff', d: '#1784c7', on: '#03223a', tl: '#16618f',
     sector: 'Education', category: 'EducationalApplication', os: 'Web, Android, iOS',
     badges: [['', 'In development']],
     title: 'MaxCampusManager: attendance and student records for colleges | xuMax',
@@ -69,7 +69,7 @@ const apps = [
     ctaTitle: 'Want it for your campus?', ctaText: 'Tell us how attendance works today and we will show you how it would look in MaxCampusManager.'
   },
   {
-    key: 'mhm', code: 'mHm', name: 'MaxHospitalManager', c: '#ff6b81', d: '#c22f4b', on: '#fff',
+    key: 'mhm', code: 'mHm', name: 'MaxHospitalManager', c: '#d42a3c', d: '#85101f', on: '#fff', t: '#ff8a96',
     sector: 'Healthcare', category: 'MedicalApplication', os: 'Web',
     badges: [['', 'In development']],
     title: 'MaxHospitalManager: OPD, wards, beds and reports for hospitals | xuMax',
@@ -104,7 +104,7 @@ const apps = [
     ctaTitle: 'Bring your hospital onto one screen', ctaText: 'Tell us how your OPD and wards run today. We will show you what changes.'
   },
   {
-    key: 'mvm', code: 'mVm', name: 'MaxVehicleManager', c: '#a6e34f', d: '#5c9512', on: '#142400',
+    key: 'mvm', code: 'mVm', name: 'MaxVehicleManager', c: '#62e3b1', d: '#13926a', on: '#032a1c', tl: '#0f6b4c',
     sector: 'Fleet & transport', category: 'BusinessApplication', os: 'Web, Android',
     badges: [['', 'Built']],
     title: 'MaxVehicleManager: company vehicles and staff pick and drop | xuMax',
@@ -207,7 +207,7 @@ const apps = [
     ctaTitle: 'Ready to stop losing orders?', ctaText: 'Tell us what you sell and where, and we will set MaxOrderManager up for you.'
   },
   {
-    key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#3dd6f5', d: '#1287b8', on: '#03222c',
+    key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#2bb3a0', d: '#0c6e62', on: '#02241f',
     sector: 'Clinics & doctors', category: 'MedicalApplication', os: 'Web, Android',
     badges: [['', 'Built']],
     title: 'MaxAppointmentManager: easy appointments for doctors | xuMax',

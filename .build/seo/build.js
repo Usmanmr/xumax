@@ -239,14 +239,15 @@ ${ld(home)}`;
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${D}/sitemap.xml\n`);
 // the Max app landing pages (mxp/, mcm/…) are built by .build/apps/build.js
 const appBuild = require('../apps/build.js');
-const all = ['/'].concat(pages, appBuild.appPages.map((a) => '/' + a.key + '/'));
+// apps live on their own subdomain (a.appUrl) have their own sitemap there, written by apps/build.js
+const all = ['/'].concat(pages, appBuild.appPages.filter((a) => !a.appUrl).map((a) => '/' + a.key + '/'));
 const pri = (p) => p === '/' ? '1.0' : p === '/mxp/' ? '0.9' : appBuild.appPages.some((a) => p === '/' + a.key + '/') ? '0.8' : (/^\/(services|where-we-work)\/$/.test(p) || markets.some((m) => p === '/' + m.slug + '/') ? '0.8' : '0.7');
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + all.map((p) => `  <url><loc>${url(p)}</loc><lastmod>${C.lastmod}</lastmod><priority>${pri(p)}</priority></url>`).join('\n') + '\n</urlset>\n');
 write('llms.txt', `# ${C.name}\n\n> ${C.tagline} We build custom software and AI tools for small and medium businesses, highly customised around how each business already works: fixed price, live in weeks, zero training needed. Based in Pakistan; working with businesses in Pakistan, the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and the USA.\n\n` +
   `## How a project runs\n\n- Problem Hunt: free 30-minute call\n- Audit: 1 week, three tool ideas with fixed prices\n- Prototype: 1 to 2 weeks, tested by real staff\n- Build & go live: a few weeks\n- Care plan: monthly hosting, fixes and small upgrades\n\n` +
   `## Services\n\n${services.map((s) => `- [${s.name}](${url('/services/' + s.slug + '/')}): ${s.desc}`).join('\n')}\n\n` +
   `## Where we work\n\n${markets.map((m) => `- [${mName(m)}](${url('/' + m.slug + '/')}): ${m.desc}`).join('\n')}\n\n` +
-  `## Max apps\n\n${appBuild.appPages.map((a) => `- [${a.name} (${a.code})](${url('/' + a.key + '/')}): ${a.desc}`).join('\n')}\n- [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.\n- [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.\n\n` +
+  `## Max apps\n\n${appBuild.appPages.map((a) => `- [${a.name} (${a.code})](${a.url}): ${a.desc}${a.appUrl ? ' Open the app: ' + a.appUrl : ''}`).join('\n')}\n- [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.\n- [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.\n\n` +
   `## Contact\n\n- Book a free Problem Hunt: ${D}/#contact\n${C.email ? '- Email: ' + C.email + '\n' : ''}${C.phone ? '- Phone: ' + C.phone + '\n' : ''}`);
 
 console.log('built', all.length, 'pages');

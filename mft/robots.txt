@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mft.xumax.site/sitemap.xml

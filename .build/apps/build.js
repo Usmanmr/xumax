@@ -28,7 +28,9 @@ const SHOTS_FILE = path.join(__dirname, 'shots.json');
 const SHOTS = fs.existsSync(SHOTS_FILE) ? JSON.parse(fs.readFileSync(SHOTS_FILE, 'utf8')) : {};
 const wa = (msg) => 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(msg);
 const mail = (subject, body) => 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-const pageUrl = (k) => site.domain + '/' + k + '/';
+// a page normally lives at xumax.site/<key>/; an app that is live on its own subdomain (a.url) keeps its
+// landing page there instead, and that folder's index.html frames the live app (see frame() below)
+const pageUrl = (a) => a.url || site.domain + '/' + a.key + '/';
 
 const IC = {
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.7-.3z"/></svg>',
@@ -327,6 +329,7 @@ const FEAT_IC = {
   lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9s1-6.4 3.6-9z"/>',
   bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/>', truck: '<path d="M2.5 16V6.5h11V16M13.5 9.5h4l3 3.5V16"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  print: '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8.5" rx="2"/><path d="M7 14h10v6.5H7z"/>',
   tree: '<circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M12 7.5V12M6 15.5V12h12v3.5"/>', cash: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>'
 };
 const fi = (k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (FEAT_IC[k] || FEAT_IC.bolt) + '</svg>';
@@ -334,11 +337,12 @@ const fi = (k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function render(a) {
   const demo = require('./demos/' + a.key + '.js');
   const waMain = wa(a.waMsg), mailMain = mail(a.mailSubject, a.waMsg);
+  const openApp = (label) => a.appUrl ? `<a class="btn btn-app" href="${a.appUrl}">${IC.out}${label || a.appLabel}</a>` : '';
   const others = family.filter((f) => f.key !== a.key);
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'SoftwareApplication', name: a.name, alternateName: a.code, applicationCategory: a.category, operatingSystem: a.os, description: a.desc, url: pageUrl(a.key), publisher: { '@type': 'Organization', name: site.org, url: site.domain + '/' } },
+      { '@type': 'SoftwareApplication', name: a.name, alternateName: a.code, applicationCategory: a.category, operatingSystem: a.os, description: a.desc, url: pageUrl(a), publisher: { '@type': 'Organization', name: site.org, url: site.domain + '/' } },
       { '@type': 'FAQPage', mainEntity: a.faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }
     ]
   };
@@ -356,7 +360,7 @@ function render(a) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(a.title)}</title>
 <meta name="description" content="${esc(a.desc)}">
-<link rel="canonical" href="${pageUrl(a.key)}">
+<link rel="canonical" href="${pageUrl(a)}">
 <meta name="theme-color" content="#05052a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f5ff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('xm-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -366,12 +370,12 @@ function render(a) {
 <meta property="og:site_name" content="${esc(site.org)}">
 <meta property="og:title" content="${esc(a.title)}">
 <meta property="og:description" content="${esc(a.desc)}">
-<meta property="og:url" content="${pageUrl(a.key)}">
+<meta property="og:url" content="${pageUrl(a)}">
 <meta property="og:image" content="${site.domain}/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800;900${a.fonts || ''}&display=swap">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>:root{--pjc:${a.c};--pjd:${a.d};--on:${a.on}${a.t ? ';--pjtd:' + a.t : ''}${a.tl ? ';--pjtl:' + a.tl : ''}}${CSS}${demo.css}${a.css || ''}</style>
 </head>
@@ -381,7 +385,7 @@ function render(a) {
   <a class="brand-t" href="${site.domain}/" aria-label="xuMax interActive home"><b>xuMax</b><span>interActive</span></a>
   <nav aria-label="Page"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#features">Features</a>${(a.nav || []).map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}<a href="#faq">FAQ</a></nav>
   <button type="button" class="theme" aria-label="Switch between light and dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}<span>WhatsApp us</span></a>
+  ${a.appUrl ? `<a class="btn btn-app" href="${a.appUrl}">${IC.out}<span>Open the app</span></a>` : `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}<span>WhatsApp us</span></a>`}
 </div></header>
 <div class="scrim" data-close></div>
 <nav class="appnav" id="appnav" aria-label="Max apps">
@@ -395,7 +399,7 @@ function render(a) {
     <div class="app-id"><span class="tile">${icon(a.key)}</span><div><div class="app-name">${esc(a.name)}</div><div class="meta"><span class="tag">${a.code}</span><span class="sector">${esc(a.sector)}</span>${(a.badges || []).map(([cls, t]) => `<span class="st ${cls}">${t}</span>`).join('')}</div></div></div>
     <h1>${a.h1}</h1>
     <p class="lead">${a.lead}</p>
-    <div class="btns"><a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}${a.ctaWa || 'WhatsApp us'}</a><a class="btn btn-app" href="${mailMain}">${IC.mail}${a.ctaMail || 'Email us'}</a><a class="btn btn-gh" href="#demo">${IC.play}Try the demo</a></div>
+    <div class="btns">${a.appUrl ? openApp() + `<a class="btn btn-gh" href="#demo">${IC.play}Try the demo</a><a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}${a.ctaWa || 'WhatsApp us'}</a>` : `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}${a.ctaWa || 'WhatsApp us'}</a><a class="btn btn-app" href="${mailMain}">${IC.mail}${a.ctaMail || 'Email us'}</a><a class="btn btn-gh" href="#demo">${IC.play}Try the demo</a>`}</div>
     <p class="note">${a.note}</p>
   </div>
   <div class="demo rv" id="demo" aria-label="Interactive demo of ${esc(a.name)}">
@@ -404,16 +408,16 @@ function render(a) {
     <div class="x-toast" role="status" aria-live="polite"></div>
   </div>
 </div></section>
-${a.before || ''}
+${typeof a.before === 'function' ? a.before({ fi }) : a.before || ''}
 ${sec('how', 'How it works', a.howTitle, a.howSub, `<div class="grid g${a.steps.length === 3 ? 3 : 4}">${a.steps.map(([t, p], i) => `<div class="card step rv" style="transition-delay:${i * 70}ms"><span class="n">${i + 1}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`)}
 ${gallery(a)}
 ${sec('features', 'Features', a.featTitle, a.featSub, `<div class="grid g3">${a.features.map(([ic, t, p], i) => `<div class="card feat rv" style="transition-delay:${(i % 3) * 70}ms"><span class="dot">${fi(ic)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`)}
-${a.after || ''}
+${typeof a.after === 'function' ? a.after({ fi }) : a.after || ''}
 ${sec('who', 'Made for', a.whoTitle, '', `<div class="chips rv">${a.who.map((w) => `<span class="chip">${w}</span>`).join('')}</div>`)}
 ${sec('faq', 'Questions', 'Good to know', '', `<div class="faq rv">${a.faq.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('')}</div>`)}
 <section id="talk"><div class="wrap"><div class="cta rv${hasBot ? ' has-bot' : ''}">
   <div><h2>${a.ctaTitle}</h2><p>${a.ctaText}</p><p class="contact-line">WhatsApp <a href="${waMain}" target="_blank" rel="noopener">${site.phone}</a> · Email <a href="${mailMain}">${site.email}</a></p></div>
-  <div class="btns"><a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}${a.ctaWa || 'WhatsApp us'}</a><a class="btn btn-app" href="${mailMain}">${IC.mail}${a.ctaMail || 'Email us'}</a></div>
+  <div class="btns">${a.appUrl ? openApp() + `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}${a.ctaWa || 'WhatsApp us'}</a>` : `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}${a.ctaWa || 'WhatsApp us'}</a><a class="btn btn-app" href="${mailMain}">${IC.mail}${a.ctaMail || 'Email us'}</a>`}</div>
   ${hasBot ? '<img class="cta-bot" src="img/maxbot.webp" alt="" width="150" height="177" loading="lazy">' : ''}
 </div></div></section>
 <section id="family"><div class="wrap"><div class="sh rv"><span class="kick">The Max family</span><h2>More apps from xuMax</h2><p>Each one is built around how a business already works, and they can share data with each other.</p></div>
@@ -421,7 +425,7 @@ ${sec('faq', 'Questions', 'Good to know', '', `<div class="faq rv">${a.faq.map((
 </main>
 <footer><div class="wrap"><span>${a.name} is a product of <a href="${site.domain}/">xuMax interActive</a>.</span><span><a href="${waMain}" target="_blank" rel="noopener">WhatsApp ${site.phone}</a> · <a href="${mailMain}">${site.email}</a></span></div></footer>
 <dialog class="lb" id="lb" aria-label="Screenshot"><img alt=""><p></p></dialog>
-<div class="mbar"><a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a><a class="btn btn-app" href="${mailMain}">${IC.mail}Email</a></div>
+<div class="mbar">${a.appUrl ? openApp('Open the app') + `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>` : `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a><a class="btn btn-app" href="${mailMain}">${IC.mail}Email</a>`}</div>
 <script>(${SHARED_JS.toString()})();
 (${demo.js.toString()})(document.getElementById('demo'));</script>
 </body>
@@ -429,14 +433,55 @@ ${sec('faq', 'Questions', 'Good to know', '', `<div class="faq rv">${a.faq.map((
 `;
 }
 
+// An app that is live elsewhere (a.live.src) is shown at its own subdomain inside a full-window frame,
+// so visitors keep seeing <app>.xumax.site in the address bar. The landing page moves to a.file.
+function frame(a) {
+  const origin = new URL(a.live.src).origin;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(a.name)}</title>
+<meta name="description" content="${esc(a.desc)}">
+<link rel="canonical" href="${a.appUrl}">
+<meta name="theme-color" content="${a.live.bg}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${site.domain}/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.org)}">
+<meta property="og:title" content="${esc(a.name)}">
+<meta property="og:description" content="${esc(a.desc)}">
+<meta property="og:url" content="${a.appUrl}">
+<meta property="og:image" content="${site.domain}/og-image.png">
+<link rel="preconnect" href="${origin}">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:${a.live.bg}}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+</head>
+<body>
+<h1 class="sr">${esc(a.name)}</h1>
+<p class="sr">${esc(a.desc)} <a href="${pageUrl(a)}">About ${esc(a.name)}</a></p>
+<iframe src="${a.live.src}" title="${esc(a.name)}" allow="clipboard-read; clipboard-write; fullscreen; web-share; camera"></iframe>
+</body>
+</html>
+`;
+}
+// the app's own icon, on its colour, for the frame page's browser tab
+const favicon = (a) => icon(a.key).replace('<svg viewBox="0 0 48 48"', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"').replace(/ aria-hidden="true">/, '>').replace('>', `><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c}"/><stop offset="1" stop-color="${a.d}"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)" stroke="none"/><g transform="translate(7.2 7.2) scale(.7)" color="${a.on}">`).replace(/<\/svg>$/, '</g></svg>') + '\n';
+
+const put = (file, out) => { if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== out) fs.writeFileSync(file, out); };
 let n = 0;
 for (const a of apps) {
   const dir = path.join(ROOT, a.key);
   fs.mkdirSync(dir, { recursive: true });
-  const out = render(a);
-  const file = path.join(dir, 'index.html');
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== out) fs.writeFileSync(file, out);
+  put(path.join(dir, a.file || 'index.html'), render(a));
+  if (a.live) {
+    put(path.join(dir, 'index.html'), frame(a));
+    put(path.join(dir, 'favicon.svg'), favicon(a));
+    // the subdomain's own robots.txt and sitemap (its docroot is this folder)
+    put(path.join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${a.appUrl}sitemap.xml\n`);
+    put(path.join(dir, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[a.appUrl, '0.8'], [pageUrl(a), '0.8']].map(([u, p]) => `  <url><loc>${u}</loc><priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n');
+  }
   n++;
 }
-module.exports = { built: n, appPages: apps.map((a) => ({ key: a.key, name: a.name, code: a.code, desc: a.desc })) };
+module.exports = { built: n, appPages: apps.map((a) => ({ key: a.key, name: a.name, code: a.code, desc: a.desc, url: pageUrl(a), appUrl: a.appUrl })) };
 if (require.main === module) console.log('built', n, 'app pages');

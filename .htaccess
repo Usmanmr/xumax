@@ -9,11 +9,13 @@ RedirectMatch 404 ^/\.(git|github|build|claude)(/|$)
   Require all denied
 </FilesMatch>
 
-# the MaxWorkManager page lives in /mwm but has its own address: send xumax.site/mwm/ there
+# MaxWorkManager (/mwm) and MaxFamilyTree (/mft) have their own subdomains: send xumax.site/<app>/ there
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^(www\.)?xumax\.site$ [NC]
   RewriteRule ^mwm(/.*)?$ https://mwm.xumax.site$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(www\.)?xumax\.site$ [NC]
+  RewriteRule ^mft(/.*)?$ https://mft.xumax.site$1 [R=301,L]
 </IfModule>
 
 # cache static files for a week; pages stay fresh

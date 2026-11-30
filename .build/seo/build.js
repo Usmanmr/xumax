@@ -3,7 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 const C = require('./config');
-const { services, markets, combos } = require('./content');
+const { services, markets, combos, cities } = require('./content');
+const { guides } = require('./guides');
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = ROOT;
@@ -12,6 +13,8 @@ const svc = Object.fromEntries(services.map((s) => [s.slug, s]));
 const mkt = Object.fromEntries(markets.map((m) => [m.slug, m]));
 const comboOf = (m, s) => combos.find((c) => c.market === m && c.service === s);
 const mName = (m) => m.short || m.name;
+const guidesFor = (slug) => guides.filter((g) => g.tools.includes(slug));
+const longDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -46,6 +49,7 @@ const serviceLd = (s, area, p) => ({
 const ld = (graph) => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') + '</script>';
 
 // ---------- shared markup ----------
+const APPS = [['MaxPerts', '/mxp/'], ['MaxWorkManager', 'https://mwm.xumax.site'], ['MaxCampusManager', '/mcm/'], ['MaxHospitalManager', '/mhm/'], ['MaxVehicleManager', '/mvm/'], ['MaxOrderManager', '/mom/'], ['MaxAppointmentManager', '/mam/'], ['MaxFamilyTree', 'https://mft.xumax.site/maxfamilytree.html'], ['MaxYoutify', 'https://myt.xumax.site']];
 const waLink = C.whatsapp ? 'https://wa.me/' + C.whatsapp.replace(/\D/g, '') : '';
 function head(p, title, desc, graph) {
   return `<!doctype html>
@@ -80,17 +84,17 @@ ${ld(graph)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap hd-in">
   <a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt="">xuMax <span>interActive</span></a>
-  <nav class="hd-nav" aria-label="Main"><a href="/services/">Services</a><a href="/where-we-work/">Where we work</a></nav>
+  <nav class="hd-nav" aria-label="Main"><a href="/services/">Services</a><a href="/#projects">Max apps</a><a href="/guides/">Guides</a><a href="/where-we-work/">Where we work</a></nav>
   <a class="btn hd-cta" href="/#contact">Free Problem Hunt</a>
   <details class="hd-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-    <nav aria-label="Menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/where-we-work/">Where we work</a><a href="/#contact">Book a free Problem Hunt</a></nav>
+    <nav aria-label="Menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/#projects">Max apps</a><a href="/guides/">Guides</a><a href="/where-we-work/">Where we work</a><a href="/#contact">Book a free Problem Hunt</a></nav>
   </details>
 </div></header>
 <main id="main" class="wrap">
 `;
 }
 const crumbs = (trail) => '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + trail.map((t, i) => i === trail.length - 1 ? '<li aria-current="page">' + esc(t[0]) + '</li>' : '<li><a href="' + t[1] + '">' + esc(t[0]) + '</a></li>').join('') + '</ol></nav>\n';
-const ctaRow = () => '<div class="cta-row"><a class="btn" href="/#contact">Book a free Problem Hunt</a>' + (waLink ? '<a class="btn wa" href="' + waLink + '" rel="noopener">Chat on WhatsApp</a>' : '<a class="btn ghost" href="/#tools">See the tools</a>') + '</div>\n<ul class="ticks"><li>Fixed price</li><li>Live in weeks</li><li>Zero training needed</li></ul>\n';
+const ctaRow = () => '<div class="cta-row"><a class="btn" href="/#contact">Book a free Problem Hunt</a>' + (waLink ? '<a class="btn wa" href="' + waLink + '" rel="noopener">Chat on WhatsApp</a>' : '<a class="btn ghost" href="/#projects">See our apps</a>') + '</div>\n<ul class="ticks"><li>Fixed price</li><li>Live in weeks</li><li>Zero training needed</li></ul>\n';
 const faqHtml = (faqs) => '<section class="sec faq"><h2>Questions we get a lot</h2>\n' + faqs.map((f) => '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>').join('\n') + '\n</section>\n';
 const steps = () => `<section class="sec"><h2>How a project runs</h2>
 <p>Every project starts with your problem, not our software.</p>
@@ -112,7 +116,8 @@ function foot() {
 <footer class="ft"><div class="wrap ft-cols">
   <div><h2>${esc(C.name)}</h2><p>${esc(C.tagline)}</p><p>Based in Pakistan${addr ? ' (' + esc(addr) + ')' : ''}. Working with businesses in Pakistan, the Gulf and the USA.</p>${C.email ? '<p><a href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a></p>' : ''}${C.phone ? '<p><a href="tel:' + esc(C.phone.replace(/\s/g, '')) + '">' + esc(C.phone) + '</a></p>' : ''}<p>© 2026 ${esc(C.name)}</p></div>
   <nav aria-label="Services"><h2>Services</h2><ul>${services.map((s) => '<li><a href="/services/' + s.slug + '/">' + esc(s.name) + '</a></li>').join('')}</ul></nav>
-  <nav aria-label="Where we work"><h2>Where we work</h2><ul>${markets.map((m) => '<li><a href="/' + m.slug + '/">' + esc(mName(m)) + '</a></li>').join('')}</ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul>${guides.map((g) => '<li><a href="/guides/' + g.slug + '/">' + esc(g.title.split(':')[0]) + '</a></li>').join('')}<li><a href="/guides/">All guides</a></li></ul><h2 class="ft-h2b">Max apps</h2><ul>${APPS.map((a) => '<li><a href="' + a[1] + '">' + esc(a[0]) + '</a></li>').join('')}</ul></nav>
+  <nav aria-label="Where we work"><h2>Where we work</h2><ul>${markets.map((m) => '<li><a href="/' + m.slug + '/">' + esc(mName(m)) + '</a></li>').join('')}${cities.map((c) => '<li><a href="/' + c.market + '/' + c.slug + '/">' + esc(c.name) + '</a></li>').join('')}</ul></nav>
 </div></footer>
 </body>
 </html>
@@ -120,7 +125,7 @@ function foot() {
 }
 
 // generated folders are rebuilt from scratch so removed pages do not linger
-for (const d of ['services', 'where-we-work'].concat(markets.map((m) => m.slug))) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+for (const d of ['services', 'where-we-work', 'guides'].concat(markets.map((m) => m.slug))) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 
 const pages = [];
 const page = (p, html) => { write(p.replace(/^\//, '') + 'index.html', html); pages.push(p); };
@@ -137,9 +142,11 @@ for (const s of services) {
     `<section class="sec"><h2>What we build</h2><ul class="list">${s.features.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul></section>\n` +
     `<section class="sec"><h2>Three buttons. Zero drama.</h2><p>Your staff see three buttons, in the order the work actually happens:</p><div class="btns">${s.buttons.map((b) => '<span>' + esc(b) + '</span>').join('')}</div><p class="ai">${esc(s.ai)}</p></section>\n` +
     `<section class="sec"><h2>Who it’s for</h2><ul class="chips">${s.who.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul></section>\n` +
+    (s.app ? `<section class="sec"><h2>See it working</h2><p>${esc(s.tool)} is one of our own Max apps, so you can try it before you talk to us.</p>${cards([[s.app[1], s.app[0], s.app[2]]])}</section>\n` : '') +
     steps() +
     `<section class="sec"><h2>Where we build it</h2><p>Our team is based in Pakistan and works with businesses across the Gulf and the USA.</p>${cards(where)}</section>\n` +
     faqHtml(s.faqs) +
+    (guidesFor(s.slug).length ? `<section class="sec"><h2>Guides</h2>${cards(guidesFor(s.slug).map((g) => ['/guides/' + g.slug + '/', g.title, g.desc]))}</section>\n` : '') +
     `<section class="sec"><h2>Related tools</h2>${cards(s.related.map((r) => ['/services/' + r + '/', svc[r].name, svc[r].desc]))}</section>\n` +
     band() + foot());
 }
@@ -148,7 +155,7 @@ for (const s of services) {
 {
   const p = '/services/';
   const t = 'Custom Business Apps & AI Tools for SMEs | xuMax Services';
-  const d = 'Maintenance software, restaurant ordering, hotel housekeeping, clinic booking, school admissions and custom business apps. Fixed price, live in weeks.';
+  const d = 'Hospital, campus, maintenance, staff transport, restaurant ordering, WhatsApp order and clinic booking software, custom-built for SMEs. Fixed price, live in weeks.';
   const trail = [['Home', '/'], ['Services', p]];
   page(p, head(p, t, d, [org(), { '@type': 'CollectionPage', '@id': url(p), url: url(p), name: t, description: d }, crumbsLd(trail), { '@type': 'ItemList', itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: url('/services/' + s.slug + '/'), name: s.name })) }]) +
     crumbs(trail) +
@@ -166,6 +173,7 @@ for (const m of markets) {
     `<section class="hero"><span class="eyebrow">${esc(mName(m))}</span><h1>${m.h1}</h1><p class="lead">${esc(m.lead)}</p>\n${ctaRow()}</section>\n` +
     m.local.map((l) => `<section class="sec"><h2>${esc(l[0])}</h2><p>${esc(l[1])}</p></section>\n`).join('') +
     `<section class="sec"><h2>Tools ${esc(mName(m))} businesses ask us for</h2>${cards(items)}</section>\n` +
+    (cities.some((c) => c.market === m.slug) ? `<section class="sec"><h2>By city</h2>${cards(cities.filter((c) => c.market === m.slug).map((c) => ['/' + m.slug + '/' + c.slug + '/', 'Custom software in ' + c.name, c.desc]))}</section>\n` : '') +
     `<section class="sec"><h2>Cities we work with</h2><p>We work with businesses in ${esc(m.cities.slice(0, -1).join(', '))} and ${esc(m.cities[m.cities.length - 1])}, and anywhere else in ${esc(m.name)}. The Problem Hunt is a 30-minute call, so distance doesn’t matter.</p><ul class="chips">${m.cities.map((c) => '<li>' + esc(c) + '</li>').join('')}</ul></section>\n` +
     steps() + faqHtml(m.faqs) + band() + foot());
 }
@@ -200,10 +208,57 @@ for (const c of combos) {
     band() + foot());
 }
 
+// ---------- city pages ----------
+for (const c of cities) {
+  const m = mkt[c.market];
+  const p = '/' + m.slug + '/' + c.slug + '/';
+  const trail = [['Home', '/'], [mName(m), '/' + m.slug + '/'], [c.name, p]];
+  const items = c.top.map((sl) => { const cb = comboOf(m.slug, sl); return [cb ? '/' + m.slug + '/' + sl + '/' : '/services/' + sl + '/', svc[sl].name, svc[sl].desc]; });
+  const area = { '@type': 'City', name: c.name, containedInPlace: { '@type': 'Country', name: mName(m) } };
+  page(p, head(p, c.title, c.desc, [org(), { '@type': 'WebPage', '@id': url(p), url: url(p), name: c.title, description: c.desc, about: area },
+    { '@type': 'Service', '@id': url(p) + '#service', name: 'Custom business software in ' + c.name, serviceType: 'Custom software development', description: c.desc, provider: { '@id': orgId }, areaServed: area, url: url(p) },
+    crumbsLd(trail), faqLd(c.faqs)]) +
+    crumbs(trail) +
+    `<section class="hero"><span class="eyebrow">${esc(c.name)} · ${esc(mName(m))}</span><h1>${c.h1}</h1><p class="lead">${esc(c.lead)}</p>\n${ctaRow()}</section>\n` +
+    c.local.map((l) => `<section class="sec"><h2>${esc(l[0])}</h2><p>${esc(l[1])}</p></section>\n`).join('') +
+    `<section class="sec"><h2>Tools ${esc(c.name)} businesses ask us for</h2>${cards(items)}</section>\n` +
+    steps() + faqHtml(c.faqs) +
+    `<section class="sec"><h2>More from xuMax in ${esc(mName(m))}</h2>${cards([['/' + m.slug + '/', 'All of ' + mName(m), m.desc]].concat(cities.filter((x) => x.market === c.market && x !== c).map((x) => ['/' + m.slug + '/' + x.slug + '/', x.name, x.desc])))}</section>\n` +
+    band() + foot());
+}
+
+// ---------- guides ----------
+const para = (x) => typeof x === 'string' ? '<p>' + x + '</p>' : x.list ? '<ul class="glist">' + x.list.map((i) => '<li>' + i + '</li>').join('') + '</ul>' : '<ol class="gsteps">' + x.steps.map((i) => '<li>' + i + '</li>').join('') + '</ol>';
+for (const g of guides) {
+  const p = '/guides/' + g.slug + '/';
+  const trail = [['Home', '/'], ['Guides', '/guides/'], [g.title.split(':')[0], p]];
+  const toolCards = g.tools.map((sl) => ['/services/' + sl + '/', svc[sl].name, svc[sl].desc]).concat(g.apps || []);
+  const article = { '@type': 'Article', '@id': url(p) + '#article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.date,
+    author: { '@id': orgId }, publisher: { '@id': orgId }, image: D + '/og-image.png', mainEntityOfPage: url(p), inLanguage: 'en' };
+  page(p, head(p, g.title.length > 52 ? g.title : g.title + ' | xuMax', g.desc, [org(), article, crumbsLd(trail)].concat(g.faqs ? [faqLd(g.faqs)] : [])) +
+    crumbs(trail) +
+    `<article class="art"><section class="hero"><span class="eyebrow">Guide</span><h1>${g.h1}</h1><p class="lead">${esc(g.lead)}</p><p class="meta">By ${esc(C.name)} · <time datetime="${g.date}">${longDate(g.date)}</time> · ${g.read} min read</p></section>\n` +
+    g.body.map(([h, parts]) => `<section class="sec"><h2>${esc(h)}</h2>${parts.map(para).join('')}</section>\n`).join('') +
+    (g.faqs ? faqHtml(g.faqs) : '') + '</article>\n' +
+    (toolCards.length ? `<section class="sec"><h2>Tools for this</h2>${cards(toolCards)}</section>\n` : '') +
+    `<section class="sec"><h2>More guides</h2>${cards(guides.filter((x) => x !== g).slice(0, 3).map((x) => ['/guides/' + x.slug + '/', x.title, x.desc]))}</section>\n` +
+    band() + foot());
+}
+{
+  const p = '/guides/';
+  const t = 'Guides for Small Business Owners: Software, WhatsApp & AI | xuMax';
+  const d = 'Practical guides on fixing everyday business mess with simple software: maintenance complaints, WhatsApp orders, clinic no-shows, college attendance and more.';
+  const trail = [['Home', '/'], ['Guides', p]];
+  page(p, head(p, t, d, [org(), { '@type': 'CollectionPage', '@id': url(p), url: url(p), name: t, description: d }, crumbsLd(trail), { '@type': 'ItemList', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: url('/guides/' + g.slug + '/'), name: g.title })) }]) +
+    crumbs(trail) +
+    `<section class="hero"><span class="eyebrow">Guides</span><h1>Fix the mess, <em>one process at a time</em></h1><p class="lead">Practical guides for owners and managers of small and medium businesses: what usually goes wrong, what a simple fix looks like, and where software helps.</p>\n${ctaRow()}</section>\n` +
+    `<section class="sec"><h2>All guides</h2>${cards(guides.map((g) => ['/guides/' + g.slug + '/', g.title, g.desc]))}</section>\n` + band() + foot());
+}
+
 // ---------- homepage + runtime ----------
 {
-  const t = 'Custom Business Apps & AI Tools for SMEs | xuMax interActive';
-  const d = 'Custom apps and AI tools for SMEs in Pakistan, the Gulf and the USA: maintenance software, food ordering, bookings and more. Fixed price, live in weeks.';
+  const t = 'Custom Software & AI Tools for Small Businesses | xuMax';
+  const d = 'Custom software and AI tools for SMEs in Pakistan, the Gulf and the USA: hospital, campus, maintenance, ordering and booking apps. Fixed price, live in weeks.';
   const home = [org(),
     { '@type': 'WebSite', '@id': D + '/#website', url: D + '/', name: C.name, alternateName: C.shortName, publisher: { '@id': orgId }, inLanguage: 'en' },
     { '@type': 'WebPage', '@id': D + '/', url: D + '/', name: t, description: d, isPartOf: { '@id': D + '/#website' }, about: { '@id': orgId } },
@@ -246,7 +301,8 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write('llms.txt', `# ${C.name}\n\n> ${C.tagline} We build custom software and AI tools for small and medium businesses, highly customised around how each business already works: fixed price, live in weeks, zero training needed. Based in Pakistan; working with businesses in Pakistan, the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and the USA.\n\n` +
   `## How a project runs\n\n- Problem Hunt: free 30-minute call\n- Audit: 1 week, three tool ideas with fixed prices\n- Prototype: 1 to 2 weeks, tested by real staff\n- Build & go live: a few weeks\n- Care plan: monthly hosting, fixes and small upgrades\n\n` +
   `## Services\n\n${services.map((s) => `- [${s.name}](${url('/services/' + s.slug + '/')}): ${s.desc}`).join('\n')}\n\n` +
-  `## Where we work\n\n${markets.map((m) => `- [${mName(m)}](${url('/' + m.slug + '/')}): ${m.desc}`).join('\n')}\n\n` +
+  `## Where we work\n\n${markets.map((m) => `- [${mName(m)}](${url('/' + m.slug + '/')}): ${m.desc}`).join('\n')}\n${cities.map((c) => `- [${c.name}](${url('/' + c.market + '/' + c.slug + '/')}): ${c.desc}`).join('\n')}\n\n` +
+  `## Guides\n\n${guides.map((g) => `- [${g.title}](${url('/guides/' + g.slug + '/')}): ${g.desc}`).join('\n')}\n\n` +
   `## Max apps\n\n${appBuild.appPages.map((a) => `- [${a.name} (${a.code})](${a.url}): ${a.desc}${a.appUrl ? ' Open the app: ' + a.appUrl : ''}`).join('\n')}\n- [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.\n- [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.\n\n` +
   `## Contact\n\n- Book a free Problem Hunt: ${D}/#contact\n${C.email ? '- Email: ' + C.email + '\n' : ''}${C.phone ? '- Phone: ' + C.phone + '\n' : ''}`);
 

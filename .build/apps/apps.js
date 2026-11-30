@@ -37,6 +37,7 @@ const apps = [
   mxp,
   {
     key: 'mcm', code: 'mCm', name: 'MaxCampusManager', c: '#4cc3ff', d: '#1784c7', on: '#03223a', tl: '#16618f',
+    seeAlso: [['/services/college-attendance-software/', 'College attendance software'], ['/guides/college-attendance-75-percent-rule/', 'Guide: tracking the 75% rule']],
     sector: 'Education', category: 'EducationalApplication', os: 'Web, Android, iOS',
     badges: [['', 'In development']],
     title: 'MaxCampusManager: attendance and student records for colleges | xuMax',
@@ -73,6 +74,7 @@ const apps = [
   },
   {
     key: 'mhm', code: 'mHm', name: 'MaxHospitalManager', c: '#d42a3c', d: '#85101f', on: '#fff', t: '#ff8a96',
+    seeAlso: [['/services/hospital-management-software/', 'Hospital management software'], ['/guides/reduce-clinic-no-shows/', 'Guide: cutting clinic no-shows']],
     sector: 'Healthcare', category: 'MedicalApplication', os: 'Web',
     badges: [['', 'In development']],
     title: 'MaxHospitalManager: OPD, wards, beds and reports for hospitals | xuMax',
@@ -108,6 +110,7 @@ const apps = [
   },
   {
     key: 'mvm', code: 'mVm', name: 'MaxVehicleManager', c: '#62e3b1', d: '#13926a', on: '#032a1c', tl: '#0f6b4c',
+    seeAlso: [['/services/staff-transport-software/', 'Staff transport software']],
     sector: 'Fleet & transport', category: 'BusinessApplication', os: 'Web, Android',
     badges: [['', 'Built']],
     title: 'MaxVehicleManager: company vehicles and staff pick and drop | xuMax',
@@ -143,6 +146,7 @@ const apps = [
   },
   {
     key: 'mft', code: 'mFt', name: 'MaxFamilyTree', c: '#ffc94f', d: '#d98a12', on: '#2b1800',
+    seeAlso: [['/guides/how-to-make-family-shajra-online/', 'Guide: how to make your family shajra online']],
     // live on its own subdomain: mft.xumax.site frames the app, the landing page is maxfamilytree.html
     file: 'maxfamilytree.html', url: MFT + 'maxfamilytree.html', appUrl: MFT, appLabel: 'Open MaxFamilyTree',
     live: { src: 'https://maxfamilytree.ai.studio/', bg: '#FBF8F1' },
@@ -216,6 +220,7 @@ const apps = [
   },
   {
     key: 'mom', code: 'mOm', name: 'MaxOrderManager', c: '#ff5fc8', d: '#b8238f', on: '#fff',
+    seeAlso: [['/services/whatsapp-order-management/', 'WhatsApp order management'], ['/guides/restaurant-whatsapp-ordering-without-commission/', 'Guide: WhatsApp ordering']],
     sector: 'Social selling', category: 'BusinessApplication', os: 'Web, Android',
     badges: [['', 'Built']],
     title: 'MaxOrderManager: orders, delivery and payments for social sellers | xuMax',
@@ -251,6 +256,7 @@ const apps = [
   },
   {
     key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#2bb3a0', d: '#0c6e62', on: '#02241f',
+    seeAlso: [['/services/clinic-appointment-app/', 'Clinic appointment app'], ['/guides/reduce-clinic-no-shows/', 'Guide: cutting clinic no-shows']],
     sector: 'Clinics & doctors', category: 'MedicalApplication', os: 'Web, Android',
     badges: [['', 'Built']],
     title: 'MaxAppointmentManager: easy appointments for doctors | xuMax',

@@ -6,6 +6,7 @@ const services = [
     slug: 'maintenance-management-software',
     name: 'Maintenance Management Software',
     tool: 'MaxWorkManager',
+    app: ['MaxWorkManager (mWm)', 'https://mwm.xumax.site', 'Live. Open the MaxWorkManager page and try the three-button flow.'],
     title: 'Maintenance Management Software & Complaint App | xuMax',
     desc: 'MaxWorkManager: maintenance and complaint management software for hospitals, campuses, malls, housing and facility companies. Report by QR, fix with three buttons.',
     h1: 'Maintenance management software your technicians <em>actually use</em>',
@@ -71,6 +72,7 @@ const services = [
     slug: 'clinic-appointment-app',
     name: 'Clinic & Salon Appointment App',
     tool: 'Appointment Assistant',
+    app: ['MaxAppointmentManager (mAm)', '/mam/', 'Built. See the day, book a free slot and call the next patient in the demo.'],
     title: 'Clinic & Salon Appointment Booking on WhatsApp | xuMax',
     desc: 'An appointment assistant that books, confirms and reminds patients and clients on WhatsApp so no-shows stop eating your day. For clinics, dentists and salons.',
     h1: 'Appointments that book, confirm and remind <em>themselves</em>',
@@ -170,6 +172,98 @@ const services = [
       ['Can it handle several branches?', 'Yes, with each branch’s check-ins and renewals visible to head office.']
     ],
     related: ['clinic-appointment-app', 'websites-and-reels', 'custom-business-software']
+  },
+  {
+    slug: 'hospital-management-software',
+    name: 'Hospital Management Software',
+    tool: 'MaxHospitalManager',
+    app: ['MaxHospitalManager (mHm)', '/mhm/', 'In development. See the bed board, OPD queue and admissions working in the live demo.'],
+    title: 'Hospital Management Software: OPD, Beds & Reports | xuMax',
+    desc: 'Hospital management software for private and teaching hospitals: OPD, admissions, a live bed board, OT schedule, pharmacy stock and automatic reports.',
+    h1: 'Hospital management software built around <em>how your wards already work</em>',
+    lead: 'MaxHospitalManager covers patient registration, OPD, admissions and discharge, a live bed board, theatre scheduling, pharmacy stock and the reports management keeps asking for. It is being built from real hospital operations in Faisalabad.',
+    problems: ['Reception, wards and pharmacy each keeping their own register', 'Nobody can say how many beds are free without walking the floors', 'OT lists on a whiteboard that changes every hour', 'Month-end OPD, IPD and occupancy reports built by hand in Excel', 'Pharmacy stock that runs out before anyone notices'],
+    buttons: ['Register', 'Admit', 'Discharge'],
+    ai: 'Smart bit: daily, weekly and monthly OPD, IPD, occupancy and stock reports arrive by themselves.',
+    features: ['Patient registration once, with doctor room allocation for the OPD', 'Admissions, transfers and discharge that follow the patient between wards', 'Live bed board: occupied, free or being cleaned, for every ward and floor', 'Operation theatre bookings with equipment and consumables tracked', 'Pharmacy and store stock levels with low-stock warnings', 'WhatsApp and SMS messages to patients and staff where they help', 'Connects to MaxWorkManager for maintenance and MaxVehicleManager for staff transport'],
+    who: ['Private hospitals', 'Teaching hospitals attached to medical colleges', 'Clinics with wards and day-care beds', 'Medical superintendents and hospital administrators', 'Hospital groups with several sites'],
+    keywords: 'hospital management software, hospital management system Pakistan, HMS, bed management, OPD software',
+    faqs: [
+      ['Is MaxHospitalManager ready to use?', 'It is in development with a hospital in Faisalabad. Message us and we will walk you through it with your own departments and forms, and tell you honestly what is ready today.'],
+      ['Do we have to change how our hospital works?', 'No. Every xuMax tool is shaped around how your teams already work: your registration flow, your ward names, your report formats.'],
+      ['Can it replace our paper registers?', 'That is the point. Registration, admissions, bed status and stock move to screens your staff can use in seconds, and the registers stop being the only record.'],
+      ['How much does it cost?', 'Fixed price. After a free 30-minute Problem Hunt and a one-week audit, you get a scoped plan with a fixed price before you commit to anything.']
+    ],
+    related: ['maintenance-management-software', 'clinic-appointment-app', 'staff-transport-software']
+  },
+  {
+    slug: 'college-attendance-software',
+    name: 'College Attendance & Campus Management Software',
+    tool: 'MaxCampusManager',
+    app: ['MaxCampusManager (mCm)', '/mcm/', 'In development with partner colleges. Mark a class and watch students below 75% get flagged in the demo.'],
+    title: 'College Attendance Software with 75% Alerts | MaxCampusManager',
+    desc: 'Attendance software for medical, nursing and other colleges: mark a class on a phone, live percentages, 75% alerts, clinical rotations and multi-campus reports.',
+    h1: 'Attendance that takes a minute, <em>not a whole period</em>',
+    lead: 'MaxCampusManager keeps student records, classes and daily attendance in one place, flags anyone heading below the 75% rule before it becomes a problem, and lets every campus keep its own data while management sees them all.',
+    problems: ['Attendance registers that are only added up at the end of term', 'Students discovering they are short of attendance the week before exams', 'Clinical rotation attendance kept on loose sheets in the hospital', 'Each campus sending a different spreadsheet to head office', 'Inspections that mean days of photocopying registers'],
+    buttons: ['Present', 'Absent', 'Submit'],
+    ai: 'Smart bit: students heading below 75% are flagged the moment attendance is submitted.',
+    features: ['Teachers mark a class on their phone, with live percentages for every student', 'Alerts for the minimum attendance that bodies such as PM&DC and HEC expect', 'Group attendance for clinical rotations in hospitals, not just classrooms', 'Students, batches and sections organised the way your programmes are', 'Separate data for each college, with one combined view for management', 'Class, section and campus reports without building a spreadsheet', 'Admin, faculty and student roles, plus staff registration, attendance and approvals'],
+    who: ['Medical and dental colleges', 'Nursing and paramedical colleges', 'Universities and degree colleges', 'School groups with many branches', 'Principals, registrars and examination departments'],
+    keywords: 'college attendance software, attendance management system, campus management software Pakistan, student attendance app, 75% attendance',
+    faqs: [
+      ['Is MaxCampusManager ready?', 'It is in development with a medical college, a nursing college and a university in Faisalabad. Message us to see it on your own classes.'],
+      ['Can each campus keep its data separate?', 'Yes. Every college sees only its own students and staff, and management can see all of them together.'],
+      ['Does it work for clinical rotations?', 'Yes. Group attendance is designed for hospital rotations as well as classrooms.'],
+      ['Do teachers need training?', 'No. Open the class, tap the absentees, submit. If your faculty need training, we built it wrong.']
+    ],
+    related: ['school-admissions-software', 'staff-transport-software', 'custom-business-software']
+  },
+  {
+    slug: 'staff-transport-software',
+    name: 'Staff Transport & Pick-and-Drop Software',
+    tool: 'MaxVehicleManager',
+    app: ['MaxVehicleManager (mVm)', '/mvm/', 'Built. Run a morning route in the demo and watch every pickup get logged.'],
+    title: 'Staff Pick & Drop and Vehicle Management Software | xuMax',
+    desc: 'MaxVehicleManager runs staff pick and drop for hospitals, colleges, factories and schools: routes, drivers and a time-stamped log of who was picked up, where and when.',
+    h1: 'Know who was picked up, <em>where and when</em>',
+    lead: 'MaxVehicleManager puts every vehicle, driver, route and passenger in one place. Drivers tap each stop, and managers see a time-stamped log of every pickup and drop-off without phoning anyone.',
+    problems: ['Night-shift staff saying the van never came, and no way to check', 'Routes that live in the transport manager’s head', 'Drivers phoning the office to ask who is on today’s list', 'Fuel and vehicle use nobody can match to actual trips', 'Students and parents asking where the bus is'],
+    buttons: ['Arrived', 'Picked up', 'Dropped'],
+    ai: 'Smart bit: every tap is saved with time and place, so disputes are settled from the log, not by argument.',
+    features: ['Every vehicle, driver and route in one list', 'Staff assigned to routes, with today’s passengers on the driver’s phone', 'A time-stamped log of where and when each person got on and off', 'Route view with stops in order, shared by drivers and managers', 'Uses the staff list from MaxHospitalManager, MaxCampusManager or your own', 'Trip, passenger and vehicle-use reports at a glance'],
+    who: ['Hospitals with night shifts', 'Colleges and universities', 'Factories running staff buses', 'Schools with vans and buses', 'Transport and admin managers'],
+    keywords: 'staff transport software, pick and drop app, vehicle management system, fleet management Pakistan, school bus tracking',
+    faqs: [
+      ['Is it ready?', 'Yes. MaxVehicleManager is built. Message us and we will set it up for your routes.'],
+      ['Do drivers need training?', 'No. Drivers tap a stop when people get on or off. That is the whole job.'],
+      ['Can it use our existing staff list?', 'Yes, from MaxHospitalManager, MaxCampusManager or a list you already keep.'],
+      ['How much does it cost?', 'Fixed price, agreed after a free Problem Hunt and a short audit of your routes.']
+    ],
+    related: ['hospital-management-software', 'college-attendance-software', 'factory-downtime-tracker']
+  },
+  {
+    slug: 'whatsapp-order-management',
+    name: 'WhatsApp & Instagram Order Management',
+    tool: 'MaxOrderManager',
+    app: ['MaxOrderManager (mOm)', '/mom/', 'Built. Take an order from a WhatsApp group to delivered in the demo.'],
+    title: 'WhatsApp & Instagram Order Management for Online Sellers | xuMax',
+    desc: 'MaxOrderManager: order tracking, payment links and delivery status for small businesses that sell on WhatsApp groups, Instagram and Facebook. No more lost orders in chats.',
+    h1: 'Sell on WhatsApp. <em>Run it like a real shop.</em>',
+    lead: 'MaxOrderManager puts every order from WhatsApp, Instagram and Facebook into one numbered list, sends customers a secure payment link, and tracks each order from paid to packed to delivered.',
+    problems: ['Orders buried in hundreds of chat messages', '“Did she pay?” answered by scrolling screenshots', 'Customers asking “where is my parcel?” every day', 'Two people promising the same last piece', 'No idea what sold this week without counting chats'],
+    buttons: ['Paid', 'Packed', 'Delivered'],
+    ai: 'Smart bit: an order turns paid by itself when the customer pays through the link.',
+    features: ['WhatsApp groups, Instagram and Facebook orders in one list', 'Secure payment links so customers pay online', 'Order statuses: ordered, paid, packed, on the way, delivered', 'Customers see where their order is without messaging you', 'Today’s orders, payments and deliveries at a glance', 'Every order has a number and a status, so nothing gets lost'],
+    who: ['Clothing and lawn sellers', 'Home bakers and home chefs', 'Handmade and craft shops', 'Resellers in WhatsApp groups', 'Instagram boutiques'],
+    keywords: 'WhatsApp order management, Instagram order tracking, online seller software Pakistan, order management system for small business, payment link',
+    faqs: [
+      ['Is it ready?', 'Yes. MaxOrderManager is built. Message us and we will set it up for your shop.'],
+      ['Do my customers need an app?', 'No. They order where they already are and pay through a link.'],
+      ['Which channels does it cover?', 'WhatsApp, Instagram and Facebook orders all land in the same list.'],
+      ['How much does it cost?', 'Fixed price, agreed after a free 30-minute Problem Hunt.']
+    ],
+    related: ['restaurant-ordering-app', 'sales-order-app', 'websites-and-reels']
   },
   {
     slug: 'websites-and-reels',
@@ -466,4 +560,65 @@ const combos = [
     faqs: [['Do I need to leave DoorDash or Uber Eats?', 'No. Keep them for discovery and move regulars to your own channel.'], ['Can customers pay online?', 'Yes, through a US payment provider such as Stripe or Square, or pay at pickup.']] }
 ];
 
-module.exports = { services, markets, combos };
+// City pages inside a market (built at /<market>/<city>/). Only claims that are true: no offices we
+// don't have; the work itself is done over calls, WhatsApp and visits for set-up when needed.
+const cities = [
+  {
+    market: 'pakistan', slug: 'faisalabad', name: 'Faisalabad',
+    title: 'Software House in Faisalabad: Custom Apps & AI Tools | xuMax',
+    desc: 'Custom software for Faisalabad hospitals, colleges, textile mills and traders, from the team already building hospital and campus apps here. Fixed price.',
+    h1: 'Custom software for <em>Faisalabad</em> businesses',
+    lead: 'Hospitals, colleges, textile units and traders in Faisalabad run on registers, WhatsApp groups and Excel. We replace the messiest part with a simple tool built around how your team already works.',
+    local: [
+      ['Already building here', 'MaxHospitalManager is being built from real hospital operations in Faisalabad, and MaxCampusManager with a medical college, a nursing college and a university in the city. MaxVehicleManager runs their staff pick and drop. If you run a hospital or campus here, you can see these working on your own departments.'],
+      ['Mills, looms and factories', 'Faisalabad’s textile units lose hours to machine breakdowns that nobody records properly. A downtime tracker and a maintenance app show which machine stops most, how long repairs take and who fixed what, on the supervisor’s phone.'],
+      ['Traders, distributors and shops', 'Order-taking apps for sales reps, WhatsApp order tracking for online sellers and simple stock views for wholesalers, so orders stop living in notebooks and chats.']
+    ],
+    top: ['hospital-management-software', 'college-attendance-software', 'staff-transport-software', 'factory-downtime-tracker', 'maintenance-management-software', 'sales-order-app'],
+    faqs: [['Can we see your apps working in Faisalabad?', 'Yes. Book a Problem Hunt and we will show you the hospital, campus and transport apps on your own departments and routes.'], ['Do you visit for set-up?', 'We do the Problem Hunt, audit and prototype reviews over calls and WhatsApp, and plan on-site set-up with you where the job needs it.'], ['Do you work in Urdu?', 'Yes. We talk in Urdu or English, and screens can use whichever your staff prefer.']]
+  },
+  {
+    market: 'pakistan', slug: 'lahore', name: 'Lahore',
+    title: 'Software House in Lahore: Custom Apps for SMEs | xuMax',
+    desc: 'Custom apps and AI tools for Lahore restaurants, hospitals, schools, housing societies and shops. WhatsApp ordering, maintenance, booking and campus software. Fixed price.',
+    h1: 'Custom apps for <em>Lahore</em> businesses that are tired of WhatsApp chaos',
+    lead: 'From restaurants on MM Alam Road to clinics, schools and housing societies across the city, Lahore businesses run on WhatsApp groups and notebooks. We build the one tool that cleans up your biggest mess, at a fixed price.',
+    local: [
+      ['Food city, food orders', 'Lahore restaurants and cloud kitchens juggle aggregator tablets, phone calls and WhatsApp orders at once. Our ordering assistant puts WhatsApp orders on a kitchen screen with three buttons, and keeps your regulars off the commission.'],
+      ['Clinics, hospitals and schools', 'Appointment booking for clinics, hospital management for private hospitals, and attendance and admissions software for schools and colleges, all shaped around the forms and routines you already use.'],
+      ['Housing societies and plazas', 'Residents report complaints by scanning a QR code at the gate, lift or block; supervisors see only their own area, and management finally sees which block keeps breaking.']
+    ],
+    top: ['restaurant-ordering-app', 'clinic-appointment-app', 'maintenance-management-software', 'school-admissions-software', 'whatsapp-order-management', 'hospital-management-software'],
+    faqs: [['Do you have an office in Lahore?', 'No, and we don’t need one to start: the Problem Hunt is a 30-minute call, and we plan any on-site set-up with you.'], ['Can you work with our existing POS or software?', 'We look at what you already use during the audit and connect to it where it can share data.'], ['How fast can we go live?', 'A clickable prototype in 1 to 2 weeks after the audit, and live in weeks, not months.']]
+  },
+  {
+    market: 'pakistan', slug: 'karachi', name: 'Karachi',
+    title: 'Custom Software Development in Karachi for SMEs | xuMax',
+    desc: 'Custom business apps for Karachi distributors, restaurants, towers, clinics and online sellers: order taking, maintenance and WhatsApp ordering. Fixed price.',
+    h1: 'Custom business apps for <em>Karachi</em>, built around how you already work',
+    lead: 'Karachi’s distributors, restaurants, towers and online sellers move fast and lose track of orders and jobs in chats. We build simple tools with three buttons that your staff can use on day one.',
+    local: [
+      ['Distributors and wholesalers', 'Sales reps take orders on a phone app instead of paper, and the warehouse sees them instantly, with credit limits and today’s route in one place.'],
+      ['Towers, apartments and offices', 'Residents and tenants report water, lift and electrical problems by QR; maintenance teams close jobs with a photo, and management sees response times by building.'],
+      ['Restaurants and online sellers', 'WhatsApp ordering with a kitchen screen for restaurants, and order tracking with payment links for Instagram and WhatsApp sellers.']
+    ],
+    top: ['sales-order-app', 'maintenance-management-software', 'restaurant-ordering-app', 'whatsapp-order-management', 'clinic-appointment-app', 'custom-business-software'],
+    faqs: [['Do you work with Karachi businesses remotely?', 'Yes. The Problem Hunt, audit and prototype reviews happen over calls, WhatsApp and screen-shares, and we plan any on-site set-up with you.'], ['Can reps use it with poor signal?', 'Tell us where your reps work during the audit and we design for the connection they really have.'], ['Who owns the app?', 'We agree ownership, hosting and support in writing before the build starts.']]
+  },
+  {
+    market: 'pakistan', slug: 'islamabad', name: 'Islamabad & Rawalpindi',
+    title: 'Software Company in Islamabad & Rawalpindi for SMEs | xuMax',
+    desc: 'Custom software and AI tools for schools, hospitals, clinics, offices and housing societies in Islamabad and Rawalpindi. Campus, booking and maintenance apps. Fixed price.',
+    h1: 'Custom software for <em>Islamabad and Rawalpindi</em>',
+    lead: 'Schools, colleges, hospitals, offices and housing societies in the twin cities need simple tools, not 200-page systems. We build the one your team will actually use.',
+    local: [
+      ['Schools, colleges and academies', 'Admissions and enquiry tracking, daily attendance with 75% alerts, and staff transport logs for campuses with many buses and vans.'],
+      ['Hospitals and clinics', 'Appointment booking for clinics and specialists, and hospital management covering OPD, admissions and a live bed board.'],
+      ['Offices, NGOs and housing societies', 'Maintenance and complaint apps for societies and office buildings, and custom internal tools for teams that are drowning in spreadsheets.']
+    ],
+    top: ['school-admissions-software', 'college-attendance-software', 'clinic-appointment-app', 'hospital-management-software', 'maintenance-management-software', 'custom-business-software'],
+    faqs: [['Do you cover both Islamabad and Rawalpindi?', 'Yes, and the rest of the region. The Problem Hunt is a call, so distance doesn’t matter.'], ['Can it handle several branches?', 'Yes. Each branch keeps its own data and head office sees all of them together.'], ['How much does it cost?', 'Fixed price, agreed after a one-week audit, before any build starts.']]
+  }
+];
+
+module.exports = { services, markets, combos, cities };

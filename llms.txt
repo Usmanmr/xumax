@@ -20,6 +20,10 @@
 - [Factory Downtime Tracker](https://www.xumax.site/services/factory-downtime-tracker/): Know which line is down, who is fixing it and how long it really took. A downtime tracker for factories and industrial units, with shift reports from voice notes.
 - [Sales Rep Order App for Distributors](https://www.xumax.site/services/sales-order-app/): Reps take orders shop by shop on their phone: no paper, no lost slips, live stock. An order booking app for distributors and FMCG field teams.
 - [Gym & Club Member App](https://www.xumax.site/services/gym-member-app/): Check-ins by QR, renewal reminders and trainer bookings in one simple app for gyms, fitness studios and clubs.
+- [Hospital Management Software](https://www.xumax.site/services/hospital-management-software/): Hospital management software for private and teaching hospitals: OPD, admissions, a live bed board, OT schedule, pharmacy stock and automatic reports.
+- [College Attendance & Campus Management Software](https://www.xumax.site/services/college-attendance-software/): Attendance software for medical, nursing and other colleges: mark a class on a phone, live percentages, 75% alerts, clinical rotations and multi-campus reports.
+- [Staff Transport & Pick-and-Drop Software](https://www.xumax.site/services/staff-transport-software/): MaxVehicleManager runs staff pick and drop for hospitals, colleges, factories and schools: routes, drivers and a time-stamped log of who was picked up, where and when.
+- [WhatsApp & Instagram Order Management](https://www.xumax.site/services/whatsapp-order-management/): MaxOrderManager: order tracking, payment links and delivery status for small businesses that sell on WhatsApp groups, Instagram and Facebook. No more lost orders in chats.
 - [Websites & Scroll-Stopping Reels](https://www.xumax.site/services/websites-and-reels/): Fast, good-looking business websites and scroll-stopping reels for Instagram, TikTok and Facebook, from the team that builds your business tools.
 - [Custom Business Software & AI Tools](https://www.xumax.site/services/custom-business-software/): Custom-built software and AI tools for small and medium businesses: fixed price, live in weeks, zero training needed. Built around how you already work.
 
@@ -33,6 +37,19 @@
 - [Bahrain](https://www.xumax.site/bahrain/): Maintenance, ordering and custom business apps for SMEs in Manama, Muharraq and Riffa. Fixed price, live in weeks, no per-user fees.
 - [Oman](https://www.xumax.site/oman/): Maintenance, hotel housekeeping, ordering and custom business apps for SMEs in Muscat, Sohar and Salalah. Fixed price, live in weeks.
 - [USA](https://www.xumax.site/usa/): Custom maintenance, ordering, booking and operations apps for US small and medium businesses. Fixed price, live in weeks, at a fraction of US agency cost.
+- [Faisalabad](https://www.xumax.site/pakistan/faisalabad/): Custom software for Faisalabad hospitals, colleges, textile mills and traders, from the team already building hospital and campus apps here. Fixed price.
+- [Lahore](https://www.xumax.site/pakistan/lahore/): Custom apps and AI tools for Lahore restaurants, hospitals, schools, housing societies and shops. WhatsApp ordering, maintenance, booking and campus software. Fixed price.
+- [Karachi](https://www.xumax.site/pakistan/karachi/): Custom business apps for Karachi distributors, restaurants, towers, clinics and online sellers: order taking, maintenance and WhatsApp ordering. Fixed price.
+- [Islamabad & Rawalpindi](https://www.xumax.site/pakistan/islamabad/): Custom software and AI tools for schools, hospitals, clinics, offices and housing societies in Islamabad and Rawalpindi. Campus, booking and maintenance apps. Fixed price.
+
+## Guides
+
+- [How to Stop Losing Maintenance Complaints in WhatsApp Groups](https://www.xumax.site/guides/maintenance-complaints-whatsapp-group/): Why maintenance requests get lost in WhatsApp groups, and a simple system to log, assign and close every complaint, for hospitals, campuses, societies and offices.
+- [WhatsApp Food Ordering for Restaurants, Commission-Free](https://www.xumax.site/guides/restaurant-whatsapp-ordering-without-commission/): How restaurants and cloud kitchens can take orders on WhatsApp without losing them, send them to a kitchen screen, and keep loyal customers off aggregator commission.
+- [Custom Software or Off-the-Shelf? A Practical Guide for SMEs](https://www.xumax.site/guides/custom-software-vs-off-the-shelf/): When a small business should buy ready-made software and when custom software is worth it: cost, fit, training, ownership and a simple checklist to decide.
+- [Tracking the 75% Attendance Rule in Colleges Without Spreadsheets](https://www.xumax.site/guides/college-attendance-75-percent-rule/): How colleges can track minimum attendance in real time, warn students before they fall short and cover clinical rotations, without end-of-term spreadsheets.
+- [How Clinics Can Reduce No-Shows and Double Bookings](https://www.xumax.site/guides/reduce-clinic-no-shows/): How clinics, dentists and specialists can cut no-shows, stop double bookings and free the front desk, with WhatsApp confirmations, reminders and a live day view.
+- [How to Make Your Family Shajra Online, in Urdu or English](https://www.xumax.site/guides/how-to-make-family-shajra-online/): Build your family shajra online, step by step: what to ask your elders, kinship terms like Dada, Nani, Chacha and Khala, photos, and keeping it private.
 
 ## Max apps
 
@@ -49,3 +66,5 @@
 ## Contact
 
 - Book a free Problem Hunt: https://www.xumax.site/#contact
+- Email: cto@xumax.site
+- Phone: +92 323 888 6848

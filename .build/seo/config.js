@@ -5,12 +5,12 @@ module.exports = {
   name: 'xuMax interActive',
   shortName: 'xuMax',
   tagline: 'Easy custom-built AI tools for small and medium businesses.',
-  lastmod: '2026-11-02',
+  lastmod: '2026-11-30',
 
   // Real business details. Google penalises fake or virtual addresses, so only add what is true.
-  email: '',          // e.g. 'hello@xumax.site'
-  phone: '',          // international format, e.g. '+92 300 1234567'
-  whatsapp: '',       // digits only with country code, e.g. '923001234567' (adds a WhatsApp button)
+  email: 'cto@xumax.site',
+  phone: '+92 323 888 6848',
+  whatsapp: '923238886848', // digits only with country code (adds a WhatsApp button)
   office: {
     street: '',       // e.g. '12 Main Boulevard, Gulberg III'
     city: '',         // e.g. 'Lahore'

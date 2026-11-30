@@ -1,0 +1,50 @@
+# Pull another of the owner's GitHub repositories into its cPanel Git checkout
+# (for subdomain sites such as usm.xumax.site that live in their own repo).
+# Reuses this repository's CPANEL_USER and CPANEL_TOKEN secrets. Run it from the
+# Actions tab or: gh workflow run update-subsite.yml -f repo=usm
+name: Update a subsite on cPanel
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "GitHub repository name under Usmanmr whose cPanel checkout to pull (e.g. usm)"
+        required: true
+        default: usm
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CPANEL_HOST: https://wp1118.hostgator.com:2083
+      CPANEL_USER: ${{ secrets.CPANEL_USER }}
+      CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+      REPO: ${{ inputs.repo }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Pull the latest main on cPanel
+        run: |
+          set -euo pipefail
+          api() { curl -sS --fail-with-body --max-time 90 \
+                    -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}" \
+                    --get "${CPANEL_HOST}/execute/$1" "${@:2}"; }
+          # find the checkout cloned from github.com/Usmanmr/<repo>
+          list=$(api VersionControl/retrieve)
+          root=$(echo "$list" | jq -r --arg r "$REPO" '[.data[] | select((.source_repository.url // "") | test("github\\.com[/:]Usmanmr/" + $r + "(\\.git)?$"; "i"))][0].repository_root // empty')
+          if [ -z "$root" ]; then
+            echo "::error::No cPanel checkout of Usmanmr/${REPO}. Checkouts: $(echo "$list" | jq -c '[.data[] | {repository_root, url: .source_repository.url}]')"
+            exit 1
+          fi
+          echo "Checkout: $root"
+          want=$(gh api "repos/Usmanmr/${REPO}/commits/main" --jq .sha)
+          res=$(api VersionControl/update --data-urlencode "repository_root=${root}" --data-urlencode "branch=main")
+          if [ "$(echo "$res" | jq -r '.status')" != "1" ]; then
+            echo "::error::cPanel refused the update: $(echo "$res" | jq -c '.errors')"; exit 1
+          fi
+          for i in 1 2 3 4 5 6; do
+            head=$(api VersionControl/retrieve | jq -r --arg p "$root" '.data[] | select(.repository_root == $p) | .last_update.identifier // empty')
+            if [ "$head" = "$want" ]; then echo "Live at ${head:0:7}"; exit 0; fi
+            echo "cPanel reports ${head:-nothing yet}, waiting for ${want:0:7}…"; sleep 5
+          done
+          echo "::error::cPanel did not reach ${want:0:7} (it reports ${head:-nothing})"; exit 1

@@ -10,7 +10,7 @@ const site = {
 const wa = (msg) => 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(msg);
 const mail = (subject, body) => 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
-// MaxFamilyTree is live at its own subdomain (the app is framed there; its landing page sits beside it)
+// MaxFamilyTree is live at its own subdomain: the landing page is the front door, the framed app sits beside it
 const MFT = 'https://mft.xumax.site/';
 
 // every Max app, in the order the homepage shows them (used for the cross-links at the foot of each page)
@@ -21,7 +21,7 @@ const family = [
   { key: 'mhm', code: 'mHm', name: 'MaxHospitalManager', c: '#d42a3c', d: '#85101f', url: site.domain + '/mhm/' },
   { key: 'mvm', code: 'mVm', name: 'MaxVehicleManager', c: '#62e3b1', d: '#13926a', url: site.domain + '/mvm/' },
   { key: 'myt', code: 'mYt', name: 'MaxYoutify', c: '#b9835a', d: '#6f4528', url: 'https://myt.xumax.site' },
-  { key: 'mft', code: 'mFt', name: 'MaxFamilyTree', c: '#ffc94f', d: '#d98a12', url: MFT + 'maxfamilytree.html' },
+  { key: 'mft', code: 'mFt', name: 'MaxFamilyTree', c: '#ffc94f', d: '#d98a12', url: MFT },
   { key: 'mom', code: 'mOm', name: 'MaxOrderManager', c: '#ff5fc8', d: '#b8238f', url: site.domain + '/mom/' },
   { key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#2bb3a0', d: '#0c6e62', url: site.domain + '/mam/' }
 ];
@@ -149,8 +149,9 @@ const apps = [
   {
     key: 'mft', code: 'mFt', name: 'MaxFamilyTree', c: '#ffc94f', d: '#d98a12', on: '#2b1800',
     seeAlso: [['/guides/how-to-make-family-shajra-online/', 'Guide: how to make your family shajra online']],
-    // live on its own subdomain: mft.xumax.site frames the app, the landing page is maxfamilytree.html
-    file: 'maxfamilytree.html', url: MFT + 'maxfamilytree.html', appUrl: MFT, appLabel: 'Open MaxFamilyTree',
+    // live on its own subdomain: mft.xumax.site is this landing page, and mft.xumax.site/maxfamilytree.html
+    // frames the live app, so visitors meet the story first and the app is one click away
+    url: MFT, appUrl: MFT + 'maxfamilytree.html', frameFile: 'maxfamilytree.html', appLabel: 'Open MaxFamilyTree',
     live: { src: 'https://maxfamilytree.ai.studio/', bg: '#FBF8F1' },
     fonts: '&family=Noto+Nastaliq+Urdu:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600',
     page: mftPage, css: mftPage.css,

@@ -177,11 +177,11 @@ const guides = [
         'A family tree contains names, relationships, photos and hometowns. It belongs to your family, not to the public internet. Choose a tool where your tree is private to your own account by default.'
       ]],
       ['Try MaxFamilyTree', [
-        '<a href="https://mft.xumax.site/maxfamilytree.html">MaxFamilyTree</a> is built for exactly this: a canvas you can pan and zoom, a photo for every person, relations named in Urdu and English, search, filters and printing, private to your Google account. Open it at <a href="https://mft.xumax.site/">mft.xumax.site</a>.'
+        '<a href="https://mft.xumax.site/">MaxFamilyTree</a> is built for exactly this: a canvas you can pan and zoom, a photo for every person, relations named in Urdu and English, search, filters and printing, private to your Google account. Open it at <a href="https://mft.xumax.site/">mft.xumax.site</a>.'
       ]]
     ],
     tools: [],
-    apps: [['MaxFamilyTree (mFt)', 'https://mft.xumax.site/maxfamilytree.html', 'Your family’s shajra online, in English or Urdu. Live at mft.xumax.site.']],
+    apps: [['MaxFamilyTree (mFt)', 'https://mft.xumax.site/', 'Your family’s shajra online, in English or Urdu. Live at mft.xumax.site.']],
     faqs: [['Can I write names in Urdu?', 'Yes. In MaxFamilyTree names can be written in Urdu, English or both, and Urdu is shown in Nastaliq.'], ['Who can see my family tree?', 'In MaxFamilyTree, only you, when signed in to your own account.']]
   }
 ];

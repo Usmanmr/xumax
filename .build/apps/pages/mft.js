@@ -1,4 +1,4 @@
-// MaxFamilyTree landing page (mft.xumax.site/maxfamilytree.html): its own design on the shared app-page
+// MaxFamilyTree landing page (mft.xumax.site/, the front door; the app itself is framed at /maxfamilytree.html): its own design on the shared app-page
 // shell (header, Max app menu, theme switch, footer). build.js calls this for the page's <main>.
 // Hooks, in order: 1) keep your family off public social media, 2) teach the next generation their roots
 // in Urdu and English, 3) know the relatives who live in other cities and countries.

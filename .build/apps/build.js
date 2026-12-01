@@ -435,8 +435,8 @@ ${demo.js ? `(${demo.js.toString()})(document.getElementById('demo'));` : ''}</s
 `;
 }
 
-// An app that is live elsewhere (a.live.src) is shown at its own subdomain inside a full-window frame,
-// so visitors keep seeing <app>.xumax.site in the address bar. The landing page moves to a.file.
+// An app that is live elsewhere (a.live.src) is shown on its own subdomain inside a full-window frame
+// (a.frameFile, beside the landing page), so visitors keep seeing <app>.xumax.site in the address bar.
 function frame(a) {
   const origin = new URL(a.live.src).origin;
   return `<!doctype html>
@@ -447,6 +447,7 @@ function frame(a) {
 <title>${esc(a.name)}</title>
 <meta name="description" content="${esc(a.desc)}">
 <link rel="canonical" href="${a.appUrl}">
+<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="${a.live.bg}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${site.domain}/apple-touch-icon.png">
@@ -475,13 +476,13 @@ let n = 0;
 for (const a of apps) {
   const dir = path.join(ROOT, a.key);
   fs.mkdirSync(dir, { recursive: true });
-  put(path.join(dir, a.file || 'index.html'), render(a));
+  put(path.join(dir, 'index.html'), render(a));
   if (a.live) {
-    put(path.join(dir, 'index.html'), frame(a));
+    put(path.join(dir, a.frameFile), frame(a));
     put(path.join(dir, 'favicon.svg'), favicon(a));
     // the subdomain's own robots.txt and sitemap (its docroot is this folder)
-    put(path.join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${a.appUrl}sitemap.xml\n`);
-    put(path.join(dir, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[a.appUrl, '0.8'], [pageUrl(a), '0.8']].map(([u, p]) => `  <url><loc>${u}</loc><priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n');
+    put(path.join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', a.url).href}\n`);
+    put(path.join(dir, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[pageUrl(a), '0.8']].map(([u, p]) => `  <url><loc>${u}</loc><priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n');
   }
   n++;
 }

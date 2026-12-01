@@ -49,7 +49,7 @@ const serviceLd = (s, area, p) => ({
 const ld = (graph) => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') + '</script>';
 
 // ---------- shared markup ----------
-const APPS = [['MaxPerts', '/mxp/'], ['MaxWorkManager', 'https://mwm.xumax.site'], ['MaxCampusManager', '/mcm/'], ['MaxHospitalManager', '/mhm/'], ['MaxVehicleManager', '/mvm/'], ['MaxOrderManager', '/mom/'], ['MaxAppointmentManager', '/mam/'], ['MaxFamilyTree', 'https://mft.xumax.site/maxfamilytree.html'], ['MaxYoutify', 'https://myt.xumax.site']];
+const APPS = [['MaxPerts', '/mxp/'], ['MaxWorkManager', 'https://mwm.xumax.site'], ['MaxCampusManager', '/mcm/'], ['MaxHospitalManager', '/mhm/'], ['MaxVehicleManager', '/mvm/'], ['MaxOrderManager', '/mom/'], ['MaxAppointmentManager', '/mam/'], ['MaxFamilyTree', 'https://mft.xumax.site/'], ['MaxYoutify', 'https://myt.xumax.site']];
 const waLink = C.whatsapp ? 'https://wa.me/' + C.whatsapp.replace(/\D/g, '') : '';
 function head(p, title, desc, graph) {
   return `<!doctype html>

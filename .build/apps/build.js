@@ -336,7 +336,8 @@ const FEAT_IC = {
 const fi = (k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (FEAT_IC[k] || FEAT_IC.bolt) + '</svg>';
 
 function render(a) {
-  const demo = require('./demos/' + a.key + '.js');
+  // an app with its own page design (a.page) supplies the whole <main>; it has no demo
+  const demo = a.page ? { html: '', css: '', js: null } : require('./demos/' + a.key + '.js');
   const waMain = wa(a.waMsg), mailMain = mail(a.mailSubject, a.waMsg);
   const openApp = (label) => a.appUrl ? `<a class="btn btn-app" href="${a.appUrl}">${IC.out}${label || a.appLabel}</a>` : '';
   const others = family.filter((f) => f.key !== a.key);
@@ -384,7 +385,7 @@ function render(a) {
 <header class="hd"><div class="wrap">
   <button type="button" class="mb-btn" aria-label="Switch Max app" aria-expanded="false" aria-controls="appnav">${MB(true)}<span class="mb-badge" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="1" width="4" height="4" rx="1.2"/><rect x="7" y="1" width="4" height="4" rx="1.2"/><rect x="1" y="7" width="4" height="4" rx="1.2"/><rect x="7" y="7" width="4" height="4" rx="1.2"/></svg></span></button>
   <a class="brand-t" href="${site.domain}/" aria-label="xuMax interActive home"><b>xuMax</b><span>interActive</span></a>
-  <nav aria-label="Page"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#features">Features</a>${(a.nav || []).map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}<a href="#faq">FAQ</a></nav>
+  <nav aria-label="Page">${a.navAll ? a.navAll.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('') : `<a href="#demo">Demo</a><a href="#how">How it works</a><a href="#features">Features</a>${(a.nav || []).map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}<a href="#faq">FAQ</a>`}</nav>
   <button type="button" class="theme" aria-label="Switch between light and dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   ${a.appUrl ? `<a class="btn btn-app" href="${a.appUrl}">${IC.out}<span>Open the app</span></a>` : `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}<span>WhatsApp us</span></a>`}
 </div></header>
@@ -395,7 +396,7 @@ function render(a) {
   <div class="appnav-f"><a href="${site.domain}/" style="--c:#ff6b45;--d:#d9481f"><i>${MB(false)}</i><span><b>xuMax home</b><small>Custom software and AI tools</small></span></a></div>
 </nav>
 <main>
-<section class="hero"><div class="wrap">
+${a.page ? a.page({ a, fi, IC, esc, icon, openApp, waMain, mailMain, site, hasBot, others }) : `<section class="hero"><div class="wrap">
   <div class="rv">
     <div class="app-id"><span class="tile">${icon(a.key)}</span><div><div class="app-name">${esc(a.name)}</div><div class="meta"><span class="tag">${a.code}</span><span class="sector">${esc(a.sector)}</span>${(a.badges || []).map(([cls, t]) => `<span class="st ${cls}">${t}</span>`).join('')}</div></div></div>
     <h1>${a.h1}</h1>
@@ -422,13 +423,13 @@ ${sec('faq', 'Questions', 'Good to know', '', `<div class="faq rv">${a.faq.map((
   ${hasBot ? '<img class="cta-bot" src="img/maxbot.webp" alt="" width="150" height="177" loading="lazy">' : ''}
 </div></div></section>
 <section id="family"><div class="wrap"><div class="sh rv"><span class="kick">The Max family</span><h2>More apps from xuMax</h2><p>Each one is built around how a business already works, and they can share data with each other.</p>${a.seeAlso ? '<p class="see">Also see: ' + a.seeAlso.map(([h, t]) => `<a href="${site.domain}${h}">${t}</a>`).join(' · ') + '</p>' : ''}</div>
-<div class="fam rv">${others.map((f) => `<a href="${f.url}" style="--c:${f.c};--d:${f.d}"${/^https:\/\/(mwm|myt)\./.test(f.url) ? ' target="_blank" rel="noopener"' : ''}><i>${icon(f.key)}</i><span><b>${f.code}</b><small>${f.name}</small></span></a>`).join('')}</div></div></section>
+<div class="fam rv">${others.map((f) => `<a href="${f.url}" style="--c:${f.c};--d:${f.d}"${/^https:\/\/(mwm|myt)\./.test(f.url) ? ' target="_blank" rel="noopener"' : ''}><i>${icon(f.key)}</i><span><b>${f.code}</b><small>${f.name}</small></span></a>`).join('')}</div></div></section>`}
 </main>
 <footer><div class="wrap"><span>${a.name} is a product of <a href="${site.domain}/">xuMax interActive</a>.</span><span><a href="${waMain}" target="_blank" rel="noopener">WhatsApp ${site.phone}</a> · <a href="${mailMain}">${site.email}</a></span></div></footer>
 <dialog class="lb" id="lb" aria-label="Screenshot"><img alt=""><p></p></dialog>
 <div class="mbar">${a.appUrl ? openApp('Open the app') + `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>` : `<a class="btn btn-wa" href="${waMain}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a><a class="btn btn-app" href="${mailMain}">${IC.mail}Email</a>`}</div>
 <script>(${SHARED_JS.toString()})();
-(${demo.js.toString()})(document.getElementById('demo'));</script>
+${demo.js ? `(${demo.js.toString()})(document.getElementById('demo'));` : ''}</script>
 </body>
 </html>
 `;

@@ -31,6 +31,8 @@ const WA_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCo
 const MAIL_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>';
 
 // MaxPerts, the flagship, has its own content file with the investor story
+// MaxFamilyTree has its own page design
+const mftPage = require('./pages/mft.js');
 const mxp = require('./mxp.js')({ site, wa, mail, WA_IC, MAIL_IC });
 
 const apps = [
@@ -150,25 +152,18 @@ const apps = [
     // live on its own subdomain: mft.xumax.site frames the app, the landing page is maxfamilytree.html
     file: 'maxfamilytree.html', url: MFT + 'maxfamilytree.html', appUrl: MFT, appLabel: 'Open MaxFamilyTree',
     live: { src: 'https://maxfamilytree.ai.studio/', bg: '#FBF8F1' },
-    fonts: '&family=Noto+Nastaliq+Urdu:wght@500;600',
+    fonts: '&family=Noto+Nastaliq+Urdu:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600',
+    page: mftPage, css: mftPage.css,
+    navAll: [['private', 'Privacy'], ['roots', 'Roots'], ['live', 'The app'], ['next', 'Coming next'], ['faq', 'FAQ']],
     sector: 'Family & heritage', category: 'LifestyleApplication', os: 'Web: phone, tablet and computer',
     badges: [['live', 'Live']],
-    title: 'MaxFamilyTree: build your family shajra online, in English and Urdu | xuMax',
-    desc: 'MaxFamilyTree is a private online family tree for your shajra: a canvas you can pan and zoom, a photo for every person, relations named for you (Dada, Nani, Chacha, Khala), search, filters and print, in English or Urdu. Live at mft.xumax.site.',
-    h1: 'Your family’s <em>shajra</em>, safe for every generation',
+    title: 'MaxFamilyTree: Private Family Tree & Shajra, Off Social Media | xuMax',
+    desc: 'Keep your family off Facebook, Instagram and Snapchat. A private family tree on encrypted servers, no ads, no strangers, with relations in Urdu and English.',
+    h1: 'Your family is not <em>content</em> for social media',
     lead: 'Build your family tree on a canvas you can pan and zoom, add a photo for every person, and let MaxFamilyTree work out who is Dada, Nani, Chacha or Khala. In English or Urdu, and private to your own account.',
     note: 'Live now at <a href="' + MFT + '">mft.xumax.site</a>. All you need is a Google account.',
     waMsg: 'Hi xuMax, I’m using MaxFamilyTree and I have a question.', mailSubject: 'MaxFamilyTree',
     nav: [['live', 'The app'], ['shajra', 'Shajra']],
-    before: `<section id="live"><div class="wrap"><div class="sh rv"><span class="kick">The live app</span><h2>Open it, sign in, start your tree</h2><p>Real screens from MaxFamilyTree at <a href="${MFT}">mft.xumax.site</a>. Tap one to see it bigger.</p></div>
-<div class="lv rv">
-  <button type="button" class="shot lv-a"><span class="im"><img src="img/live-home.webp" alt="MaxFamilyTree opening screen with a sample family tree" width="1920" height="1080" loading="lazy"></span><figcaption><b>Trace anyone back to you</b><small>Pick a card and the line to you lights up, with the relation named</small></figcaption></button>
-  <button type="button" class="shot lv-p"><span class="im"><img src="img/live-phone.webp" alt="MaxFamilyTree on a phone" width="780" height="1688" loading="lazy"></span><figcaption><b>On your phone</b><small>The same tree, sized for a small screen</small></figcaption></button>
-  <button type="button" class="shot lv-u"><span class="im"><img src="img/live-urdu.webp" alt="MaxFamilyTree in Urdu" width="1920" height="1080" loading="lazy"></span><figcaption><b>اردو میں بھی</b><small>Switch the whole app to Urdu, written in Nastaliq</small></figcaption></button>
-  <button type="button" class="shot lv-k"><span class="im"><img src="img/live-kin.webp" alt="Photo and kinship features of MaxFamilyTree" width="1848" height="365" loading="lazy"></span><figcaption><b>Photos and kinship terms</b><small>One portrait per person; Chacha, Phupho, Mamu and Khala worked out for you</small></figcaption></button>
-</div>
-<div class="lv-go rv"><a class="btn btn-app" href="${MFT}">Open MaxFamilyTree</a><span>mft.xumax.site · nothing to install</span></div>
-</div></section>`,
     howTitle: 'Start with yourself. Add your parents. <em>The rest follows.</em>', howSub: 'Start in minutes with the people closest to you, then grow the tree whenever you have time.',
     steps: [
       ['Sign in with Google', 'Your Google account opens your own private space. The trees you make belong only to that account.'],
@@ -188,35 +183,22 @@ const apps = [
       ['phone', 'Phone, tablet or computer', 'Open it in any modern browser. The layout adapts to the screen in your hand.'],
       ['link', 'Nothing to install', 'It lives at mft.xumax.site. Bookmark it or add it to your home screen.']
     ],
-    after: ({ fi }) => `<section id="kin"><div class="wrap"><div class="sh rv"><span class="kick">Kinship, the way we say it</span><h2>It knows who is <em>who</em></h2><p>Connect parents, spouses and children once. MaxFamilyTree names the relation for you, in the words your family actually uses.</p></div>
-<div class="kin rv">${[['دادا', 'Dada', 'Father’s father'], ['دادی', 'Dadi', 'Father’s mother'], ['نانا', 'Nana', 'Mother’s father'], ['نانی', 'Nani', 'Mother’s mother'], ['چچا', 'Chacha', 'Father’s brother'], ['پھوپھو', 'Phupho', 'Father’s sister'], ['ماموں', 'Mamu', 'Mother’s brother'], ['خالہ', 'Khala', 'Mother’s sister']].map(([u, r, e]) => `<div class="card kc"><span class="ur" lang="ur" dir="rtl">${u}</span><b>${r}</b><small>${e}</small></div>`).join('')}</div>
-</div></section>
-<section id="shajra"><div class="wrap"><div class="sj rv">
-  <div class="sh"><span class="kick">What is a shajra?</span><h2>A tree of ancestry, <em>kept for the next generation</em></h2><p class="ur-t" lang="ur" dir="rtl">شجرۂ نسب</p></div>
-  <div class="sj-t"><p>A <b>shajra-e-nasab</b>, often just called a shajra, is a written record of lineage: literally, a tree of ancestry. For generations, families across Pakistan have kept them in notebooks, family registers and framed charts, to preserve the names of elders and how every branch connects.</p><p>When relatives move between villages, cities and countries, spoken memories fade faster than anyone expects. A clear shajra helps children and grandchildren know their grandparents, aunts, uncles and cousins, and the family story they belong to. MaxFamilyTree keeps that record safe, searchable and easy to add to.</p></div>
-</div></div></section>
-<section id="next"><div class="wrap"><div class="sh rv"><span class="kick">Made for family, not for followers</span><h2>Coming <em>next</em></h2><p>What you add is for your family only: not friends, not the public. These are planned and not available yet.</p></div>
-<div class="grid g4">${[['link', 'Connected families', 'Link your tree with your relatives’ trees so branches stay in step.'], ['map', 'Explore your roots', 'Trace villages, cities and branches across generations.'], ['star', 'Memories', 'Share photos of weddings, Eid and family events here instead of in WhatsApp groups.'], ['bell', 'Family updates', 'News and milestones only your family can see.']].map(([ic, t, p], i) => `<div class="card feat soon rv" style="transition-delay:${i * 70}ms"><span class="dot">${fi(ic)}</span><span class="st">Coming soon</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
-</div></section>`,
-    css: `.lv{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:18px;align-items:start}.lv .shot .im{background:#FBF8F1}.lv-p{grid-row:span 2}.lv-k{grid-column:1}.lv-go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}.lv-go span{color:var(--mut);font-weight:800;font-size:14.5px}
-.shot figcaption small{display:block;color:var(--mut);font-weight:700;font-size:13.5px;margin-top:3px}
-.kin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.kc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:20px 22px}.kc .ur,.ur-t{font-family:'Noto Nastaliq Urdu',serif;font-weight:600;line-height:2;color:var(--pjt)}.kc .ur{font-size:26px;align-self:flex-end;margin:-6px 0 0}.kc b{font-size:18px}.kc small{color:var(--mut);font-weight:700;font-size:14px}
-.sj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}.sj .sh{margin:0}.sj h2{margin-bottom:6px}.sh .ur-t{font-size:34px;margin:4px 0 0;text-align:left}.sj-t p{color:var(--mut);font-size:16.5px;margin-bottom:14px}.sj-t b{color:var(--fg)}
-.soon .st{display:inline-block;margin:0 0 10px}.soon .dot{margin-bottom:14px}
-@media (max-width:900px){.lv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lv-a,.lv-u,.lv-k{grid-column:1 / -1}.lv-p{grid-row:auto;grid-column:1 / -1;max-width:300px;justify-self:center}.kin{grid-template-columns:repeat(2,minmax(0,1fr))}.sj{grid-template-columns:minmax(0,1fr);gap:18px}}`,
     whoTitle: 'For families who want to remember',
     who: ['Families keeping a shajra', 'Elders who know the old names', 'Children and grandchildren learning the family story', 'Relatives spread across cities and countries', 'Anyone planning a wedding or a family reunion'],
     faq: [
-      ['Where do I open it?', 'At mft.xumax.site, in any modern browser on a phone, tablet or computer. There is nothing to install.'],
-      ['What do I need to start?', 'Just a Google account. Sign in, add yourself and your parents, and build out the rest at your own pace.'],
-      ['Who can see my tree?', 'Only you, when you are signed in to your own account. Every tree is private to the Google account that created it.'],
-      ['Can I write names in Urdu?', 'Yes. You can write names in Urdu, English, or both, and Urdu text is displayed in Nastaliq with clean spacing on your cards.'],
-      ['How many photos can I add?', 'One photo per person, in JPG, PNG or WEBP format under 1 MB. You can replace or remove a photo any time.'],
-      ['Can my relatives see my tree?', 'Not yet. Right now your tree is strictly private to your own account. Connected families is coming soon.'],
-      ['Can I print it?', 'Yes. Print your shajra straight from the toolbar, so elders can read it on paper without a screen.'],
-      ['Can xuMax build something like this for us?', 'Yes. MaxFamilyTree is one of the Max apps xuMax builds. If your clan, community or organisation needs a private family or member register, message us.']
+      ['Who can see my tree?', 'Only you, when you are signed in to your own account. Every tree is private to the Google account that created it, and nothing is ever posted publicly.', 'shield'],
+      ['Are there ads? Is our data sold?', 'No. MaxFamilyTree has no ads, and your family’s data is not sold or used for advertising.', 'noads'],
+      ['Where is our family data kept?', 'On Google Cloud servers, encrypted in transit and at rest. Only the account that created a tree can open it.', 'cloud'],
+      ['Is there an algorithm or bot deciding who sees our family?', 'No. There is no feed, and nothing is shown to anyone outside your account. The tree is kept by the person who builds it, usually the head of the family.', 'crown'],
+      ['Will it teach my children the relations?', 'Yes. Link parents, spouses and children once, and MaxFamilyTree works out each relation and names it in Urdu and English: Dada, Nani, Chacha, Khala and the rest.', 'cap'],
+      ['Can I write names in Urdu?', 'Yes. You can write names in Urdu, English, or both, and Urdu text is displayed in Nastaliq with clean spacing on your cards.', 'lang'],
+      ['Can my relatives see my tree?', 'Not yet. Right now your tree is strictly private to your own account. Connected families is coming soon, so relatives can link their trees with yours.', 'users'],
+      ['Where do I open it?', 'At mft.xumax.site, in any modern browser on a phone, tablet or computer. There is nothing to install.', 'phone'],
+      ['What do I need to start?', 'Just a Google account. Sign in, add yourself and your parents, and build out the rest at your own pace.', 'usercheck'],
+      ['Can I print it?', 'Yes. Print your shajra straight from the toolbar, so elders can read it on paper without a screen.', 'print'],
+      ['Can xuMax build something like this for us?', 'Yes. MaxFamilyTree is one of the Max apps xuMax builds. If your clan, community or organisation needs a private family or member register, message us.', 'sparkle']
     ],
-    ctaTitle: 'Start your family tree today', ctaText: 'Open MaxFamilyTree, sign in with Google and add the first three cards: you and your parents. Questions or ideas? Message us.'
+    ctaTitle: 'Keep your family <em>in the family</em>', ctaText: 'Open MaxFamilyTree, sign in with Google and add the first three cards: you and your parents. Your tree stays private from the very first name.'
   },
   {
     key: 'mom', code: 'mOm', name: 'MaxOrderManager', c: '#ff5fc8', d: '#b8238f', on: '#fff',

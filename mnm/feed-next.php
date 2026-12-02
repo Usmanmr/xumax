@@ -324,9 +324,10 @@ function get_feed($targets, $cacheDir, $cacheFile, $maxAge) {
 // as {img, url}. Only stories in feeds this helper serves can be looked up: the app never sends addresses.
 if ($pic !== '') {
     if (!preg_match('/^[0-9a-f]{8}$/', $pic)) fail(400, 'Not a story fingerprint');
-    $key = 'pic|' . $pic . '|' . $targets[0];
+    $key = 'pic2|' . $pic . '|' . $targets[0];
     $hit = cache_get($key, 7 * 86400);
-    if ($hit !== null) json_out($hit, 86400);
+    // a found picture is kept for a week; "none found" only for an hour, then it looks again
+    if ($hit !== null && ($hit['img'] !== '' || cache_get($key, 3600) !== null)) json_out($hit, $hit['img'] !== '' ? 86400 : 600);
     $story = find_story(get_feed($targets, $cacheDir, $cacheFile, 86400), $pic);
     if (!$story) fail(404, 'Story not found');
     [$link, $title] = $story;

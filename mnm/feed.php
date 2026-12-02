@@ -16,7 +16,11 @@ $FEEDS = [
     'ign-tv'       => 'https://feeds.feedburner.com/ign/tv-articles',
     'gamespot'     => 'https://www.gamespot.com/feeds/game-news/',
     'gamespot-ent' => 'https://www.gamespot.com/feeds/entertainment-news/',
+    'variety'      => 'https://variety.com/feed/',
+    'thr'          => 'https://www.hollywoodreporter.com/feed/',
+    'deadline'     => 'https://deadline.com/feed/',
     'engadget'     => 'https://www.engadget.com/rss.xml',
+    'cnet'         => 'https://www.cnet.com/rss/news/',
     'apple'        => 'https://www.apple.com/newsroom/rss-feed.rss',
     'apple-tv'     => 'https://www.apple.com/tv-pr/news-feed.xml',
 ];

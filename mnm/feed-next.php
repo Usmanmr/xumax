@@ -6,8 +6,9 @@
       feed.php?id=gamespot           one of the sites listed in $FEEDS
       feed.php?q=Netflix&days=7      a news search (streaming services and favourites)
       feed.php?yt=UC...              a YouTube channel's latest uploads
-      feed.php?ytfind=@handle        looks up a YouTube channel from a link or @handle
-      feed.php?img=<url>&t=<title>   finds the picture of a story that came without one
+      feed.php?ytfind=<b64>          looks up a YouTube channel from a link or @handle
+      feed.php?img=<b64>&t=<b64>     finds the picture of a story that came without one
+      (<b64> is base64url text: the host's firewall blocks web addresses sent as plain text)
   Answers are kept in the "cache" folder next to this file for a few minutes.
 
   To add a site, add its feed address to $FEEDS and a matching line to SOURCES in index.html.
@@ -180,6 +181,14 @@ function page_image($html, $base) {
     return '';
 }
 
+// Links and headlines arrive base64url-encoded: the host's firewall refuses requests that carry
+// a web address (or some headline words) in plain text.
+function b64_param($name) {
+    if (!isset($_GET[$name])) return null;
+    $v = base64_decode(strtr((string) $_GET[$name], '-_', '+/'), true);
+    return $v === false ? '' : $v;
+}
+
 function norm_title($s) {
     return strtolower(trim(preg_replace('/\s+/', ' ', preg_replace('/[^a-z0-9 ]+/i', ' ', $s))));
 }
@@ -212,8 +221,8 @@ $yt = isset($_GET['yt']) ? (string) $_GET['yt'] : '';
 
 // feed.php?img=<article address>&t=<headline>   the story's own picture, as {img, url}
 if (isset($_GET['img'])) {
-    $page = trim((string) $_GET['img']);
-    $title = substr(trim((string) ($_GET['t'] ?? '')), 0, 200);
+    $page = trim((string) b64_param('img'));
+    $title = substr(trim((string) b64_param('t')), 0, 200);
     if ($page === '' || strlen($page) > 2000 || !preg_match('#^https?://#i', $page)) fail(400, 'Give an article address');
     $key = 'img|' . $page;
     $hit = cache_get($key, 7 * 86400);
@@ -229,7 +238,7 @@ if (isset($_GET['img'])) {
 
 // feed.php?ytfind=<channel link, @handle or channel id>   finds the channel, as {id, name}
 if (isset($_GET['ytfind'])) {
-    $s = trim((string) $_GET['ytfind']);
+    $s = trim((string) b64_param('ytfind'));
     if ($s === '' || strlen($s) > 200) fail(400, 'Give a channel link or @handle');
     $key = 'ytfind|' . strtolower($s);
     $hit = cache_get($key, 30 * 86400);

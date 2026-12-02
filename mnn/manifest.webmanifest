@@ -1,7 +1,7 @@
 {
-  "name": "mNm",
-  "short_name": "mNm",
-  "description": "Gaming, film, TV and tech news wall",
+  "name": "MaxNerdNews",
+  "short_name": "MNN",
+  "description": "MNN: games, films, Bollywood, AI, big tech and your YouTube channels, as a news channel",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

@@ -24,7 +24,7 @@ const family = [
   { key: 'mft', code: 'mFt', name: 'MaxFamilyTree', c: '#ffc94f', d: '#d98a12', url: MFT },
   { key: 'mom', code: 'mOm', name: 'MaxOrderManager', c: '#ff5fc8', d: '#b8238f', url: site.domain + '/mom/' },
   { key: 'mam', code: 'mAm', name: 'MaxAppointmentManager', c: '#2bb3a0', d: '#0c6e62', url: site.domain + '/mam/' },
-  { key: 'mnm', code: 'mNm', name: 'MaxNewsManager', c: '#7a35e8', d: '#3b1494', url: site.domain + '/mnm/' }
+  { key: 'mnn', code: 'mNn', name: 'MaxNerdNews', c: '#e0001b', d: '#6b0010', url: site.domain + '/mnn/' }
 ];
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';

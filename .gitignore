@@ -1,4 +1,5 @@
 .DS_Store
 .claude/settings.local.json
 .claude/autopush.log
+mnn/cache/
 mnm/cache/

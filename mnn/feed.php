@@ -1,6 +1,6 @@
 <?php
 /*
-  mNm feed helper.
+  MNN (MaxNerdNews) feed helper.
   A web page is not allowed to read other sites' news feeds by itself, so the page asks this
   file and this file fetches them:
       feed.php?id=gamespot           one of the sites listed in $FEEDS
@@ -30,7 +30,7 @@ $FEEDS = [
 
 const FEED_TTL   = 600;   // seconds a site feed is kept before it is fetched again
 const SEARCH_TTL = 900;   // seconds a news search is kept
-const USER_AGENT = 'Mozilla/5.0 (compatible; mNmReader/1.0; personal feed reader)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; MNNReader/1.0; personal feed reader)';
 
 function fail($status, $message) {
     http_response_code($status);

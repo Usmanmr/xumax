@@ -392,7 +392,7 @@ function render(a) {
 <div class="scrim" data-close></div>
 <nav class="appnav" id="appnav" aria-label="Max apps">
   <div class="appnav-h">${MB(false).replace('class="mb"', 'class="mb" width="36" height="36"')}<div><b>Max apps</b><small>Jump to any app</small></div><button type="button" class="appnav-x" data-close aria-label="Close the app menu">×</button></div>
-  ${family.map((f) => `<a href="${f.url}" style="--c:${f.c};--d:${f.d}"${f.key === a.key ? ' aria-current="page"' : ''}><i>${icon(f.key)}</i><span><b>${f.code}</b><small>${f.name}</small></span>${/^https:\/\/(mwm|myt)\.|\/mnm\/$/.test(f.url) ? '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' : ''}</a>`).join('')}
+  ${family.map((f) => `<a href="${f.url}" style="--c:${f.c};--d:${f.d}"${f.key === a.key ? ' aria-current="page"' : ''}><i>${icon(f.key)}</i><span><b>${f.code}</b><small>${f.name}</small></span>${/^https:\/\/(mwm|myt)\.|\/mnn\/$/.test(f.url) ? '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' : ''}</a>`).join('')}
   <div class="appnav-f"><a href="${site.domain}/" style="--c:#ff6b45;--d:#d9481f"><i>${MB(false)}</i><span><b>xuMax home</b><small>Custom software and AI tools</small></span></a></div>
 </nav>
 <main>
@@ -423,7 +423,7 @@ ${sec('faq', 'Questions', 'Good to know', '', `<div class="faq rv">${a.faq.map((
   ${hasBot ? '<img class="cta-bot" src="img/maxbot.webp" alt="" width="150" height="177" loading="lazy">' : ''}
 </div></div></section>
 <section id="family"><div class="wrap"><div class="sh rv"><span class="kick">The Max family</span><h2>More apps from xuMax</h2><p>Each one is built around how a business already works, and they can share data with each other.</p>${a.seeAlso ? '<p class="see">Also see: ' + a.seeAlso.map(([h, t]) => `<a href="${site.domain}${h}">${t}</a>`).join(' · ') + '</p>' : ''}</div>
-<div class="fam rv">${others.map((f) => `<a href="${f.url}" style="--c:${f.c};--d:${f.d}"${/^https:\/\/(mwm|myt)\.|\/mnm\/$/.test(f.url) ? ' target="_blank" rel="noopener"' : ''}><i>${icon(f.key)}</i><span><b>${f.code}</b><small>${f.name}</small></span></a>`).join('')}</div></div></section>`}
+<div class="fam rv">${others.map((f) => `<a href="${f.url}" style="--c:${f.c};--d:${f.d}"${/^https:\/\/(mwm|myt)\.|\/mnn\/$/.test(f.url) ? ' target="_blank" rel="noopener"' : ''}><i>${icon(f.key)}</i><span><b>${f.code}</b><small>${f.name}</small></span></a>`).join('')}</div></div></section>`}
 </main>
 <footer><div class="wrap"><span>${a.name} is a product of <a href="${site.domain}/">xuMax interActive</a>.</span><span><a href="${waMain}" target="_blank" rel="noopener">WhatsApp ${site.phone}</a> · <a href="${mailMain}">${site.email}</a></span></div></footer>
 <dialog class="lb" id="lb" aria-label="Screenshot"><img alt=""><p></p></dialog>

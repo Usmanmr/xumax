@@ -16,6 +16,8 @@ RedirectMatch 404 ^/\.(git|github|build|claude)(/|$)
   RewriteRule ^mwm(/.*)?$ https://mwm.xumax.site$1 [R=301,L]
   RewriteCond %{HTTP_HOST} ^(www\.)?xumax\.site$ [NC]
   RewriteRule ^mft(/.*)?$ https://mft.xumax.site$1 [R=301,L]
+  # mNm was renamed MaxNerdNews (mNn)
+  RewriteRule ^mnm(/.*)?$ /mnn$1 [R=301,L]
 </IfModule>
 
 # cache static files for a week; pages stay fresh

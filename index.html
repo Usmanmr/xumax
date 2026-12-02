@@ -820,7 +820,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .pj-mft{--pjc:#ffc94f;--pjd:#d98a12}
 .pj-mom{--pjc:#ff5fc8;--pjd:#b8238f}
 .pj-mam{--pjc:#2bb3a0;--pjd:#0c6e62}
-.pj-mnm{--pjc:#7a35e8;--pjd:#3b1494;--pjl:#b896ff}
+.pj-mnn{--pjc:#e0001b;--pjd:#6b0010;--pjl:#ff7a85}
 .pj-oval{--pjc:#8f86ff;--pjd:#4a40e6}
 .pj-cnv{--pjc:#39c5d6;--pjd:#147a96}
 /* app cards: tilt toward the pointer, glow follows it */
@@ -1074,7 +1074,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 .dn-prog i{flex:1;height:3px;border-radius:2px;background:rgba(160,150,255,.22)}
 .dn-prog i.on{background:var(--sec)}
 @keyframes dnIn{from{opacity:0;transform:translateY(8px)}}
-.d-mnm[data-sec="0"]{--sec:#2740ff}.d-mnm[data-sec="1"]{--sec:#e0103a}.d-mnm[data-sec="2"]{--sec:#7a35e8}.d-mnm[data-sec="3"]{--sec:#00a07a}
+.d-mnn[data-sec="0"]{--sec:#2740ff}.d-mnn[data-sec="1"]{--sec:#e0103a}.d-mnn[data-sec="2"]{--sec:#0090c8}.d-mnn[data-sec="3"]{--sec:#00a07a}
 .da-now{font-size:13px;font-weight:800;color:var(--fg);min-height:18px}
 /* client cards */
 .pj-client .pj-ico{width:52px;height:52px;border-radius:16px}
@@ -1107,7 +1107,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 @media (max-width:1060px){
   .pj5,.pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pj5 > .app,.pj5 > .wide{grid-column:span 1}
-  .pj5 > .pj-mnm{grid-column:1 / -1}
+  .pj5 > .pj-mnn{grid-column:1 / -1}
   .pj5 > .feat{grid-column:1 / -1}
 }
 @media (max-width:820px){
@@ -1115,7 +1115,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 }
 @media (max-width:640px){
   .pj5,.pj2{grid-template-columns:minmax(0,1fr)}
-  .pj5 > .pj-mnm{grid-column:auto}
+  .pj5 > .pj-mnn{grid-column:auto}
   .pj{padding:20px}
   .pj5 > .feat{padding:20px}
   .pj-stage{height:330px;border-radius:24px;margin-bottom:28px}
@@ -1746,7 +1746,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <span class="pj-lbl" data-app="mft" ref="{{ setPjLbl }}"><b>mFt</b><small>MaxFamilyTree</small></span>
           <span class="pj-lbl" data-app="mom" ref="{{ setPjLbl }}"><b>mOm</b><small>MaxOrderManager</small></span>
           <span class="pj-lbl" data-app="mam" ref="{{ setPjLbl }}"><b>mAm</b><small>MaxAppointmentManager</small></span>
-          <span class="pj-lbl" data-app="mnm" ref="{{ setPjLbl }}"><b>mNm</b><small>MaxNewsManager</small></span>
+          <span class="pj-lbl" data-app="mnn" ref="{{ setPjLbl }}"><b>mNn</b><small>MaxNerdNews</small></span>
         </div>
         <div class="pj-fb">
           <button type="button" class="pj-fbt" style="--i:0" onClick="{{ pj.go.mxp }}" aria-label="Jump to mXp"><span class="pj-ico pj-mxp" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mxp"></use></svg></span><span>mXp</span></button>
@@ -1758,7 +1758,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
           <button type="button" class="pj-fbt" style="--i:6" onClick="{{ pj.go.mft }}" aria-label="Jump to mFt"><span class="pj-ico pj-mft" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mft"></use></svg></span><span>mFt</span></button>
           <button type="button" class="pj-fbt" style="--i:7" onClick="{{ pj.go.mom }}" aria-label="Jump to mOm"><span class="pj-ico pj-mom" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mom"></use></svg></span><span>mOm</span></button>
           <button type="button" class="pj-fbt" style="--i:8" onClick="{{ pj.go.mam }}" aria-label="Jump to mAm"><span class="pj-ico pj-mam" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mam"></use></svg></span><span>mAm</span></button>
-          <button type="button" class="pj-fbt" style="--i:9" onClick="{{ pj.go.mnm }}" aria-label="Jump to mNm"><span class="pj-ico pj-mnm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mnm"></use></svg></span><span>mNm</span></button>
+          <button type="button" class="pj-fbt" style="--i:9" onClick="{{ pj.go.mnn }}" aria-label="Jump to mNn"><span class="pj-ico pj-mnn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mnn"></use></svg></span><span>mNn</span></button>
         </div>
         <span class="pj-hint">{{ pj.hint }}</span>
         <button type="button" class="pj-open pj-{{ pj.sel }}" onClick="{{ pj.open }}" tabindex="{{ pj.openTab }}">{{ pj.openLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
@@ -1781,7 +1781,7 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
 
   <section class="sec alt" id="projects">
     <div class="wrap">
-      <svg class="pj-syms" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="pji-mwm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M31.5 7.5a9.5 9.5 0 0 0-9 12.6L8.6 34a4.2 4.2 0 0 0 6 6l13.9-13.9a9.5 9.5 0 0 0 12.6-9l-5.6 5.6-5.8-1.5-1.5-5.8 5.6-5.6c-.8-.2-1.6-.3-2.3-.3z"></path><circle cx="11.6" cy="37" r="1.4" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-mcm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5l20-9 20 9-20 9z"></path><path d="M12 22.5v9c0 3 5.4 6 12 6s12-3 12-6v-9"></path><path d="M44 18.5v11"></path><circle cx="44" cy="31.5" r="2" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-mhm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S7 30.5 7 18.6A8.6 8.6 0 0 1 24 15a8.6 8.6 0 0 1 17 3.6C41 30.5 24 40 24 40z"></path><path d="M11 24h7l3-6 4.5 11 3-7 2 2h6.5"></path></symbol><symbol id="pji-mvm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31V17.5A3.5 3.5 0 0 1 8.5 14h20l8 8h4.5A2.5 2.5 0 0 1 43.5 24.5V31"></path><path d="M5 31h4.5M18.5 31h11M38.5 31h5"></path><path d="M10 14v8h26"></path><path d="M20 14v8"></path><circle cx="14" cy="32" r="4.2"></circle><circle cx="34" cy="32" r="4.2"></circle></symbol><symbol id="pji-myt" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="16"></circle><circle cx="22" cy="24" r="4.6"></circle><path d="M22 13a11 11 0 0 1 11 11M22 35a11 11 0 0 1-11-11"></path><path d="M38 9l5 3.5-7 13"></path><circle cx="36" cy="25.5" r="2" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-mxp" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43S11 30.5 11 20.5a13 13 0 0 1 26 0C37 30.5 24 43 24 43z"></path><path d="M26.5 12.5l-6.5 9.5h5.5l-2 8 7-10h-5.5z" fill="currentColor" stroke-width="1.6"></path></symbol><symbol id="pji-mft" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="4.6"></circle><circle cx="12" cy="24" r="4.6"></circle><circle cx="36" cy="24" r="4.6"></circle><circle cx="7" cy="39.5" r="3.8"></circle><circle cx="18" cy="39.5" r="3.8"></circle><circle cx="36" cy="39.5" r="3.8"></circle><path d="M24 13.6V17H12v2.4M24 17h12v2.4M12 28.6V32H7v3.7M12 32h6v3.7M36 28.6v7.1"></path></symbol><symbol id="pji-mom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 16.5h29l-2.4 22.6a3.2 3.2 0 0 1-3.2 2.9H15.1a3.2 3.2 0 0 1-3.2-2.9z"></path><path d="M17 16.5v-3.2a7 7 0 0 1 14 0v3.2"></path><path d="M18 29.5l4.4 4.4 8.2-8.6"></path></symbol><symbol id="pji-mam" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="10" width="35" height="31" rx="5.5"></rect><path d="M6.5 19h35M16 6v8M32 6v8"></path><path d="M24 24.5v11M18.5 30h11"></path></symbol><symbol id="pji-mnm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8.5" width="36" height="31" rx="5.5"></rect><path d="M6 17h36"></path><rect x="12" y="23" width="11" height="10" rx="2"></rect><path d="M29 24.5h7M29 31.5h5"></path><circle cx="11.5" cy="12.8" r="1.4" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-oval" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="18" ry="12"></ellipse><ellipse cx="24" cy="24" rx="9" ry="5.6"></ellipse><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-cnv" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"></circle><circle cx="24" cy="13.6" r="2.6" fill="currentColor" stroke="none"></circle><path d="M14.5 19.5L24 21.5l9.5-2"></path><path d="M24 21.5v7.5l-4.5 9M24 29l4.5 9"></path></symbol></defs></svg>
+      <svg class="pj-syms" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="pji-mwm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M31.5 7.5a9.5 9.5 0 0 0-9 12.6L8.6 34a4.2 4.2 0 0 0 6 6l13.9-13.9a9.5 9.5 0 0 0 12.6-9l-5.6 5.6-5.8-1.5-1.5-5.8 5.6-5.6c-.8-.2-1.6-.3-2.3-.3z"></path><circle cx="11.6" cy="37" r="1.4" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-mcm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5l20-9 20 9-20 9z"></path><path d="M12 22.5v9c0 3 5.4 6 12 6s12-3 12-6v-9"></path><path d="M44 18.5v11"></path><circle cx="44" cy="31.5" r="2" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-mhm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S7 30.5 7 18.6A8.6 8.6 0 0 1 24 15a8.6 8.6 0 0 1 17 3.6C41 30.5 24 40 24 40z"></path><path d="M11 24h7l3-6 4.5 11 3-7 2 2h6.5"></path></symbol><symbol id="pji-mvm" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31V17.5A3.5 3.5 0 0 1 8.5 14h20l8 8h4.5A2.5 2.5 0 0 1 43.5 24.5V31"></path><path d="M5 31h4.5M18.5 31h11M38.5 31h5"></path><path d="M10 14v8h26"></path><path d="M20 14v8"></path><circle cx="14" cy="32" r="4.2"></circle><circle cx="34" cy="32" r="4.2"></circle></symbol><symbol id="pji-myt" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="16"></circle><circle cx="22" cy="24" r="4.6"></circle><path d="M22 13a11 11 0 0 1 11 11M22 35a11 11 0 0 1-11-11"></path><path d="M38 9l5 3.5-7 13"></path><circle cx="36" cy="25.5" r="2" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-mxp" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43S11 30.5 11 20.5a13 13 0 0 1 26 0C37 30.5 24 43 24 43z"></path><path d="M26.5 12.5l-6.5 9.5h5.5l-2 8 7-10h-5.5z" fill="currentColor" stroke-width="1.6"></path></symbol><symbol id="pji-mft" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="4.6"></circle><circle cx="12" cy="24" r="4.6"></circle><circle cx="36" cy="24" r="4.6"></circle><circle cx="7" cy="39.5" r="3.8"></circle><circle cx="18" cy="39.5" r="3.8"></circle><circle cx="36" cy="39.5" r="3.8"></circle><path d="M24 13.6V17H12v2.4M24 17h12v2.4M12 28.6V32H7v3.7M12 32h6v3.7M36 28.6v7.1"></path></symbol><symbol id="pji-mom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 16.5h29l-2.4 22.6a3.2 3.2 0 0 1-3.2 2.9H15.1a3.2 3.2 0 0 1-3.2-2.9z"></path><path d="M17 16.5v-3.2a7 7 0 0 1 14 0v3.2"></path><path d="M18 29.5l4.4 4.4 8.2-8.6"></path></symbol><symbol id="pji-mam" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="10" width="35" height="31" rx="5.5"></rect><path d="M6.5 19h35M16 6v8M32 6v8"></path><path d="M24 24.5v11M18.5 30h11"></path></symbol><symbol id="pji-mnn" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8.5" width="36" height="31" rx="5.5"></rect><path d="M6 17h36"></path><rect x="12" y="23" width="11" height="10" rx="2"></rect><path d="M29 24.5h7M29 31.5h5"></path><circle cx="11.5" cy="12.8" r="1.4" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-oval" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="18" ry="12"></ellipse><ellipse cx="24" cy="24" rx="9" ry="5.6"></ellipse><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"></circle></symbol><symbol id="pji-cnv" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"></circle><circle cx="24" cy="13.6" r="2.6" fill="currentColor" stroke="none"></circle><path d="M14.5 19.5L24 21.5l9.5-2"></path><path d="M24 21.5v7.5l-4.5 9M24 29l4.5 9"></path></symbol></defs></svg>
       <div class="sh rv {{ rv.projects }}" data-rv="projects">
         <span class="eyebrow">Projects</span>
         <h2>Things we’ve built. <em>And things we’re building.</em></h2>
@@ -1967,20 +1967,20 @@ a{color:#ff8f6b}a:hover{color:#ffb08f}
             <button type="button" class="dbtn next" onClick="{{ pj.mamGo }}">{{ pj.mamLabel }}</button>
           </div>
         </div>
-        <div class="pj app card pj-mnm {{ pj.hl.mnm }}" data-app="mnm" ref="{{ setPjCard }}" data-tip="I put it on the office tablet. Now nobody works, but everybody knows the trailer dropped.">
+        <div class="pj app card pj-mnn {{ pj.hl.mnn }}" data-app="mnn" ref="{{ setPjCard }}" data-tip="Our own news channel. The ticker never stops. Neither do I.">
           <span class="app-glow" aria-hidden="true"></span>
-            <div class="pj-top"><span class="pj-ico pj-mnm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mnm"></use></svg></span><span class="pj-name"><h3>MaxNewsManager</h3><span class="pj-meta"><span class="pj-tag">mNm</span><span class="pj-code">News</span><span class="pj-st live">Live</span></span></span></div>
-          <p>A full-screen news wall for games, films, TV, streaming and tech. Follow your favourites, then let it play the stories like a slideshow on a tablet. Installs like an app.</p>
-          <a class="pj-go" href="/mnm/" target="_blank" rel="noopener">Open xumax.site/mnm <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
-          <div class="pj-demo d-mnm" data-sec="{{ pj.mnmSec }}">
+            <div class="pj-top"><span class="pj-ico pj-mnn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#pji-mnn"></use></svg></span><span class="pj-name"><h3>MaxNerdNews</h3><span class="pj-meta"><span class="pj-tag">mNn</span><span class="pj-code">News</span><span class="pj-st live">Live</span></span></span></div>
+          <p>A TV-style news channel for nerds: games, films, Bollywood, AI, big tech and the YouTube channels you follow, with a live red ticker. Put it on a tablet and it plays like a news channel.</p>
+          <a class="pj-go" href="/mnn/" target="_blank" rel="noopener">Watch MNN at xumax.site/mnn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+          <div class="pj-demo d-mnn" data-sec="{{ pj.mnnSec }}">
             <div class="dn-secs">
-              <sc-for list="{{ pj.mnmSecs }}" as="c" hint-placeholder-count="4">
+              <sc-for list="{{ pj.mnnSecs }}" as="c" hint-placeholder-count="4">
                 <button type="button" class="dchip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button>
               </sc-for>
             </div>
-            <div class="dn-lead"><span class="dn-sec">{{ pj.mnmLabel }}</span><b>{{ pj.mnmHead }}</b><span class="dn-meta">{{ pj.mnmMeta }}</span></div>
-            <div class="dn-prog" aria-hidden="true"><i class="{{ pj.mnmP0 }}"></i><i class="{{ pj.mnmP1 }}"></i></div>
-            <button type="button" class="dbtn next" onClick="{{ pj.mnmGo }}">Play the next story</button>
+            <div class="dn-lead"><span class="dn-sec">{{ pj.mnnLabel }}</span><b>{{ pj.mnnHead }}</b><span class="dn-meta">{{ pj.mnnMeta }}</span></div>
+            <div class="dn-prog" aria-hidden="true"><i class="{{ pj.mnnP0 }}"></i><i class="{{ pj.mnnP1 }}"></i></div>
+            <button type="button" class="dbtn next" onClick="{{ pj.mnnGo }}">Play the next story</button>
           </div>
         </div>
       </div>
@@ -2676,7 +2676,7 @@ class Component extends DCLogic {
     super(props);
     let snd = false;
     try { snd = window.localStorage.getItem('xm-sound') === 'on'; } catch (e) { snd = false; }
-    this.state = { ind: 'hospital', calm: false, step: 0, flipped: {}, cat: 'all', seen: {}, tip: '', talk: false, docked: false, sent: false, mis: {}, toolSel: null, biz: '', ledge: '', peek: '', sound: snd, gmsg: '', sending: false, sendErr: false, menu: false, pjMwm: 0, pjMcm: 0, pjBeds: [1, 0, 2, 1], pjMvm: 0, pjVibe: 0, pjPlay: 1, pjMxp: 0, pjGen: 2, pjView: 'pc', pjMom: 0, pjMomCh: 0, pjSlots: [2, 1, 0, 1, 0, 1], pjMnm: 0, pjHl: '', pj3d: 0, pjHover: '', pjSel: '' };
+    this.state = { ind: 'hospital', calm: false, step: 0, flipped: {}, cat: 'all', seen: {}, tip: '', talk: false, docked: false, sent: false, mis: {}, toolSel: null, biz: '', ledge: '', peek: '', sound: snd, gmsg: '', sending: false, sendErr: false, menu: false, pjMwm: 0, pjMcm: 0, pjBeds: [1, 0, 2, 1], pjMvm: 0, pjVibe: 0, pjPlay: 1, pjMxp: 0, pjGen: 2, pjView: 'pc', pjMom: 0, pjMomCh: 0, pjSlots: [2, 1, 0, 1, 0, 1], pjMnn: 0, pjHl: '', pj3d: 0, pjHover: '', pjSel: '' };
     this.soundOn = snd;
     this.setDrop = (el) => { this.drop = el; };
     this.setSplash = (el) => { this.splash = el; };
@@ -2956,7 +2956,7 @@ class Component extends DCLogic {
       ['mft', 'mFt', 'MaxFamilyTree', 'Family & heritage', '#ffc94f', '#d98a12'],
       ['mom', 'mOm', 'MaxOrderManager', 'Social selling', '#ff5fc8', '#b8238f'],
       ['mam', 'mAm', 'MaxAppointmentManager', 'Clinics & doctors', '#2bb3a0', '#0c6e62', '#2bb3a0'],
-      ['mnm', 'mNm', 'MaxNewsManager', 'News', '#9a5cff', '#4a1db0', '#b896ff']
+      ['mnn', 'mNn', 'MaxNerdNews', 'News', '#ff2a3d', '#8a0012', '#ff7a85']
     ];
     // trace each app icon onto a small canvas and keep the lit pixels
     const CW = 192;
@@ -4346,18 +4346,18 @@ class Component extends DCLogic {
     const nextUp = s.pjSlots.indexOf(1);
     const nSeen = s.pjSlots.filter((v) => v === 2).length, nBook = s.pjSlots.filter((v) => v === 1).length;
     const lastSeen = s.pjSlots.lastIndexOf(2);
-    // mNm demo: two sample stories in each section (made up, no real outlets)
+    // mNn demo: two sample stories in each section (made up, no real outlets)
     const MNM = [
       ['Games', [['A surprise sequel gets a spring release date', 'Games · 12 min ago'], ['The new handheld passes ten million sold', 'Games · 48 min ago']]],
       ['Films & TV', [['First trailer lands for the summer’s big sequel', 'Films & TV · 25 min ago'], ['A cult series is coming back for one last season', 'Films & TV · 1 hr ago']]],
-      ['Streaming', [['Your favourite thriller is renewed for season three', 'Streaming · 34 min ago'], ['Everything new to stream this weekend', 'Streaming · 2 hr ago']]],
+      ['AI', [['An AI assistant learns to plan your whole week', 'AI · 22 min ago'], ['A new model reads a whole book in one go', 'AI · 2 hr ago']]],
       ['Tech', [['New tablets get a brighter screen and a longer battery', 'Tech · 18 min ago'], ['Five smart-home gadgets worth the money', 'Tech · 3 hr ago']]]
     ];
-    const mnmS = Math.floor(s.pjMnm / 2), mnmI = s.pjMnm % 2;
+    const mnnS = Math.floor(s.pjMnn / 2), mnnI = s.pjMnn % 2;
     const GEN = ['', '2 people · 1 generation', '5 people · 2 generations', '11 people · 3 generations'];
-    const PJC = {'mwm': 'mWm', 'mcm': 'mCm', 'mhm': 'mHm', 'mvm': 'mVm', 'myt': 'mYt', 'mxp': 'mXp', 'mft': 'mFt', 'mom': 'mOm', 'mam': 'mAm', 'mnm': 'mNm'};
-    const hl = {}; ['mwm', 'mcm', 'mhm', 'mvm', 'myt', 'mxp', 'mft', 'mom', 'mam', 'mnm'].forEach((k) => { hl[k] = s.pjHl === k ? 'hl' : ''; });
-    const go = {}; ['mwm', 'mcm', 'mhm', 'mvm', 'myt', 'mxp', 'mft', 'mom', 'mam', 'mnm'].forEach((k) => { go[k] = () => this.pjSelect(k); });
+    const PJC = {'mwm': 'mWm', 'mcm': 'mCm', 'mhm': 'mHm', 'mvm': 'mVm', 'myt': 'mYt', 'mxp': 'mXp', 'mft': 'mFt', 'mom': 'mOm', 'mam': 'mAm', 'mnn': 'mNn'};
+    const hl = {}; ['mwm', 'mcm', 'mhm', 'mvm', 'myt', 'mxp', 'mft', 'mom', 'mam', 'mnn'].forEach((k) => { hl[k] = s.pjHl === k ? 'hl' : ''; });
+    const go = {}; ['mwm', 'mcm', 'mhm', 'mvm', 'myt', 'mxp', 'mft', 'mom', 'mam', 'mnn'].forEach((k) => { go[k] = () => this.pjSelect(k); });
     const pj = {
       hl, go,
       on3d: s.pj3d ? '1' : '0',
@@ -4424,13 +4424,13 @@ class Component extends DCLogic {
         this.sfx(n === 0 ? 'whoosh' : (n === 1 ? 'tap3' : 'tap2'));
         if (n === 4) { clearTimeout(this.pjMomT); this.pjMomT = setTimeout(() => this.say('Paid and delivered. No “I’ll send the money tomorrow” this time.', 3200), 900); }
       },
-      mnmSec: String(mnmS), mnmLabel: MNM[mnmS][0],
-      mnmHead: MNM[mnmS][1][mnmI][0], mnmMeta: MNM[mnmS][1][mnmI][1],
-      mnmP0: 'on', mnmP1: mnmI ? 'on' : '',
-      mnmSecs: MNM.map((m, j) => ({ label: m[0], cls: j === mnmS ? 'on' : '', pick: () => { this.setState({ pjMnm: j * 2 }); this.sfx('flick'); } })),
-      mnmGo: () => {
-        const n = (this.state.pjMnm + 1) % 8;
-        this.setState({ pjMnm: n });
+      mnnSec: String(mnnS), mnnLabel: MNM[mnnS][0],
+      mnnHead: MNM[mnnS][1][mnnI][0], mnnMeta: MNM[mnnS][1][mnnI][1],
+      mnnP0: 'on', mnnP1: mnnI ? 'on' : '',
+      mnnSecs: MNM.map((m, j) => ({ label: m[0], cls: j === mnnS ? 'on' : '', pick: () => { this.setState({ pjMnn: j * 2 }); this.sfx('flick'); } })),
+      mnnGo: () => {
+        const n = (this.state.pjMnn + 1) % 8;
+        this.setState({ pjMnn: n });
         this.sfx(n % 2 ? 'tap2' : 'whoosh');
         if (n === 7) this.say('Eight stories in one minute. My attention span has never been healthier.', 3000);
       },

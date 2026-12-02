@@ -68,6 +68,7 @@ a{color:inherit;text-decoration:none}
 .brand span{display:block;margin-top:6px;color:var(--dim);font-size:14px}
 .brand .logo{display:inline-block;margin:0;background:var(--red);color:#fff;font-weight:800;font-size:36px;line-height:1;padding:6px 10px 4px;letter-spacing:-.01em;font-stretch:75%;font-variation-settings:"wdth" 75}
 .brand .bn{margin-top:9px;color:var(--ink);font-weight:700;font-size:16px}
+.brand #wxRail{color:var(--ink);font-weight:600}
 #nav{display:flex;flex-direction:column}
 #nav button{text-align:left;padding:9px 22px 11px;font-weight:700;font-size:27px;line-height:1.05;font-stretch:80%;font-variation-settings:"wdth" 80;color:var(--dim)}
 #nav button[aria-current="true"]{background:var(--hue);color:var(--on)}
@@ -107,20 +108,20 @@ a{color:inherit;text-decoration:none}
 /* ---------- lead story ---------- */
 .lead{position:relative;display:block;margin:var(--pad) var(--pad) 0;min-height:min(70vh,640px);overflow:hidden;background:var(--well)}
 .lead .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.14) 52%,rgba(0,0,0,0) 74%)}
-/* TV-news lower third: a red tag, the headline on a white bar, a dark strap under it */
-.l3{position:absolute;left:32px;bottom:32px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;max-width:min(1100px,calc(100% - 64px))}
-.l3 .tag{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;font-weight:800;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.07em;padding:8px 14px 7px}
-.l3 .tag.now::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.4s steps(2,start) infinite}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.22) 42%,rgba(0,0,0,0) 64%),linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0) 24%)}
+/* the source sits top left; the headline alone sits at the bottom: big, white, softly shadowed */
+.from{position:absolute;top:20px;left:24px;right:24px;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;color:#fff;font-weight:700;font-size:16px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.from .fav{background:#fff}
+.from .sec{background:var(--red);color:#fff;padding:4px 9px 3px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-shadow:none}
+.from .sec.now::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:blink 1.4s steps(2,start) infinite}
 @keyframes blink{to{visibility:hidden}}
-.l3 .chy{background:#fff;color:#0b0b0d;font-weight:800;text-transform:uppercase;font-stretch:75%;font-variation-settings:"wdth" 75;line-height:1.02;letter-spacing:-.004em;padding:12px 18px 9px;text-wrap:balance;font-size:clamp(26px,3.4vw,50px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.l3 .strap{display:flex;flex-direction:column;gap:6px;background:rgba(11,11,13,.92);color:#fff;padding:10px 18px 12px;max-width:100%}
-.l3 .strap .meta{color:#c4c4cc;margin:0}
-.l3 .strap .meta .src{color:#fff}
-.l3 .strap p{margin:0;max-width:70ch;font-size:16px;line-height:1.4}
-.lead.noimg{min-height:0;background:var(--well)}
-.lead.noimg::after{display:none}
-.lead.noimg .l3{position:static;max-width:none;padding:32px}
+.from .ago{font-weight:500;opacity:.9}
+.hl{margin:0;color:#fff;font-weight:800;line-height:1.02;letter-spacing:-.004em;font-stretch:75%;font-variation-settings:"wdth" 75;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.75)}
+.lead .hl{position:absolute;left:28px;right:28px;bottom:24px;z-index:1;font-size:clamp(32px,4.4vw,66px);max-width:28ch}
+.lead .hl .w{display:inline-block;animation:rise .8s var(--ease) both;animation-delay:calc(var(--i) * 35ms)}
+.lead.noimg{min-height:0;background:var(--hue)}
+.lead.noimg::after{display:block;background:linear-gradient(to top,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.lead.noimg .hl{position:relative;padding:76px 28px 28px;max-width:none}
 
 /* ---------- story rows ---------- */
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:30px 40px;padding:40px var(--pad) 0}
@@ -149,27 +150,25 @@ a{color:inherit;text-decoration:none}
 .slide .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .zoom .slide .ph{animation:drift calc(var(--secs,12s) + 2s) linear both}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
-.slide .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.64),rgba(0,0,0,.16) 46%,rgba(0,0,0,0) 68%),linear-gradient(to bottom,rgba(0,0,0,.34),rgba(0,0,0,0) 22%)}
-.slide .top{position:absolute;top:4.5vh;left:3.4vw;right:3.4vw;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:800;font-size:clamp(20px,calc(var(--u) * 2.3),38px);line-height:1;font-stretch:75%;font-variation-settings:"wdth" 75;text-shadow:var(--shadow)}
-.slide .where{display:inline-flex;align-items:center;gap:.45em}
-.slide .dot{width:.62em;height:.62em;background:var(--hue);flex:none}
-.slide .top time{font-weight:500;opacity:.9}
-.slide .l3{left:3.4vw;bottom:calc(84px + 2vh);max-width:min(90vw,1560px)}
-.slide .l3 .tag{font-size:clamp(14px,calc(var(--u) * 1.2),24px);padding:.55em .9em .45em;animation:rise .6s var(--ease) both}
-.slide .chy{font-size:clamp(30px,calc(var(--u) * var(--f) * .8),124px);padding:.16em .3em .1em;animation:wipe .7s var(--ease) .1s both}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.slide .strap{padding:.7em 1.1em .8em;animation:rise .8s var(--ease) .4s both}
-.slide .strap .meta{font-size:clamp(14px,calc(var(--u) * 1.2),22px)}
-.slide .strap p{font-size:clamp(15px,calc(var(--u) * 1.3),24px);max-width:62ch}
-.slide .bug{display:inline-flex;align-items:center;gap:.45em}
-.slide .bug b{background:var(--red);color:#fff;padding:.12em .3em .06em;text-shadow:none}
-.slide .w{display:inline-block;animation:rise .95s var(--ease) both;animation-delay:calc(var(--i) * 45ms + .3s)}
-@keyframes rise{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
-.slide .fav{width:1.5em;height:1.5em}
-.slide.noimg{background:var(--hue);color:var(--on)}
-.slide.noimg .scrim{display:none}
-.slide.noimg .top{text-shadow:none}
-.slide.noimg .dot{background:var(--on)}
+.slide .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.26) 36%,rgba(0,0,0,0) 58%),linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0) 22%)}
+.slide .from{top:4vh;left:3.4vw;right:34vw;font-size:clamp(16px,calc(var(--u) * 1.55),30px);gap:.45em .6em}
+.slide .from .fav{width:1.35em;height:1.35em}
+.slide .from .sec{font-size:.68em;padding:.4em .7em .3em}
+.slide .from,.slide .wx{animation:rise .7s var(--ease) .15s both}
+/* top right: the weather where the screen is */
+.wx{position:absolute;top:4vh;right:3.4vw;z-index:2;display:flex;align-items:center;gap:.35em;color:#fff;font-weight:800;font-size:clamp(20px,calc(var(--u) * 2),40px);line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+.wx .i{font-size:1.1em}
+.wx small{font-size:.55em;font-weight:600;opacity:.92;margin-left:.2em}
+/* bottom: the MNN bug with the time under it, and the headline beside it, just above the ticker */
+.slide .low{position:absolute;left:3.4vw;right:3.4vw;bottom:2.6vh;z-index:2;display:flex;align-items:flex-end;gap:clamp(16px,2vw,40px)}
+.bugbox{flex:none;display:flex;flex-direction:column;width:clamp(78px,calc(var(--u) * 8.4),150px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.mnn{display:grid;place-items:center;aspect-ratio:1;background:var(--red);color:#fff;font-weight:800;line-height:1;letter-spacing:-.03em;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(30px,calc(var(--u) * 3.5),62px);position:relative}
+.mnn::after{content:"";position:absolute;left:14%;right:14%;bottom:15%;height:5%;background:#fff}
+.bugbox time{display:block;background:#0b0b0d;color:#fff;text-align:center;font-weight:700;font-size:clamp(14px,calc(var(--u) * 1.4),26px);padding:.32em 0 .28em;font-variant-numeric:tabular-nums}
+.slide .hl{flex:1;min-width:0;font-size:clamp(34px,calc(var(--u) * var(--f) * .88),140px);padding-bottom:.04em}
+.slide .hl .w{display:inline-block;animation:rise .9s var(--ease) both;animation-delay:calc(var(--i) * 55ms + .25s)}
+.slide.noimg{background:var(--hue)}
+.slide.noimg .scrim{display:block;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.08))}
 /* the ticker: every loaded headline crawling along a red bar */
 #ticker{position:fixed;left:0;right:0;bottom:0;height:var(--tick);z-index:20;display:flex;align-items:stretch;background:var(--red);color:#fff;overflow:hidden;box-shadow:0 -3px 0 rgba(0,0,0,.35)}
 #ticker .tk-l{flex:none;display:flex;align-items:center;gap:10px;padding:0 16px 0 10px;background:#fff;color:#0b0b0d;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.07em;font-stretch:85%;font-variation-settings:"wdth" 85}
@@ -182,7 +181,7 @@ a{color:inherit;text-decoration:none}
 #ticker a b{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:#ffd0d0}
 #ticker .tk-wait{padding-left:18px;font-weight:600}
 @keyframes tick{to{transform:translateX(-50%)}}
-.show-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:6px;padding:10px 16px 16px;color:#fff;text-shadow:var(--shadow);transition:opacity .25s}
+.show-bar{position:absolute;left:0;right:0;top:0;z-index:3;background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0));display:flex;align-items:center;gap:6px;padding:10px 16px 16px;color:#fff;text-shadow:var(--shadow);transition:opacity .25s}
 .show-bar.away{opacity:0;pointer-events:none}
 .show-bar button,.show-bar a{display:inline-flex;align-items:center;gap:8px;min-width:52px;min-height:52px;justify-content:center;padding:0 12px;font-weight:600;font-size:16px}
 .show-bar svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
@@ -227,8 +226,8 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   .play{margin:0 4px 0 8px;padding:10px 14px;white-space:nowrap}
   .quiet span{display:none}
   .lead{min-height:52vh}
-  .l3{left:16px;bottom:16px;max-width:calc(100% - 32px)}
-  .l3 .strap p{display:none}
+  .from{top:14px;left:16px;right:16px;font-size:14px}
+  .lead .hl{left:16px;right:16px;bottom:16px}
   #ticker .tk-l span{display:none}
   #ticker a{font-size:16px}
   .rows{grid-template-columns:minmax(0,1fr);padding-top:32px}
@@ -237,21 +236,23 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 }
 @media (orientation:portrait){
   .slide{--u:1.8vw}
-  .slide .l3{bottom:calc(78px + 2vh)}
+  .slide .from{right:3.4vw;top:9vh}
+  .bugbox{width:clamp(64px,14vw,96px)}
+  .mnn{font-size:clamp(24px,6.4vw,40px)}
 }
 @media (prefers-reduced-motion:reduce){
   .slide,.slide .ph,.slide .w,.slide .meta,.slide p{animation:none !important}
   .quiet.spin svg{animation:none}
   #ticker .tk-t{animation:none}
   #ticker .tk-w{overflow-x:auto}
-  .slide .chy,.slide .l3 .tag,.slide .strap{animation:none !important}
+  .slide .from,.slide .wx,.slide .hl .w,.lead .hl .w{animation:none !important}
 }
 </style>
 </head>
 <body>
 <div id="app" data-sec="today">
   <aside id="rail">
-    <div class="brand"><span class="logo">MNN</span><span class="bn">MaxNerdNews</span><span id="clock"></span></div>
+    <div class="brand"><span class="logo">MNN</span><span class="bn">MaxNerdNews</span><span id="clock"></span><span id="wxRail"></span></div>
     <nav id="nav" aria-label="Sections"></nav>
     <div class="rail-foot">
       <button class="play" id="play" type="button">
@@ -763,15 +764,20 @@ function row(it){
 function tagText(it){
   const s = (SECTIONS.find(x => x.id === it.sec) || {}).name || "";
   const where = BY_GROUP.includes(it.sec) && it.sec !== "favs" ? s + " · " + it.gn : s;
-  return isNew(it) ? "Just in · " + where : where;
+  return isNew(it) ? "Just in · " + where : where;   // shown in the source line, top left
 }
 const isNew = it => it.d && Date.now() - it.d < 3600e3;
-function tag(it){ return h("span", {class:"tag" + (isNew(it) ? " now" : ""), text:tagText(it)}); }
+// top left: where the story is from
+function srcLine(it, withAgo){
+  return h("div", {class:"from"}, favicon(it.dom), h("span", {text:it.src}),
+    h("span", {class:"sec" + (isNew(it) ? " now" : ""), text:tagText(it)}),
+    withAgo && it.d ? h("span", {class:"ago", text:ago(it.d)}) : null);
+}
 function lead(it){
+  const [h2] = wordSpans(it.t);
   return h("a", {class:"lead" + (it.img ? "" : " noimg"), href:it.l, target:"_blank", rel:"noopener", data:{sec:it.sec, k:it.k || ""}},
     it.img ? photo(it, "ph", true) : null,
-    h("div", {class:"l3"}, tag(it), h("h2", {class:"chy", text:it.t}),
-      h("div", {class:"strap"}, meta(it), it.sum ? h("p", {text:it.sum}) : null)));
+    srcLine(it, true), h2);
 }
 // the ticker along the bottom: the newest headlines from every section, crawling right to left
 let tickSig = "";
@@ -1010,7 +1016,7 @@ function stopShow(fromBack){
   if (!fromBack && history.state && history.state.show) history.back();
 }
 function wordSpans(text){
-  const h2 = h("h2", {class:"chy"});
+  const h2 = h("h2", {class:"hl"});
   const parts = text.split(/\s+/).filter(Boolean);
   parts.forEach((w, i) => { h2.append(h("span", {class:"w", style:"--i:" + i, text:w})); if (i < parts.length - 1) h2.append(" "); });
   return [h2, parts.length];
@@ -1032,10 +1038,11 @@ async function slide(n){
   const el = h("article", {class:"slide" + (it.img ? "" : " noimg"), data:{sec:it.sec}, style:"--f:" + f + ";--n:" + count},
     it.img ? photo(it, "ph", true) : null,
     h("div", {class:"scrim"}),
-    h("div", {class:"top"},
-      h("span", {class:"bug"}, h("b", {text:"MNN"}), "MaxNerdNews"),
-      h("time", {text:clockText()})),
-    h("div", {class:"l3"}, tag(it), h2, h("div", {class:"strap"}, meta(it), it.sum ? h("p", {text:it.sum}) : null)));
+    srcLine(it, false),
+    wxNode(),
+    h("div", {class:"low"},
+      h("div", {class:"bugbox"}, h("span", {class:"mnn", "aria-label":"MNN", text:"MNN"}), h("time", {text:clockText()})),
+      h2));
   const stage = $("stage");
   const old = [...stage.children];
   stage.append(el);
@@ -1168,6 +1175,17 @@ function buildSettings(){
     h("section", null,
       h("h3", {text:"News sources"}),
       h("div", {class:"checks"}, SOURCES.map(s => check(s.name, s.domain, s.id, srcOn(s), v => { cfg.sources[s.id] = v; })))),
+    (() => {
+      const say = h("span", {class:"hint", "aria-live":"polite"});
+      const city = h("input", {type:"text", placeholder:"City, or leave empty to use this device's location", "aria-label":"City for the weather", autocomplete:"off", maxlength:"80"});
+      city.value = cfg.wxCity || "";
+      return h("section", null,
+        h("h3", {text:"Weather"}),
+        h("p", {class:"hint", text:"Shown top right in display mode. " + (wx.t == null ? "Not available yet: allow location, or set a city." : "Now: " + wx.t + "°C" + (wx.place ? " in " + wx.place : "") + ".")}),
+        h("form", {class:"field", onsubmit: async e => { e.preventDefault(); say.textContent = "Looking it up…"; say.textContent = await setCity(city.value) || "Saved."; }},
+          city, h("button", {type:"submit", text:"Save"})),
+        say);
+    })(),
     h("section", null,
       h("h3", {text:"Display mode"}),
       h("div", {class:"field"}, secs),
@@ -1179,13 +1197,78 @@ function buildSettings(){
 $("openSettings").addEventListener("click", openSettings);
 $("refresh").addEventListener("click", refresh);
 
+/* ============ weather, top right ============ */
+// Open-Meteo (free, no key). The place is this device's location (asked once), or a city set in Settings.
+const wx = {t:null, code:0, place:""};
+const WX_ICON = c => c === 0 ? "☀️" : c <= 2 ? "🌤️" : c === 3 ? "☁️" : c <= 48 ? "🌫️" : c <= 57 ? "🌦️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌧️" : c <= 86 ? "🌨️" : "⛈️";
+function here(){
+  return new Promise(res => {
+    if (!navigator.geolocation) { res(null); return; }
+    navigator.geolocation.getCurrentPosition(
+      p => res({lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2)}),   // about a kilometre: enough for weather
+      () => res(null), {maximumAge: 3600e3, timeout: 12000});
+  });
+}
+async function placeName(g){
+  try {
+    const r = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + g.lat + "&longitude=" + g.lon + "&localityLanguage=en");
+    const j = await r.json();
+    return j.city || j.locality || j.principalSubdivision || "";
+  } catch (e) { return ""; }
+}
+async function loadWeather(){
+  let loc = cfg.wxCity && cfg.wxLoc ? cfg.wxLoc : null;
+  if (!loc) {
+    const g = await here();
+    if (g) {
+      const same = cfg.wxLoc && !cfg.wxCity && cfg.wxLoc.lat === g.lat && cfg.wxLoc.lon === g.lon;
+      loc = same ? cfg.wxLoc : {lat:g.lat, lon:g.lon, name: await placeName(g)};
+    } else loc = cfg.wxLoc || null;
+  }
+  if (!loc) { wx.t = null; paintWeather(); return; }
+  try {
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + loc.lat + "&longitude=" + loc.lon + "&current=temperature_2m,weather_code&timezone=auto");
+    const j = await r.json();
+    if (j && j.current && typeof j.current.temperature_2m === "number") {
+      wx.t = Math.round(j.current.temperature_2m); wx.code = j.current.weather_code || 0; wx.place = loc.name || "";
+      if (!cfg.wxCity) { cfg.wxLoc = loc; saveCfg(); }
+    }
+  } catch (e) {}
+  paintWeather();
+}
+function wxNode(){
+  if (wx.t == null) return null;
+  return h("div", {class:"wx", "aria-label":"Weather: " + wx.t + " degrees" + (wx.place ? " in " + wx.place : "")},
+    h("span", {class:"i", "aria-hidden":"true", text:WX_ICON(wx.code)}), h("span", {text:wx.t + "°C"}), wx.place ? h("small", {text:wx.place}) : null);
+}
+function paintWeather(){
+  const sl = document.querySelector("#stage .slide:last-child");
+  if (sl) { const old = sl.querySelector(".wx"); const n = wxNode(); if (old) old.remove(); if (n) sl.append(n); }
+  $("wxRail").textContent = wx.t == null ? "" : WX_ICON(wx.code) + " " + wx.t + "°C" + (wx.place ? " · " + wx.place : "");
+}
+async function setCity(name){
+  name = (name || "").trim();
+  if (!name) { cfg.wxCity = ""; saveCfg(); loadWeather(); return ""; }
+  try {
+    const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=" + encodeURIComponent(name));
+    const j = await r.json();
+    const g = j && j.results && j.results[0];
+    if (!g) return "No place called " + name + " was found.";
+    cfg.wxCity = g.name; cfg.wxLoc = {lat:+g.latitude.toFixed(2), lon:+g.longitude.toFixed(2), name:g.name}; saveCfg();
+    loadWeather();
+    return "";
+  } catch (e) { return "Could not reach the weather service."; }
+}
+loadWeather();
+setInterval(() => { if (!document.hidden) loadWeather(); }, 15 * 60 * 1000);
+
 /* ============ clock and upkeep ============ */
 function clockText(){ return new Date().toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"}); }
 function tick(){
   const d = new Date();
   $("clock").textContent = clockText() + ", " + d.toLocaleDateString(undefined, {weekday:"short", day:"numeric", month:"short"});
   $("updated").textContent = state.loading ? "Updating…" : (state.at ? "Updated " + ago(state.at) : "Not updated yet");
-  const t = document.querySelector("#stage .slide:last-child time");
+  const t = document.querySelector("#stage .slide:last-child .bugbox time");
   if (t) t.textContent = clockText();
 }
 setInterval(tick, 30000);

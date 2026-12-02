@@ -62,6 +62,7 @@
 - [MaxAppointmentManager (mAm)](https://www.xumax.site/mam/): MaxAppointmentManager is an easy appointment system for doctors to keep track of their schedule and their patients: see the whole day at a glance, book free slots and call the next patient in.
 - [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.
 - [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.
+- [MaxNewsManager (mNm)](https://www.xumax.site/mnm/): A full-screen news wall for games, films, TV, streaming and tech that plays the stories like a slideshow on a tablet.
 
 ## Contact
 

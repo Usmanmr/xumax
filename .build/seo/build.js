@@ -49,7 +49,7 @@ const serviceLd = (s, area, p) => ({
 const ld = (graph) => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') + '</script>';
 
 // ---------- shared markup ----------
-const APPS = [['MaxPerts', '/mxp/'], ['MaxWorkManager', 'https://mwm.xumax.site'], ['MaxCampusManager', '/mcm/'], ['MaxHospitalManager', '/mhm/'], ['MaxVehicleManager', '/mvm/'], ['MaxOrderManager', '/mom/'], ['MaxAppointmentManager', '/mam/'], ['MaxFamilyTree', 'https://mft.xumax.site/'], ['MaxYoutify', 'https://myt.xumax.site']];
+const APPS = [['MaxPerts', '/mxp/'], ['MaxWorkManager', 'https://mwm.xumax.site'], ['MaxCampusManager', '/mcm/'], ['MaxHospitalManager', '/mhm/'], ['MaxVehicleManager', '/mvm/'], ['MaxOrderManager', '/mom/'], ['MaxAppointmentManager', '/mam/'], ['MaxFamilyTree', 'https://mft.xumax.site/'], ['MaxYoutify', 'https://myt.xumax.site'], ['MaxNewsManager', '/mnm/']];
 const waLink = C.whatsapp ? 'https://wa.me/' + C.whatsapp.replace(/\D/g, '') : '';
 function head(p, title, desc, graph) {
   return `<!doctype html>
@@ -303,7 +303,7 @@ write('llms.txt', `# ${C.name}\n\n> ${C.tagline} We build custom software and AI
   `## Services\n\n${services.map((s) => `- [${s.name}](${url('/services/' + s.slug + '/')}): ${s.desc}`).join('\n')}\n\n` +
   `## Where we work\n\n${markets.map((m) => `- [${mName(m)}](${url('/' + m.slug + '/')}): ${m.desc}`).join('\n')}\n${cities.map((c) => `- [${c.name}](${url('/' + c.market + '/' + c.slug + '/')}): ${c.desc}`).join('\n')}\n\n` +
   `## Guides\n\n${guides.map((g) => `- [${g.title}](${url('/guides/' + g.slug + '/')}): ${g.desc}`).join('\n')}\n\n` +
-  `## Max apps\n\n${appBuild.appPages.map((a) => `- [${a.name} (${a.code})](${a.url}): ${a.desc}${a.appUrl ? ' Open the app: ' + a.appUrl : ''}`).join('\n')}\n- [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.\n- [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.\n\n` +
+  `## Max apps\n\n${appBuild.appPages.map((a) => `- [${a.name} (${a.code})](${a.url}): ${a.desc}${a.appUrl ? ' Open the app: ' + a.appUrl : ''}`).join('\n')}\n- [MaxWorkManager (mWm)](https://mwm.xumax.site): Maintenance and complaints by area and department.\n- [MaxYoutify (mYt)](https://myt.xumax.site): Spotify playlists with nine player styles and synced YouTube videos.\n- [MaxNewsManager (mNm)](https://www.xumax.site/mnm/): A full-screen news wall for games, films, TV, streaming and tech that plays the stories like a slideshow on a tablet.\n\n` +
   `## Contact\n\n- Book a free Problem Hunt: ${D}/#contact\n${C.email ? '- Email: ' + C.email + '\n' : ''}${C.phone ? '- Phone: ' + C.phone + '\n' : ''}`);
 
 console.log('built', all.length, 'pages');

@@ -185,24 +185,24 @@ function norm_title($s) {
 }
 
 // Google News search results hide the article's address, so look the headline up on Bing News,
-// which gives real addresses. Returns [address, same story?]: the closest match, which may be
-// another report on the same news.
-function bing_link($title) {
+// which gives real addresses. Returns up to 4 [address, same story?] pairs, closest first; the others
+// are different reports on the same news. MSN copies are skipped: their pages carry no picture tags.
+function bing_links($title) {
     $xml = fetch_url('https://www.bing.com/news/search?q=' . rawurlencode($title) . '&format=rss');
-    if (!looks_like_feed($xml)) return ['', false];
-    if (!preg_match_all('#<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>#s', $xml, $m, PREG_SET_ORDER)) return ['', false];
+    if (!looks_like_feed($xml)) return [];
+    if (!preg_match_all('#<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>#s', $xml, $m, PREG_SET_ORDER)) return [];
     $want = norm_title($title);
-    $best = ''; $bestPct = -1;
-    foreach (array_slice($m, 0, 8) as $it) {
-        $got = norm_title(html_entity_decode($it[1], ENT_QUOTES | ENT_XML1));
-        similar_text($want, $got, $pct);
-        if ($pct <= $bestPct) continue;
+    $all = [];
+    foreach (array_slice($m, 0, 10) as $it) {
         $link = html_entity_decode($it[2], ENT_QUOTES | ENT_XML1);
         parse_str((string) parse_url($link, PHP_URL_QUERY), $qs);
-        $best = isset($qs['url']) ? (string) $qs['url'] : $link;
-        $bestPct = $pct;
+        $url = isset($qs['url']) ? (string) $qs['url'] : $link;
+        if (preg_match('#^https?://([^/]+\.)?(msn|bing)\.com/#i', $url)) continue;
+        similar_text($want, norm_title(html_entity_decode($it[1], ENT_QUOTES | ENT_XML1)), $pct);
+        $all[] = [$url, $pct];
     }
-    return [$best, $bestPct >= 72];
+    usort($all, function ($x, $y) { return $y[1] <=> $x[1]; });
+    return array_map(function ($x) { return [$x[0], $x[1] >= 72]; }, array_slice($all, 0, 4));
 }
 
 // A story's fingerprint: FNV-1a of its link, the same sum the app works out (fnv in index.html).
@@ -330,15 +330,19 @@ if ($pic !== '') {
     $story = find_story(get_feed($targets, $cacheDir, $cacheFile, 86400), $pic);
     if (!$story) fail(404, 'Story not found');
     [$link, $title] = $story;
-    $real = $link; $same = true;
+    $tries = [[$link, true]];
     if (strtolower((string) parse_url($link, PHP_URL_HOST)) === 'news.google.com') {
         // "Headline - Source": search for the headline alone
-        [$real, $same] = bing_link(preg_replace('/\s+-\s+[^-]{2,60}$/u', '', $title));
+        $tries = bing_links(preg_replace('/\s+-\s+[^-]{2,60}$/u', '', $title));
     }
-    $img = '';
-    if ($real !== '') { $html = fetch_page($real); if ($html) $img = page_image($html, $real); }
-    // a different report on the same news lends its picture, but the story keeps its own link
-    $out = ['img' => $img, 'url' => ($same && $real !== $link ? $real : '')];
+    $img = ''; $url = '';
+    foreach (array_slice($tries, 0, 3) as $i => [$page, $same]) {
+        if ($i === 0 && $same && $page !== $link) $url = $page;   // the real address of this very story
+        $html = fetch_page($page);
+        if ($html && ($img = page_image($html, $page)) !== '') break;
+    }
+    // a different report on the same news may lend its picture, but the story keeps its own link
+    $out = ['img' => $img, 'url' => $url];
     cache_put($key, $out);
     json_out($out, $img ? 86400 : 3600);
 }

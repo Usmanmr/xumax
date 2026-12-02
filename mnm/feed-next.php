@@ -6,9 +6,8 @@
       feed.php?id=gamespot           one of the sites listed in $FEEDS
       feed.php?q=Netflix&days=7      a news search (streaming services and favourites)
       feed.php?yt=UC...              a YouTube channel's latest uploads
-      feed.php?ytfind=<b64>          looks up a YouTube channel from a link or @handle
-      feed.php?img=<b64>&t=<b64>     finds the picture of a story that came without one
-      (<b64> is base64url text: the host's firewall blocks web addresses sent as plain text)
+      feed.php?ytfind=@handle        looks up a YouTube channel
+      feed.php?id=thr&pic=1a2b3c4d   the picture for one story in a feed (any of the forms above)
   Answers are kept in the "cache" folder next to this file for a few minutes.
 
   To add a site, add its feed address to $FEEDS and a matching line to SOURCES in index.html.
@@ -181,80 +180,97 @@ function page_image($html, $base) {
     return '';
 }
 
-// Links and headlines arrive base64url-encoded: the host's firewall refuses requests that carry
-// a web address (or some headline words) in plain text.
-function b64_param($name) {
-    if (!isset($_GET[$name])) return null;
-    $v = base64_decode(strtr((string) $_GET[$name], '-_', '+/'), true);
-    return $v === false ? '' : $v;
-}
-
 function norm_title($s) {
     return strtolower(trim(preg_replace('/\s+/', ' ', preg_replace('/[^a-z0-9 ]+/i', ' ', $s))));
 }
 
-// Google News search results hide the article's address, so look the headline up on
-// Bing News, which gives the real address.
+// Google News search results hide the article's address, so look the headline up on Bing News,
+// which gives real addresses. Returns [address, same story?]: the closest match, which may be
+// another report on the same news.
 function bing_link($title) {
     $xml = fetch_url('https://www.bing.com/news/search?q=' . rawurlencode($title) . '&format=rss');
-    if (!looks_like_feed($xml)) return '';
-    if (!preg_match_all('#<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>#s', $xml, $m, PREG_SET_ORDER)) return '';
+    if (!looks_like_feed($xml)) return ['', false];
+    if (!preg_match_all('#<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>#s', $xml, $m, PREG_SET_ORDER)) return ['', false];
     $want = norm_title($title);
+    $best = ''; $bestPct = -1;
     foreach (array_slice($m, 0, 8) as $it) {
         $got = norm_title(html_entity_decode($it[1], ENT_QUOTES | ENT_XML1));
         similar_text($want, $got, $pct);
-        if ($pct < 72) continue;
+        if ($pct <= $bestPct) continue;
         $link = html_entity_decode($it[2], ENT_QUOTES | ENT_XML1);
         parse_str((string) parse_url($link, PHP_URL_QUERY), $qs);
-        return isset($qs['url']) ? (string) $qs['url'] : $link;
+        $best = isset($qs['url']) ? (string) $qs['url'] : $link;
+        $bestPct = $pct;
     }
-    return '';
+    return [$best, $bestPct >= 72];
+}
+
+// A story's fingerprint: FNV-1a of its link, the same sum the app works out (fnv in index.html).
+function fnv($s) {
+    $h = 0x811c9dc5;
+    $n = strlen($s);
+    for ($i = 0; $i < $n; $i++) { $h ^= ord($s[$i]); $h = ($h * 0x01000193) & 0xffffffff; }
+    return str_pad(dechex($h), 8, '0', STR_PAD_LEFT);
+}
+
+// [link, title] of the story in a feed whose link has this fingerprint. The link is read the way
+// the app reads it: an Atom link's href (the alternate one), or an RSS link's text.
+function find_story($xml, $pic) {
+    if (!is_string($xml) || !class_exists('DOMDocument')) return null;
+    $doc = new DOMDocument();
+    if (!@$doc->loadXML($xml, LIBXML_NONET | LIBXML_NOCDATA)) return null;
+    foreach (['item', 'entry'] as $tag) {
+        foreach ($doc->getElementsByTagName($tag) as $el) {
+            $link = '';
+            foreach ($el->getElementsByTagName('link') as $l) {
+                $href = $l->getAttribute('href');
+                if ($href !== '') {
+                    $rel = $l->getAttribute('rel') ?: 'alternate';
+                    if ($rel === 'alternate') { $link = $href; break; }
+                } else { $link = trim($l->textContent); break; }
+            }
+            if ($link === '' || fnv($link) !== $pic) continue;
+            $t = $el->getElementsByTagName('title')->item(0);
+            return [$link, $t ? trim($t->textContent) : ''];
+        }
+    }
+    return null;
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     fail(405, 'Method not allowed');
 }
 
-$id = isset($_GET['id']) ? (string) $_GET['id'] : '';
-$q  = isset($_GET['q']) ? trim(preg_replace('/\s+/', ' ', (string) $_GET['q'])) : '';
-$yt = isset($_GET['yt']) ? (string) $_GET['yt'] : '';
+$id  = isset($_GET['id']) ? (string) $_GET['id'] : '';
+$q   = isset($_GET['q']) ? trim(preg_replace('/\s+/', ' ', (string) $_GET['q'])) : '';
+$yt  = isset($_GET['yt']) ? (string) $_GET['yt'] : '';
+$pic = isset($_GET['pic']) ? (string) $_GET['pic'] : '';
 
-// feed.php?img=<article address>&t=<headline>   the story's own picture, as {img, url}
-if (isset($_GET['img'])) {
-    $page = trim((string) b64_param('img'));
-    $title = substr(trim((string) b64_param('t')), 0, 200);
-    if ($page === '' || strlen($page) > 2000 || !preg_match('#^https?://#i', $page)) fail(400, 'Give an article address');
-    $key = 'img|' . $page;
-    $hit = cache_get($key, 7 * 86400);
-    if ($hit !== null) json_out($hit, 86400);
-    $real = $page;
-    if (strtolower((string) parse_url($page, PHP_URL_HOST)) === 'news.google.com') $real = $title !== '' ? bing_link($title) : '';
-    $img = '';
-    if ($real !== '') { $html = fetch_page($real); if ($html) $img = page_image($html, $real); }
-    $out = ['img' => $img, 'url' => ($real !== $page ? $real : '')];
-    cache_put($key, $out);
-    json_out($out, $img ? 86400 : 3600);
-}
-
-// feed.php?ytfind=<channel link, @handle or channel id>   finds the channel, as {id, name}
+// feed.php?ytfind=<@handle | channel id | c/name | user/name | v/<video id>>   finds a channel, as {id, name}
+// (the app turns a pasted link into one of these first)
 if (isset($_GET['ytfind'])) {
-    $s = trim((string) b64_param('ytfind'));
-    if ($s === '' || strlen($s) > 200) fail(400, 'Give a channel link or @handle');
+    $s = trim((string) $_GET['ytfind']);
+    if ($s === '' || strlen($s) > 120) fail(400, 'Give a channel @handle');
     $key = 'ytfind|' . strtolower($s);
     $hit = cache_get($key, 30 * 86400);
     if ($hit !== null) json_out($hit, 86400);
     $cid = ''; $name = '';
-    if (preg_match('/(UC[A-Za-z0-9_-]{22})/', $s, $m)) {
+    if (preg_match('/^(UC[A-Za-z0-9_-]{22})$/', $s, $m)) {
         $cid = $m[1];
     } else {
         $path = '';
-        if (preg_match('#^(?:https?://)?(?:www\.|m\.)?youtube\.com/(@|c/|user/)([^/?\#\s]+)#i', $s, $m)) $path = strtolower($m[1]) . rawurlencode(rawurldecode($m[2]));
-        elseif (preg_match('/^@?([^\s\/?#@]{2,100})$/u', $s, $m)) $path = '@' . rawurlencode($m[1]);
+        if (preg_match('#^v/([A-Za-z0-9_-]{11})$#', $s, $m)) $path = 'watch?v=' . $m[1];
+        elseif (preg_match('#^(c|user)/([^/?\#\s]{1,100})$#i', $s, $m)) $path = strtolower($m[1]) . '/' . rawurlencode($m[2]);
+        elseif (preg_match('/^@?([^\s\/?#@&=]{2,100})$/u', $s, $m)) $path = '@' . rawurlencode($m[1]);
         if ($path === '') fail(400, 'That does not look like a YouTube channel');
         $html = fetch_url('https://www.youtube.com/' . $path);
         if (is_string($html)) {
-            if (preg_match('/"externalId":"(UC[A-Za-z0-9_-]{22})"/', $html, $m) || preg_match('#<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[A-Za-z0-9_-]{22})"#', $html, $m)) $cid = $m[1];
-            if (preg_match('/<meta property="og:title" content="([^"]*)"/', $html, $m)) $name = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5);
+            if (strpos($path, 'watch') === 0) {
+                if (preg_match('/"channelId":"(UC[A-Za-z0-9_-]{22})"/', $html, $m)) $cid = $m[1];
+            } else {
+                if (preg_match('/"externalId":"(UC[A-Za-z0-9_-]{22})"/', $html, $m) || preg_match('#<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[A-Za-z0-9_-]{22})"#', $html, $m)) $cid = $m[1];
+                if (preg_match('/<meta property="og:title" content="([^"]*)"/', $html, $m)) $name = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5);
+            }
         }
     }
     if ($cid === '') fail(404, 'Channel not found');
@@ -271,7 +287,6 @@ if ($id !== '') {
     $targets = [$FEEDS[$id]];
     $ttl = FEED_TTL;
 } elseif ($yt !== '') {
-    // feed.php?yt=<channel id>   the latest uploads of one YouTube channel
     if (!preg_match('/^UC[A-Za-z0-9_-]{22}$/', $yt)) fail(400, 'Not a channel id');
     $targets = ['https://www.youtube.com/feeds/videos.xml?channel_id=' . $yt];
     $ttl = FEED_TTL;
@@ -291,21 +306,43 @@ if ($id !== '') {
 $cacheDir  = __DIR__ . '/cache';
 $cacheFile = $cacheDir . '/' . sha1($targets[0]) . '.xml';
 
-if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < $ttl) {
-    send(file_get_contents($cacheFile), $ttl);
-}
-
-foreach ($targets as $target) {
-    $body = fetch_url($target);
-    if (looks_like_feed($body)) {
-        if (!is_dir($cacheDir)) @mkdir($cacheDir, 0755, true);
-        @file_put_contents($cacheFile, $body, LOCK_EX);
-        send($body, $ttl);
+// The feed, from the cache while it is fresh enough, else from the source.
+function get_feed($targets, $cacheDir, $cacheFile, $maxAge) {
+    if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < $maxAge) return file_get_contents($cacheFile);
+    foreach ($targets as $target) {
+        $body = fetch_url($target);
+        if (looks_like_feed($body)) {
+            if (!is_dir($cacheDir)) @mkdir($cacheDir, 0755, true);
+            @file_put_contents($cacheFile, $body, LOCK_EX);
+            return $body;
+        }
     }
+    return is_file($cacheFile) ? file_get_contents($cacheFile) : null;
 }
 
-// The site did not answer: an older copy is better than nothing.
-if (is_file($cacheFile)) {
-    send(file_get_contents($cacheFile), 60);
+// feed.php?<id, yt or q as above>&pic=<story fingerprint>   the picture for one story in that feed,
+// as {img, url}. Only stories in feeds this helper serves can be looked up: the app never sends addresses.
+if ($pic !== '') {
+    if (!preg_match('/^[0-9a-f]{8}$/', $pic)) fail(400, 'Not a story fingerprint');
+    $key = 'pic|' . $pic . '|' . $targets[0];
+    $hit = cache_get($key, 7 * 86400);
+    if ($hit !== null) json_out($hit, 86400);
+    $story = find_story(get_feed($targets, $cacheDir, $cacheFile, 86400), $pic);
+    if (!$story) fail(404, 'Story not found');
+    [$link, $title] = $story;
+    $real = $link; $same = true;
+    if (strtolower((string) parse_url($link, PHP_URL_HOST)) === 'news.google.com') {
+        // "Headline - Source": search for the headline alone
+        [$real, $same] = bing_link(preg_replace('/\s+-\s+[^-]{2,60}$/u', '', $title));
+    }
+    $img = '';
+    if ($real !== '') { $html = fetch_page($real); if ($html) $img = page_image($html, $real); }
+    // a different report on the same news lends its picture, but the story keeps its own link
+    $out = ['img' => $img, 'url' => ($same && $real !== $link ? $real : '')];
+    cache_put($key, $out);
+    json_out($out, $img ? 86400 : 3600);
 }
-fail(502, 'The source did not answer');
+
+$body = get_feed($targets, $cacheDir, $cacheFile, $ttl);
+if ($body === null) fail(502, 'The source did not answer');
+send($body, (is_file($cacheFile) && (time() - filemtime($cacheFile)) < $ttl) ? $ttl : 60);

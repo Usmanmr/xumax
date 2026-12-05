@@ -1058,9 +1058,41 @@ function addFavForm(){
 const show = {list:[], i:0, paused:false, timer:0, started:0, left:0, lock:null, hide:0};
 const ICON_PAUSE = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 4h4v14H5zM13 4h4v14h-4z" fill="currentColor"/></svg>';
 const ICON_PLAY = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3l12 8-12 8z" fill="currentColor"/></svg>';
+function shuffle(list){
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// Display mode plays every topic together, whichever section is open: the newest stories of each
+// section, shuffled, then dealt out so two stories in a row come from different topics where possible.
+// Each pass through the list is a fresh shuffle.
 function playlist(){
-  if (state.sec === "today") return weave(state.items, 6).slice(0, 60);
-  return listFor(state.sec, state.filter).slice(0, 60);
+  const seen = new Set();
+  const piles = [];
+  for (const s of SECTIONS.slice(1)) {
+    const pile = shuffle(listFor(s.id).slice(0, 12)).filter(x => !seen.has(x.l) && seen.add(x.l));
+    if (pile.length) piles.push(pile);
+  }
+  const out = [];
+  let last = null;
+  while (out.length < 60) {
+    const left = piles.filter(p => p.length);
+    if (!left.length) break;
+    const total = left.reduce((n, p) => n + p.length, 0);
+    const biggest = left.reduce((a, b) => b.length > a.length ? b : a);
+    let pick;
+    // a topic holding more stories than all the others together goes now, or it would bunch up at the end
+    if (biggest !== last && biggest.length > total - biggest.length) pick = biggest;
+    else {
+      const open = left.filter(p => p !== last);
+      const from = open.length ? open : left;
+      let r = Math.random() * from.reduce((n, p) => n + p.length, 0);
+      pick = from.find(p => (r -= p.length) < 0) || from[from.length - 1];
+    }
+    out.push(pick.pop());
+    last = pick;
+  }
+  return out;
 }
 function startShow(){
   show.list = playlist();

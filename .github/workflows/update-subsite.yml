@@ -1,49 +1,101 @@
-# Pull another of the owner's GitHub repositories into its cPanel Git checkout
-# (for subdomain sites such as usm.xumax.site that live in their own repo).
-# Reuses this repository's CPANEL_USER and CPANEL_TOKEN secrets. Run it from the
-# Actions tab or: gh workflow run update-subsite.yml -f repo=usm
+# Put another of the owner's GitHub repositories live on xumax.site, through its own cPanel Git
+# checkout (sub-sites such as usm.xumax.site, or a folder such as xumax.site/<folder>/).
+# Reuses this repository's CPANEL_USER, CPANEL_TOKEN and CPANEL_REPO_PATH secrets.
+#
+#   gh workflow run update-subsite.yml -R Usmanmr/xumax -f repo=usm
+#       pull the latest main into the checkout already cloned from github.com/Usmanmr/usm
+#   gh workflow run update-subsite.yml -R Usmanmr/xumax -f repo=my-site -f folder=my-site
+#       the same, and the first time, create the checkout at public_html/my-site
+#       (so the repository's files are served at https://www.xumax.site/my-site/)
+#
+# The repository must be public (cPanel clones it over https without a key), and the folder
+# must not be one this website already uses.
 name: Update a subsite on cPanel
 
 on:
   workflow_dispatch:
     inputs:
       repo:
-        description: "GitHub repository name under Usmanmr whose cPanel checkout to pull (e.g. usm)"
+        description: "GitHub repository name under Usmanmr to put live (e.g. usm)"
         required: true
         default: usm
+      folder:
+        description: "Only for a new sub-site: the folder under public_html to create it in (e.g. my-site -> xumax.site/my-site/)"
+        required: false
+        default: ""
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     env:
       CPANEL_HOST: https://wp1118.hostgator.com:2083
       CPANEL_USER: ${{ secrets.CPANEL_USER }}
       CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+      CPANEL_REPO_PATH: ${{ secrets.CPANEL_REPO_PATH }}
       REPO: ${{ inputs.repo }}
+      FOLDER: ${{ inputs.folder }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Pull the latest main on cPanel
+      - name: Pull the latest main on cPanel (creating the checkout the first time)
         run: |
           set -euo pipefail
           api() { curl -sS --fail-with-body --max-time 90 \
                     -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}" \
                     --get "${CPANEL_HOST}/execute/$1" "${@:2}"; }
-          # find the checkout cloned from github.com/Usmanmr/<repo>
-          list=$(api VersionControl/retrieve)
-          root=$(echo "$list" | jq -r --arg r "$REPO" '[.data[] | select((.source_repository.url // "") | test("github\\.com[/:]Usmanmr/" + $r + "(\\.git)?$"; "i"))][0].repository_root // empty')
+          checkouts() { api VersionControl/retrieve; }
+          find_root() { echo "$1" | jq -r --arg r "$REPO" '[.data[] | select((.source_repository.url // "") | test("github\\.com[/:]Usmanmr/" + $r + "(\\.git)?$"; "i"))][0].repository_root // empty'; }
+          head_of() { checkouts | jq -r --arg p "$1" '.data[] | select(.repository_root == $p) | .last_update.identifier // empty'; }
+
+          if ! printf '%s' "$REPO" | grep -Eq '^[A-Za-z0-9._-]{1,100}$'; then echo "::error::Not a repository name: $REPO"; exit 1; fi
+          want=$(gh api "repos/Usmanmr/${REPO}/commits/main" --jq .sha) || {
+            echo "::error::github.com/Usmanmr/${REPO} has no main branch this workflow can see. It must exist, be public and have a main branch."; exit 1; }
+
+          list=$(checkouts)
+          root=$(find_root "$list")
+
           if [ -z "$root" ]; then
-            echo "::error::No cPanel checkout of Usmanmr/${REPO}. Checkouts: $(echo "$list" | jq -c '[.data[] | {repository_root, url: .source_repository.url}]')"
-            exit 1
+            if [ -z "$FOLDER" ]; then
+              echo "::error::No cPanel checkout of Usmanmr/${REPO} yet. Run again with -f folder=<name> to create one at public_html/<name>. Checkouts: $(echo "$list" | jq -c '[.data[] | {repository_root, url: .source_repository.url}]')"
+              exit 1
+            fi
+            # a new folder: a plain lowercase name, not one the website already uses
+            if ! printf '%s' "$FOLDER" | grep -Eq '^[a-z0-9][a-z0-9-]{0,62}$'; then
+              echo "::error::Folder must be lowercase letters, digits and dashes (got: $FOLDER)"; exit 1; fi
+            if gh api "repos/${GITHUB_REPOSITORY}/contents/${FOLDER}" --silent 2>/dev/null; then
+              echo "::error::xumax.site already has /${FOLDER} in its own repository. Pick another folder name."; exit 1; fi
+            if [ "$(gh api "repos/Usmanmr/${REPO}" --jq .private)" = "true" ]; then
+              echo "::error::Usmanmr/${REPO} is private; cPanel can only clone public repositories this way."; exit 1; fi
+            root="${CPANEL_REPO_PATH%/}/${FOLDER}"
+            if echo "$list" | jq -e --arg p "$root" '.data[] | select(.repository_root == $p)' >/dev/null; then
+              echo "::error::${root} is already a checkout of another repository."; exit 1; fi
+            echo "Creating the checkout ${root} from github.com/Usmanmr/${REPO}…"
+            res=$(api VersionControl/create --data-urlencode "type=git" --data-urlencode "name=${REPO}" \
+                    --data-urlencode "repository_root=${root}" \
+                    --data-urlencode "source_repository={\"remote_name\":\"origin\",\"url\":\"https://github.com/Usmanmr/${REPO}.git\"}")
+            if [ "$(echo "$res" | jq -r '.status')" != "1" ]; then
+              echo "::error::cPanel could not create the checkout (the folder must not exist on the server yet): $(echo "$res" | jq -c '.errors')"; exit 1
+            fi
+            # cPanel clones in the background
+            for i in $(seq 1 24); do
+              head=$(head_of "$root")
+              [ -n "$head" ] && break
+              echo "Cloning…"; sleep 5
+            done
+            [ -n "$head" ] || { echo "::error::cPanel has not finished cloning ${root} yet; run this again in a minute."; exit 1; }
+            branch=$(checkouts | jq -r --arg p "$root" '.data[] | select(.repository_root == $p) | .branch // empty')
+            echo "Created ${root} on ${branch:-?} at ${head:0:7}"
+          else
+            echo "Checkout: $root"
+            [ -n "$FOLDER" ] && [ "$root" != "${CPANEL_REPO_PATH%/}/${FOLDER}" ] && echo "::warning::Usmanmr/${REPO} is already live at ${root}; folder=${FOLDER} was ignored."
           fi
-          echo "Checkout: $root"
-          want=$(gh api "repos/Usmanmr/${REPO}/commits/main" --jq .sha)
+
           res=$(api VersionControl/update --data-urlencode "repository_root=${root}" --data-urlencode "branch=main")
           if [ "$(echo "$res" | jq -r '.status')" != "1" ]; then
             echo "::error::cPanel refused the update: $(echo "$res" | jq -c '.errors')"; exit 1
           fi
           for i in 1 2 3 4 5 6; do
-            head=$(api VersionControl/retrieve | jq -r --arg p "$root" '.data[] | select(.repository_root == $p) | .last_update.identifier // empty')
+            head=$(head_of "$root")
             if [ "$head" = "$want" ]; then echo "Live at ${head:0:7}"; exit 0; fi
             echo "cPanel reports ${head:-nothing yet}, waiting for ${want:0:7}…"; sleep 5
           done

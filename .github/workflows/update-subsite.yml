@@ -118,13 +118,14 @@ jobs:
           parent="${root%/*}"; name="${root##*/}"
           # the checkout folder itself
           mode=$(api Fileman/list_files --data-urlencode "dir=${parent}" --data-urlencode "types=dir" | jq -r --arg n "$name" '.data[] | select(.file == $n) | .nicemode')
-          echo "${name}/ is ${mode}"
+          mode="${mode#0}"; echo "${name}/ is ${mode}"
           [ "$mode" = "755" ] || { set_mode 0755 "$root"; echo "  set to 755"; }
           # everything inside it, folder by folder
           changed=0; queue=("$root")
           while [ ${#queue[@]} -gt 0 ]; do
             dir="${queue[0]}"; queue=("${queue[@]:1}")
             while IFS=$'	' read -r type mode file; do
+              mode="${mode#0}"
               [ -z "$file" ] || [ "$file" = ".git" ] && continue
               if [ "$type" = "dir" ]; then
                 [ "$mode" = "755" ] || { set_mode 0755 "${dir}/${file}"; changed=$((changed+1)); }

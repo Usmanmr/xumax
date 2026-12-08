@@ -90,6 +90,7 @@ jobs:
             [ -n "$FOLDER" ] && [ "$root" != "${CPANEL_REPO_PATH%/}/${FOLDER}" ] && echo "::warning::Usmanmr/${REPO} is already live at ${root}; folder=${FOLDER} was ignored."
           fi
 
+          echo "SUBSITE_ROOT=${root}" >> "$GITHUB_ENV"
           res=$(api VersionControl/update --data-urlencode "repository_root=${root}" --data-urlencode "branch=main")
           if [ "$(echo "$res" | jq -r '.status')" != "1" ]; then
             echo "::error::cPanel refused the update: $(echo "$res" | jq -c '.errors')"; exit 1
@@ -100,3 +101,37 @@ jobs:
             echo "cPanel reports ${head:-nothing yet}, waiting for ${want:0:7}…"; sleep 5
           done
           echo "::error::cPanel did not reach ${want:0:7} (it reports ${head:-nothing})"; exit 1
+
+      # cPanel creates a new checkout (and git creates each new folder in it) readable only by the
+      # account, so the web server answers 403 for everything inside. Open up the checkout's own
+      # folders (755) and files (644) on every run; .git stays as it is. Only touches this checkout.
+      - name: Let the web server read the sub-site (folders 755, files 644)
+        run: |
+          set -euo pipefail
+          api() { curl -sS --fail-with-body --max-time 60                     -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}"                     --get "${CPANEL_HOST}/execute/$1" "${@:2}"; }
+          api2() { curl -sS --fail-with-body --max-time 60                     -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}"                     --get "${CPANEL_HOST}/json-api/cpanel"                     --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" --data-urlencode "cpanel_jsonapi_apiversion=2" "$@"; }
+          set_mode() {   # mode path
+            out=$(api2 --data-urlencode "cpanel_jsonapi_module=Fileman" --data-urlencode "cpanel_jsonapi_func=fileop"                        --data-urlencode "op=chmod" --data-urlencode "metadata=$1" --data-urlencode "sourcefiles=$2")
+            echo "$out" | jq -e '.cpanelresult.event.result == 1' >/dev/null || { echo "::error::chmod $1 failed for $2: $(echo "$out" | jq -c '.cpanelresult.error // .cpanelresult.data')"; exit 1; }
+          }
+          root="${SUBSITE_ROOT:?the update step did not record the checkout path}"
+          parent="${root%/*}"; name="${root##*/}"
+          # the checkout folder itself
+          mode=$(api Fileman/list_files --data-urlencode "dir=${parent}" --data-urlencode "types=dir" | jq -r --arg n "$name" '.data[] | select(.file == $n) | .nicemode')
+          echo "${name}/ is ${mode}"
+          [ "$mode" = "755" ] || { set_mode 0755 "$root"; echo "  set to 755"; }
+          # everything inside it, folder by folder
+          changed=0; queue=("$root")
+          while [ ${#queue[@]} -gt 0 ]; do
+            dir="${queue[0]}"; queue=("${queue[@]:1}")
+            while IFS=$'	' read -r type mode file; do
+              [ -z "$file" ] || [ "$file" = ".git" ] && continue
+              if [ "$type" = "dir" ]; then
+                [ "$mode" = "755" ] || { set_mode 0755 "${dir}/${file}"; changed=$((changed+1)); }
+                queue+=("${dir}/${file}")
+              else
+                [ "$mode" = "644" ] || { set_mode 0644 "${dir}/${file}"; changed=$((changed+1)); }
+              fi
+            done < <(api Fileman/list_files --data-urlencode "dir=${dir}" --data-urlencode "types=dir|file" --data-urlencode "show_hidden=1"                        | jq -r '.data[] | [.type, .nicemode, .file] | @tsv')
+          done
+          echo "Fixed the permissions of ${changed} item(s) inside ${name}/"

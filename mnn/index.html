@@ -158,19 +158,49 @@ a{color:inherit;text-decoration:none}
 .slide .from{top:4vh;left:3.4vw;right:3.4vw;font-size:clamp(16px,calc(var(--u) * 1.55),30px);gap:.45em .6em}
 .slide .from .fav{width:1.35em;height:1.35em}
 .slide .from .sec{font-size:.68em;padding:.4em .7em .3em}
-.slide .from,.slide .wx{animation:rise .7s var(--ease) .15s both}
-/* top right, under the red tag: the weather where the screen is */
-.wx{position:absolute;top:calc(4vh + clamp(16px,calc(var(--u) * 1.55),30px) * 2.3);right:3.4vw;z-index:2;display:flex;align-items:center;gap:.35em;color:#fff;font-weight:800;font-size:clamp(20px,calc(var(--u) * 2),40px);line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+.slide .from,.slide .tr{animation:rise .7s var(--ease) .15s both}
+/* the source line stops short of the MNN bug in the top right corner */
+.slide .from{right:calc(3.4vw + clamp(78px,calc(var(--u) * 8.4),150px) + 2.4vw)}
+.slide .from .sec{margin-left:0}
+/* top right: the MNN bug, the time under it, and the weather where the screen is */
+.tr{position:absolute;top:4vh;right:3.4vw;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(10px,1.4vh,18px)}
+.wx{display:flex;align-items:center;gap:.35em;color:#fff;font-weight:800;font-size:clamp(17px,calc(var(--u) * 1.6),32px);line-height:1;padding:.38em .7em .38em .55em;border-radius:999px;background:rgba(18,18,22,.42);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.14);text-shadow:0 1px 4px rgba(0,0,0,.75)}
 .wx .i{font-size:1.1em}
 .wx small{font-size:.55em;font-weight:600;opacity:.92;margin-left:.2em}
-/* bottom: the MNN bug with the time under it, and the headline beside it, just above the ticker */
-.slide .low{position:absolute;left:3.4vw;right:3.4vw;bottom:2.6vh;z-index:2;display:flex;align-items:flex-end;gap:clamp(16px,2vw,40px)}
-.bugbox{flex:none;display:flex;flex-direction:column;width:clamp(78px,calc(var(--u) * 8.4),150px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+/* bottom: the headline alone, just above the ticker, set a little to the left with room on its right */
+.slide .low{position:absolute;left:2.2vw;right:3.4vw;bottom:2.6vh;z-index:2;padding-right:50px}
+.bugbox{flex:none;display:flex;flex-direction:column;width:clamp(78px,calc(var(--u) * 8.4),150px);border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mnn{display:grid;place-items:center;aspect-ratio:1;background:var(--red);color:#fff;font-weight:800;line-height:1;letter-spacing:-.03em;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(30px,calc(var(--u) * 3.5),62px);position:relative}
 .mnn::after{content:"";position:absolute;left:14%;right:14%;bottom:15%;height:5%;background:#fff}
 .bugbox time{display:block;background:#0b0b0d;color:#fff;text-align:center;font-weight:700;font-size:clamp(14px,calc(var(--u) * 1.4),26px);padding:.32em 0 .28em;font-variant-numeric:tabular-nums}
-.slide .hl{flex:1;min-width:0;font-size:clamp(34px,calc(var(--u) * var(--f) * .88),140px);padding-bottom:.04em}
-.slide .hl .w{display:inline-block;animation:rise .9s var(--ease) both;animation-delay:calc(var(--i) * 55ms + .25s)}
+.slide .hl{max-width:30ch;font-size:clamp(34px,calc(var(--u) * var(--f) * .88),140px);padding-bottom:.04em}
+/* the headline arrives a different way on each story (one of twelve, picked at random) */
+@keyframes rise{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translateX(1.4em)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-1.4em)}to{opacity:1;transform:none}}
+@keyframes blurIn{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(1.9)}to{opacity:1;transform:none}}
+@keyframes flipIn{from{opacity:0;transform:perspective(700px) rotateX(-95deg)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.25)}65%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -6% -30% 0)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-1.8em) rotate(-10deg)}55%{opacity:1;transform:translateY(.08em) rotate(0)}75%{transform:translateY(-.05em)}100%{opacity:1;transform:none}}
+@keyframes typeIn{from{opacity:0}to{opacity:1}}
+@keyframes wave{0%{opacity:0;transform:translateY(.6em)}55%{opacity:1;transform:translateY(-.14em)}100%{opacity:1;transform:none}}
+@keyframes scatter{from{opacity:0;transform:translate(var(--rx),var(--ry)) rotate(var(--rr)) scale(.6)}to{opacity:1;transform:none}}
+.slide .hl .w{display:inline-block;white-space:nowrap}
+.slide .hl .c{display:inline-block}
+.fx-rise .w{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i) * 55ms + .25s)}
+.fx-slide-l .w{animation:inR .85s var(--ease) both;animation-delay:calc(var(--i) * 60ms + .25s)}
+.fx-slide-r .w{animation:inL .85s var(--ease) both;animation-delay:calc(var(--i) * 60ms + .25s)}
+.fx-fade .w{animation:blurIn 1.1s ease-out both;animation-delay:calc(var(--i) * 70ms + .2s)}
+.fx-zoom .w{animation:zoomIn .75s var(--ease) both;animation-delay:calc(var(--i) * 65ms + .25s)}
+.fx-flip .w{transform-origin:50% 100%;animation:flipIn .85s var(--ease) both;animation-delay:calc(var(--i) * 70ms + .25s)}
+.fx-pop .w{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i) * 60ms + .25s)}
+.slide .fx-wipe{animation:wipe 1.3s cubic-bezier(.65,0,.35,1) .3s both}
+.fx-fall .c{animation:fall .85s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--j) * var(--cs) + .25s)}
+.fx-type .c{animation:typeIn .01s linear both;animation-delay:calc(var(--j) * var(--cs) * 1.2 + .25s)}
+.fx-wave .c{animation:wave .7s var(--ease) both;animation-delay:calc(var(--j) * var(--cs) + .25s)}
+.fx-scatter .c{animation:scatter 1.2s var(--ease) both;animation-delay:calc(var(--j) * var(--cs) * .45 + .2s)}
 .slide.noimg{background:var(--hue)}
 .slide.noimg .scrim{display:block;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.08))}
 /* the ticker: every loaded headline crawling along a red bar */
@@ -252,8 +282,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 }
 @media (orientation:portrait){
   .slide{--u:1.8vw}
-  .slide .from{right:3.4vw;top:9vh}
-  .slide .wx{top:4vh}
+  .slide .from{right:calc(3.4vw + clamp(64px,14vw,96px) + 16px)}
   .bugbox{width:clamp(64px,14vw,96px)}
   .mnn{font-size:clamp(24px,6.4vw,40px)}
 }
@@ -262,7 +291,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   .quiet.spin svg{animation:none}
   #ticker .tk-t{animation:none}
   #ticker .tk-w{overflow-x:auto}
-  .slide .from,.slide .wx,.slide .hl .w,.lead .hl .w{animation:none !important}
+  .slide .from,.slide .tr,.slide .hl,.slide .hl .w,.slide .hl .c,.lead .hl .w{animation:none !important}
 }
 </style>
 </head>
@@ -1120,10 +1149,35 @@ function stopShow(fromBack){
   if (show.lock) { show.lock.release().catch(() => {}); show.lock = null; }
   if (!fromBack && history.state && history.state.show) history.back();
 }
-function wordSpans(text){
-  const h2 = h("h2", {class:"hl"});
+// how a slide's headline arrives: words rising, sliding, fading, zooming, flipping, popping, a wipe,
+// or letters falling, typing, waving and scattering into place. A different one from the last each time.
+const HL_FX = ["rise", "slide-l", "slide-r", "fade", "zoom", "flip", "pop", "wipe", "fall", "type", "wave", "scatter"];
+const LETTER_FX = new Set(["fall", "type", "wave", "scatter"]);
+let lastFx = "";
+function pickFx(){
+  let f;
+  do f = HL_FX[Math.floor(Math.random() * HL_FX.length)]; while (f === lastFx);
+  return (lastFx = f);
+}
+function wordSpans(text, fx){
+  const h2 = h("h2", {class:"hl" + (fx ? " fx-" + fx : ""), "aria-label":text});
   const parts = text.split(/\s+/).filter(Boolean);
-  parts.forEach((w, i) => { h2.append(h("span", {class:"w", style:"--i:" + i, text:w})); if (i < parts.length - 1) h2.append(" "); });
+  const letters = LETTER_FX.has(fx);
+  // letters keep the whole headline to about a second and a half, however long it is
+  if (letters) h2.style.setProperty("--cs", Math.min(38, Math.round(1500 / Math.max(1, parts.join("").length))) + "ms");
+  const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  let j = 0;
+  parts.forEach((w, i) => {
+    const span = h("span", {class:"w", style:"--i:" + i, "aria-hidden":"true"});
+    if (letters) for (const ch of w) {
+      const c = h("span", {class:"c", text:ch});
+      c.style.setProperty("--j", j++);
+      if (fx === "scatter") { c.style.setProperty("--rx", rnd(-3, 3) + "em"); c.style.setProperty("--ry", rnd(-2.5, 2) + "em"); c.style.setProperty("--rr", rnd(-160, 160) + "deg"); }
+      span.append(c);
+    } else span.textContent = w;
+    h2.append(span);
+    if (i < parts.length - 1) h2.append(" ");
+  });
   return [h2, parts.length];
 }
 let slideTok = 0;
@@ -1139,15 +1193,15 @@ async function slide(n){
   if (tok !== slideTok || $("show").hidden) return;
   show.i = n;
   const f = it.t.length < 55 ? 7 : it.t.length < 100 ? 5.6 : 4.4;
-  const [h2, count] = wordSpans(it.t);
+  const [h2, count] = wordSpans(it.t, pickFx());
   const el = h("article", {class:"slide" + (it.img ? "" : " noimg"), data:{sec:it.sec}, style:"--f:" + f + ";--n:" + count},
     it.img ? photo(it, "ph", true) : null,
     h("div", {class:"scrim"}),
     srcLine(it, false),
-    wxNode(),
-    h("div", {class:"low"},
+    h("div", {class:"tr"},
       h("div", {class:"bugbox"}, h("span", {class:"mnn", "aria-label":"MNN", text:"MNN"}), h("time", {text:clockText()})),
-      h2));
+      wxNode()),
+    h("div", {class:"low"}, h2));
   const stage = $("stage");
   const old = [...stage.children];
   stage.append(el);
@@ -1348,7 +1402,7 @@ function wxNode(){
 }
 function paintWeather(){
   const sl = document.querySelector("#stage .slide:last-child");
-  if (sl) { const old = sl.querySelector(".wx"); const n = wxNode(); if (old) old.remove(); if (n) sl.append(n); }
+  if (sl) { const old = sl.querySelector(".wx"); const n = wxNode(); if (old) old.remove(); if (n) (sl.querySelector(".tr") || sl).append(n); }
   $("wxRail").textContent = wx.t == null ? "" : WX_ICON(wx.code) + " " + wx.t + "°C" + (wx.place ? " · " + wx.place : "");
 }
 async function setCity(name){

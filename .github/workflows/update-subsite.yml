@@ -60,8 +60,8 @@ jobs:
               exit 1
             fi
             # a new folder: a plain lowercase name, not one the website already uses
-            if ! printf '%s' "$FOLDER" | grep -Eq '^[a-z0-9][a-z0-9-]{0,62}$'; then
-              echo "::error::Folder must be lowercase letters, digits and dashes (got: $FOLDER)"; exit 1; fi
+            if ! printf '%s' "$FOLDER" | grep -Eq '^[a-z0-9][a-z0-9_-]{0,62}$'; then
+              echo "::error::Folder must be lowercase letters, digits, dashes and underscores (got: $FOLDER)"; exit 1; fi
             if gh api "repos/${GITHUB_REPOSITORY}/contents/${FOLDER}" --silent 2>/dev/null; then
               echo "::error::xumax.site already has /${FOLDER} in its own repository. Pick another folder name."; exit 1; fi
             if [ "$(gh api "repos/Usmanmr/${REPO}" --jq .private)" = "true" ]; then
@@ -69,6 +69,30 @@ jobs:
             root="${CPANEL_REPO_PATH%/}/${FOLDER}"
             if echo "$list" | jq -e --arg p "$root" '.data[] | select(.repository_root == $p)' >/dev/null; then
               echo "::error::${root} is already a checkout of another repository."; exit 1; fi
+            # An addon domain's folder (e.g. xumax.pk -> public_html/website_xxxx) already exists, holding
+            # only cPanel's placeholder page. cPanel will not clone into a folder that has files, so move
+            # such a folder out of public_html (to the home folder, kept, not deleted). Anything else: refuse.
+            if api Fileman/list_files --data-urlencode "dir=${CPANEL_REPO_PATH%/}" --data-urlencode "types=dir" \
+                 | jq -e --arg n "$FOLDER" '.data[] | select(.file == $n)' >/dev/null; then
+              inside=$(api Fileman/list_files --data-urlencode "dir=${root}" --data-urlencode "types=dir|file" --data-urlencode "show_hidden=1" \
+                         | jq -c '[.data[] | {file, type, size: (.size|tonumber? // 0)}]')
+              echo "public_html/${FOLDER} already exists, holding: ${inside}"
+              odd=$(echo "$inside" | jq -r '[.[] | select(
+                       ((.file | test("^(index|default)\\.(html?|php)$|^\\.htaccess$|^error_log$")) and .type == "file" and .size < 8192)
+                       or ((.file == "cgi-bin" or .file == ".well-known") and .type == "dir") | not) | .file] | join(", ")')
+              if [ -n "$odd" ]; then
+                echo "::error::public_html/${FOLDER} already has real content (${odd}); not touching it. Empty it on the server first, or pick another folder."; exit 1; fi
+              home="${CPANEL_REPO_PATH%/}"; home="${home%/*}"
+              keep="${FOLDER}.before-git-$(date -u +%Y%m%d%H%M%S)"
+              out=$(curl -sS --fail-with-body --max-time 60 -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}" \
+                      --get "${CPANEL_HOST}/json-api/cpanel" --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \
+                      --data-urlencode "cpanel_jsonapi_apiversion=2" --data-urlencode "cpanel_jsonapi_module=Fileman" \
+                      --data-urlencode "cpanel_jsonapi_func=fileop" --data-urlencode "op=rename" \
+                      --data-urlencode "sourcefiles=${root}" --data-urlencode "destfiles=${home}/${keep}")
+              echo "$out" | jq -e '.cpanelresult.event.result == 1 and ((.cpanelresult.data[0].result // 1) | tostring) == "1"' >/dev/null \
+                || { echo "::error::Could not move the placeholder folder aside: $(echo "$out" | jq -c '.cpanelresult.error // .cpanelresult.data')"; exit 1; }
+              echo "Moved the placeholder folder to ~/${keep} (outside public_html)"
+            fi
             echo "Creating the checkout ${root} from github.com/Usmanmr/${REPO}…"
             res=$(api VersionControl/create --data-urlencode "type=git" --data-urlencode "name=${REPO}" \
                     --data-urlencode "repository_root=${root}" \
